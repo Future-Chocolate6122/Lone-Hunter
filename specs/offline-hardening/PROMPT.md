@@ -101,19 +101,54 @@ gráficos, FSR/DLSS, parches, mods, guardados, trofeos locales, mando y teclado,
 - `README.md`, `packaging/windows/README-Windows.txt`, `docs/WINDOWS_TROUBLESHOOTING.md`:
   quitar las secciones de juego online y actualizaciones, y los enlaces y badges ajenos.
 
-## Decisiones (valores por defecto; confírmalas con el usuario antes de aplicarlas si hay duda)
+## Decisiones confirmadas
 
-| Tema | Por defecto |
+| Tema | Decisión |
 |---|---|
-| Plataforma | Windows primero (launcher `_win`, `run.py`, `package.sh`). Linux en una segunda fase con los mismos criterios |
+| Nombre | **Lone Hunter** (identificador técnico `lonehunter`), versión 1.0.0, "basado en bbport / Supermedo 1.9.8.6" |
+| Plataforma | **Solo Windows** (launcher `_win`, `run.py`, `package.sh`). El launcher y los scripts de Linux no se tocan salvo para que sigan compilando los tests |
 | Código online | **Eliminar** del árbol y de la compilación, no solo desactivarlo con un flag |
-| Discord Rich Presence | Eliminar |
-| Enlaces externos (Discord, foro, GitHub, Microsoft) | Eliminar; si una ayuda necesita una URL (p. ej. VC++ Redistributable), mostrarla como texto copiable, sin abrir el navegador |
-| Assets de FSR 4 / 4.1.1 | Incluirlos en el paquete al empaquetar; si no se puede por licencia, el launcher pide una carpeta local y no descarga nada |
-| "What's new" | Mantener solo las notas locales de nuestra propia versión |
-| Nombre y versión propios | Pendiente: preguntar al usuario el nombre, la versión inicial y el texto de "acerca de" |
-| Créditos y licencias (GPL) | Mantenerlos íntegros y añadir un apartado "cambios respecto al original" (requisito de la GPL) |
-| Guardados con datos online | Los guardados existentes deben cargar. Se ignoran los ajustes heredados (`supermedo_*`, `party_key`, `online_*`) sin fallar, y se borran del `.ini` al guardar |
+| Discord Rich Presence | **Eliminar** |
+| Enlaces externos (Discord, foro, GitHub, Microsoft) | **Eliminar**. Ningún `webbrowser.open` hacia Internet |
+| Componentes de terceros (FSR 3/4/4.1.1, SDK 2.4, frame generation, DLSS, Agility SDK, DLL de MSYS2, runtime de Python) | **Integrarlos todos en el paquete**, previa revisión de seguridad de cada uno (ver fase 2). Ninguna descarga en tiempo de ejecución |
+| "What's new" | Solo las notas locales de nuestra versión |
+| Créditos y licencias (GPL) | Íntegros, más un apartado "cambios respecto al original" |
+| Ajustes heredados | Los `.ini` y guardados existentes cargan. Las claves `supermedo_*`, `party_key`, `online_*`, `discord*` y de actualización se ignoran y se eliminan al guardar |
+| Quién hace el trabajo | **El agente lo hace todo por su cuenta**: revisión, compilación y empaquetado. Al usuario solo se le pide lo que físicamente no se puede hacer en la nube: ejecutar el juego en Windows con GPU y archivos del juego |
+
+## Revisión de componentes de terceros (fase 2)
+
+Para cada componente que acaba en el paquete:
+
+1. **Procedencia:** solo de la fuente oficial y en una versión fijada (release, tag o commit).
+2. **Integridad:** SHA-256 del archivo descargado y de cada binario extraído, contrastado con el
+   publicado por el autor cuando exista.
+3. **Firma:** firma Authenticode válida del fabricante en las DLL de AMD, NVIDIA y Microsoft.
+4. **Importaciones de red:** ninguna DLL o EXE que cargue el juego o el launcher importa `ws2_32`,
+   `wsock32`, `wininet`, `winhttp`, `urlmon`, `dnsapi`, `iphlpapi` ni `mswsock`. Si alguno lo hace,
+   se justifica o se sustituye.
+5. **Cadenas:** buscar URLs, dominios e IPs incrustados y explicar los que haya.
+6. **Desde código fuente cuando se pueda:** `fsr4vk` se compila desde su código (GPLv3) y su
+   parche, en lugar de usar el binario del fork. Los SPIR-V de FSR 4 se validan con `spirv-val`, y
+   los `.bin` y `.json` se comprueban como datos.
+7. **Licencia:** redistribuible y acompañada de su texto.
+
+Resultado:
+- `third_party/MANIFEST.json`: origen, versión, licencia, SHA-256 y veredicto.
+- `docs/SECURITY_REVIEW.md`: qué se revisó, cómo y con qué conclusión.
+- `package.sh` falla si un hash no coincide, y el launcher verifica en local al arrancar, sin
+  descargar nada (si algo falla, desactiva esa opción y lo explica).
+
+## Viabilidad en el entorno en la nube (comprobado)
+
+- Accesibles: descargas de releases de GitHub, `git clone`, `raw.githubusercontent.com`, NuGet y
+  PyPI.
+- No accesibles: los repositorios de paquetes de MSYS2 (`repo.msys2.org`, `mirror.msys2.org`) y
+  `codeload.github.com`. Para compilar la versión de Windows desde Linux con llvm-mingw y paquetes
+  CLANG64 de MSYS2, hay que pedir al usuario que permita esos hosts.
+- No es posible en la nube: ejecutar el juego (no hay Windows, GPU ni archivos del juego). Se
+  compensa con verificación estática (importaciones, tests con sockets bloqueados) y una regla de
+  firewall documentada. La prueba final de arrancar una partida la hace el usuario.
 
 ## Plan de trabajo (por fases, un commit por fase)
 
@@ -121,25 +156,26 @@ gráficos, FSR/DLSS, parches, mods, guardados, trofeos locales, mando y teclado,
    `requests`, `https?://`, `winsock`, `WSA`, `getaddrinfo`, `connect(`, `httplib`, `bbnet` y
    `BB_ONLINE`. Generar `specs/offline-hardening/inventory.md` con cada punto, su decisión
    (eliminar, sustituir o mantener por ser de compilación) y los tests afectados.
-2. **Motor sin red.** Sacar `gpu/bbnet` de CMake, quitar `bbnet_*` de `probe.c`, `bbgpu.h` y
+2. **Revisión de componentes de terceros** (sección anterior).
+3. **Motor sin red.** Sacar `gpu/bbnet` de CMake, quitar `bbnet_*` de `probe.c`, `bbgpu.h` y
    `bbgpu.cpp`, y dejar las importaciones de libnet, NetCtl y NP del juego resueltas con stubs que
    respondan "sin conexión" (sin crear sockets). Eliminar Discord RPC. Verificar que el ejecutable
    ya no importa `ws2_32.dll`, `wininet`, `winhttp` ni OpenSSL (`objdump -p` / `llvm-objdump`).
    Si alguna dependencia legítima, como SDL, los importa, documentar por qué no se usan.
-3. **Arranque.** Limpiar `run.py` y `run.sh`: nada de `BB_ONLINE`, host overrides ni Seamless.
-4. **Launcher, lógica.** Eliminar los módulos de red, signin, seamless, yharnam, update y tls, sus
+4. **Arranque.** Limpiar `run.py` y `run.sh`: nada de `BB_ONLINE`, host overrides ni Seamless.
+5. **Launcher, lógica.** Eliminar los módulos de red, signin, seamless, yharnam, update y tls, sus
    funciones en `bbport_launcher_win.py` y sus ajustes. Migrar con tolerancia los `.ini` antiguos.
-5. **Launcher, interfaz.** Quitar la página Online y sus pestañas, la caja de party, el botón
+6. **Launcher, interfaz.** Quitar la página Online y sus pestañas, la caja de party, el botón
    Update, el aviso de nueva versión, el canal beta, "Other versions", los enlaces externos, el
    paso o la sección de inicio de sesión del asistente, y las opciones de la vista experta
    relacionadas. Revisar la barra lateral, la búsqueda (Ctrl+F), la ayuda y los diagnósticos.
    Comprobar que la interfaz no queda con huecos ni rejillas descolocadas en ningún idioma (árabe
    RTL incluido).
-6. **Traducciones.** Eliminar las cadenas huérfanas en los 13 idiomas y que los tests de
+7. **Traducciones.** Eliminar las cadenas huérfanas en los 13 idiomas y que los tests de
    completitud de traducciones sigan pasando.
-7. **Empaquetado y documentación.** `package.sh`, README, licencias y nuestra propia identidad
+8. **Empaquetado y documentación.** `package.sh`, README, licencias y nuestra propia identidad
    (nombre y versión).
-8. **Verificación final** (siguiente sección).
+9. **Verificación final** (siguiente sección).
 
 ## Criterios de aceptación
 
@@ -170,7 +206,6 @@ gráficos, FSR/DLSS, parches, mods, guardados, trofeos locales, mando y teclado,
 - No hacer refactors ajenos al objetivo. Si se detecta algo útil (p. ej. trocear el launcher), se
   propone aparte.
 - No borrar créditos ni licencias de terceros; el código sigue siendo GPL.
-- Ante una duda que cambie el resultado (nombre del proyecto, assets de FSR, alcance de Linux),
-  preguntar antes de seguir.
+- Ante una duda que cambie el resultado, preguntar antes de seguir.
 - Al terminar cada fase, informar de lo hecho, lo pendiente y cualquier test que falle, con su
   salida.
