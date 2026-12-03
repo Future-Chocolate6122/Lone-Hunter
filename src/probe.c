@@ -462,9 +462,8 @@ void runtime_restart(void) {
     if (!command || !*command) { fputs("runtime_restart: BB_RESTART_COMMAND is not set\n",stderr); _exit(1); }
     char *line=_strdup(command);
     /* Same output handles: a launcher reading the game's log keeps reading the new launch. Only
-     * those are inherited: the new launch (run.py, alive for the whole next game) inheriting this
-     * process's sockets kept its shadNet connection open, and the server refused the new game's
-     * login as already logged in (offline after "Restart game"). */
+     * those are inherited: the new launch (run.py, alive for the whole next game) must not keep
+     * this process's other handles open. */
     STARTUPINFOEXA startup={.StartupInfo={.cb=sizeof(startup),.dwFlags=STARTF_USESTDHANDLES,
                           .hStdInput=GetStdHandle(STD_INPUT_HANDLE),.hStdOutput=GetStdHandle(STD_OUTPUT_HANDLE),
                           .hStdError=GetStdHandle(STD_ERROR_HANDLE)}};
@@ -557,11 +556,6 @@ int main(int argc, char **argv) {
         snprintf(sfo,sizeof(sfo),"%s/sce_sys/param.sfo",app0);
         if (sfo_value(sfo,"INSTALL_DIR_SAVEDATA",id,sizeof(id),NULL) || sfo_value(sfo,"TITLE_ID",id,sizeof(id),NULL))
             runtime_savedata_configure(id);
-        char serial[16]="", title[128]="", version[16]="";
-        sfo_value(sfo,"TITLE_ID",serial,sizeof(serial),NULL);
-        sfo_value(sfo,"TITLE",title,sizeof(title),NULL);
-        sfo_value(sfo,"APP_VER",version,sizeof(version),NULL);
-        bbnet_configure(app0,serial,title,version);
     }
     bbgpu_register_kernel();
 #ifdef _WIN32
@@ -692,7 +686,6 @@ int main(int argc, char **argv) {
     bbgpu_pc_menu_set_image(image);
     if (fread(image, 1, size, f) != size || fgetc(f) != EOF) fail("incorrect memory image size");
     fclose(f);
-    runtime_discord_start(image);
     if (!cpu_only) {
         char title[128]="Bloodborne", serial[16]="UNKNOWN", sfo[4096];
         uint32_t attributes=0;
@@ -742,7 +735,7 @@ int main(int argc, char **argv) {
     bbgpu_pc_menu_prepare(image);
 #ifdef _WIN32
     /* Offline Chalice Glyphs (src/local_chalice.cpp, docs/LOCAL_CHALICE.md): checks the 1.09 code it
-     * hooks and does nothing when it differs, when online (BB_ONLINE=1) or BB_LOCAL_CHALICE_NATIVE=0. */
+     * hooks and does nothing when it differs or with BB_LOCAL_CHALICE_NATIVE=0. */
     extern void lc_prepare(unsigned char *, size_t);
     lc_prepare(image, size);
 #endif
@@ -794,7 +787,6 @@ int main(int argc, char **argv) {
             if (result) fail("module initializer failed");
         }
     }
-    bbnet_initialize(); /* the online session starts with the game */
     printf("Entering original x86-64 code at guest offset 0x%" PRIx64 "\n", entry);
     entered_game=1;
     struct { uint64_t argc; const char *argv[2]; } params = {1, {"/app0/eboot.bin", NULL}};

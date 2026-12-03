@@ -44,7 +44,7 @@ foreach(test IN ITEMS bridge stress ui)
     target_compile_definitions(fg401-${test}-test PRIVATE _WINDOWS)
     target_include_directories(fg401-${test}-test PRIVATE .. ../src shim shadps4
         third_party/gcn/include "${FG401_DIR}" "${FG401_API}" "${FG401_HEADERS}" "${SHADER_INCLUDE}")
-    target_link_libraries(fg401-${test}-test PRIVATE bbgpu atrac9 onecore bcrypt ws2_32 -pthread)
+    target_link_libraries(fg401-${test}-test PRIVATE bbgpu atrac9 onecore bcrypt -pthread)
 endforeach()
 add_executable(fg401-support-test EXCLUDE_FROM_ALL ../tests/test_fg401_support.cpp)
 target_include_directories(fg401-support-test PRIVATE "${FG401_DIR}")

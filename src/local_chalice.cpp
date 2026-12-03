@@ -12,8 +12,8 @@
 //      altar slot's record (flag 9020, as the game's Join 0x1c0fb90 picks it), that altar's ritual
 //      helper reloads it in place with the game's own Resume request (0x1aa40e0, the load path),
 //      and the result is returned as the game's own OK message box (0x1c1f500).
-// Online play is untouched: the patches only change offline branches and the continuation runs
-// the original whenever the FROM client has a session. Nothing is armed for BB_ONLINE=1 or BBSC.
+// The patches only change offline branches, and the continuation runs the original whenever the
+// FROM client has a session (never in Lone Hunter, which has no online code).
 #include "lc_desc.h"
 #include "lc_platform.h"
 #include "offline_slot.h"
@@ -628,25 +628,9 @@ void jump(unsigned char* p,U target) {
     std::memcpy(p,op,6); std::memcpy(p+6,&target,8);
 }
 // On by default (installing the mod is the choice); BB_LOCAL_CHALICE_NATIVE=0 turns it off.
-// Never in a launch the port starts online (BB_ONLINE=1) or under BBSC.
-// Also not in a fork's party co-op launch (BB_PARTY on: visy's port, Nightwatch Co-op), where
-// other players share the world; BB_LOCAL_CHALICE_NATIVE=1 allows it there.
-bool switched_on(const char* v) {
-    if(!v || !*v) return false;
-    std::string s(v);
-    for(auto& c:s) c=static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-    return s!="0" && s!="off" && s!="false" && s!="no";
-}
 bool opt_in() {
     const char* flag=std::getenv("BB_LOCAL_CHALICE_NATIVE");
-    const char* online=std::getenv("BB_ONLINE");
     if(flag && !std::strcmp(flag,"0")) { log_line("off (BB_LOCAL_CHALICE_NATIVE=0)"); return false; }
-    if(online && !std::strcmp(online,"1")) { log_line("off in an online launch (BB_ONLINE=1)"); return false; }
-    if(std::getenv("BBSC_EMULATOR")) { log_line("off under BBSC"); return false; }
-    if(switched_on(std::getenv("BB_PARTY")) && !(flag && !std::strcmp(flag,"1"))) {
-        log_line("off in a party co-op launch (BB_PARTY; BB_LOCAL_CHALICE_NATIVE=1 allows it)");
-        return false;
-    }
     return true;
 }
 std::u16string ascii16(const std::string& s) { return std::u16string(s.begin(),s.end()); }

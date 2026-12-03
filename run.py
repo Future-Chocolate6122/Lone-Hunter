@@ -33,59 +33,6 @@ def vulkan_driver_note(env):
     return f'Vulkan: the drivers it loads are limited by {"; ".join(found)}' if found else None
 
 
-# Co-op: the community service that answers Bloodborne's own game-server requests
-# (messages, bloodstains, sign-in); summon requests go to the shadNet server instead.
-COMMUNITY_SERVER = 'https://game.supermedo.com'
-GAME_SERVER = 'https://ss4.scej-network.jp:20443'
-# The server's ss.info sends the game to this port for its API (summons among them).
-COMMUNITY_API_PORT = 18671
-
-
-def seamless_coop(env):
-    """BBSC (seamless co-op) starts the game: its bbsc-launch.exe is the game program, from this
-    launcher's co-op choice or from BBSC's own scripts."""
-    return Path(env.get('BB_PROBE', '')).name.lower() == 'bbsc-launch.exe'
-
-
-def bbsc_overrides(path):
-    """user/host_overrides.custom.json as BBSC's play-bbport.ps1 writes it (and leaves behind):
-    the summon messenger on BBSC's WebAPI port."""
-    try:
-        entries = json.loads(path.read_text(encoding='utf-8-sig'))
-    except (OSError, ValueError):
-        return False
-    return isinstance(entries, dict) and any('summon_messenger' in key and str(value).rstrip('/').endswith(':31315')
-                                             for key, value in entries.items())
-
-
-def online_overrides(env, user_dir):
-    """Writes user/host_overrides.json for this launch. A player who needs other addresses
-    puts them in user/host_overrides.custom.json, which is then used as it is."""
-    custom = user_dir / 'host_overrides.custom.json'
-    if custom.exists() and not seamless_coop(env) and bbsc_overrides(custom):
-        # BBSC's scripts leave it pointing the game server at BBSC's: online without BBSC stays
-        # on the player's own server.
-        print("Co-op: user/host_overrides.custom.json is BBSC's (seamless co-op), not used without BBSC")
-        custom = None
-    path = custom if custom and custom.exists() else user_dir / 'host_overrides.json'
-    if path != custom:
-        community = (env.get('BB_COMMUNITY_SERVER') or COMMUNITY_SERVER).rstrip('/')
-        if '://' not in community:
-            community = 'https://' + community
-        scheme, host = community.split('://', 1)
-        host = host.split('/', 1)[0].rsplit(':', 1)[0] if re.search(r':\d+$', host) else host  # its API port below
-        # The game's own server functions (messages, bloodstains, summon signs) go over HTTP to
-        # the game server only, as Awaken's port sends them; never through a shadNet WebAPI.
-        # Play logs go to its API port instead of FromSoftware's old storage buckets.
-        overrides = {GAME_SERVER: community}
-        overrides.update({f'https://{bucket}:443': f'{scheme}://{host}:{COMMUNITY_API_PORT}'
-                          for bucket in ('bb-playlog-prod.s3.amazonaws.com',
-                                         'bb-playlog-test.s3.amazonaws.com')})
-        print(f'Co-op: game server {community}')
-        path.write_text(json.dumps(overrides, indent=2) + '\n', encoding='utf-8')
-    env['SHADPS4_HTTP_HOST_OVERRIDES_JSON'] = str(path)
-
-
 # The 1.09 executable with Lance McDonald's 60 fps patch applied to it, as some dumps ship it
 # (seen on US CUSA00900): one of its edits inverts a branch in the menu code (+0xf6d90d) and the
 # gestures menu crashes the game. The port has its own 60 fps; the clean 1.09 eboot.bin is needed.
@@ -481,39 +428,6 @@ def thermal_watch(stop):
 SAVE_BACKUPS_KEPT = 10
 
 
-# Seamless co-op's own saves: <user>/seamless-coop is the game's user folder while BBSC plays
-# (its saves, its rebirth targets), so co-op never writes the player's normal characters: BBSC swaps the
-# game's bells for its own items in the character it plays, which the game without BBSC cannot name
-# ("?GoodsName?"), and takes the bells out (1.9.8 beta 3 played the normal saves and showed it). The
-# launcher's Saves page follows the chosen mode (bbport_setup.save_user_dir).
-COOP_SAVES = 'seamless-coop'
-
-
-def coop_user_dir(env, user_dir, game):
-    """The user folder for a BBSC start. The GPU caches stay in the normal one, the DLC the normal
-    one has is reported installed here too, and BBSC is told where the character's save is (it
-    otherwise looks in <working folder>/user, the normal saves)."""
-    coop = user_dir / COOP_SAVES
-    coop.mkdir(parents=True, exist_ok=True)
-    if not env.get('BB_DLC_DIR'):
-        titles = sorted(p for p in (user_dir / 'addcont').glob('*') if p.is_dir() and any(p.iterdir()))
-        if titles:
-            env['BB_DLC_DIR'] = str(titles[0])  # its <label> folders, as the launcher's DLC folder
-    title = 'CUSA00207'
-    try:
-        sys.path.insert(0, str(PORT / 'scripts'))
-        from prepare import sfo
-        values = sfo((Path(game) / 'sce_sys' / 'param.sfo').read_bytes())
-        found = str(values.get('INSTALL_DIR_SAVEDATA') or values.get('TITLE_ID') or '').strip()
-        if re.fullmatch(r'[A-Z]{4}\d{5}', found):
-            title = found
-    except (OSError, ValueError, ImportError, TypeError):
-        pass
-    env.setdefault('BBSC_SAVE_DIR', str(coop / 'savedata' / '1' / title / 'SPRJ0005'))
-    print(f'Seamless co-op: its own saves in {coop} (the normal saves are not used)')
-    return coop
-
-
 def backup_saves(user_dir, keep=SAVE_BACKUPS_KEPT, now=None):
     """BB_SAVE_BACKUPS=1 (launcher: Play page, "Back up saves at start"): a copy of the saves
     in <user>/save-backups/<time>/savedata before the game starts, the newest `keep` kept.
@@ -754,18 +668,11 @@ def main():
             env['BB_REBIRTH'] = '0'  # patches.py: no eboot hooks without the Doll's script
             print("Rebirth: the Doll's script could not be written; the game starts without it")
     # BBSC's items (Seamless co-op's bells): their names in every language's item texts, so a
-    # character played in Seamless co-op shows no "?GoodsName?" elsewhere (bbsc_items.py), a layer
-    # below the mods.
+    # character brought from Seamless co-op shows no "?GoodsName?" (bbsc_items.py), a layer below the mods.
     items_layer = out / 'bbsc_items'
     shutil.rmtree(items_layer, ignore_errors=True)
     if not run_script('bbsc_items.py', game, '--out', items_layer, optional=True):
         shutil.rmtree(items_layer, ignore_errors=True)
-    # The Discord status (src/runtime_discord.c): the game's own place, boss and level texts.
-    if env.get('BB_DISCORD') != '0':
-        names = out / 'discord-names.txt'
-        if run_script('discord_names.py', game, '--out', names, '--language', env.get('BB_LANGUAGE', '1'),
-                      optional=True):
-            env['BB_DISCORD_NAMES'] = str(names)
     # Ultrawide outputs: the menu movies with full-screen backdrops widened and the HUD's corner
     # groups toward the screen edges (bbport.ini hud_position, 0 centred .. 100 edges), a layer
     # below the mods. Only with the resolution patches, which widen the camera and HUD canvas
@@ -924,18 +831,15 @@ def main():
         # The in-game restart starts this script again once this process is gone.
         # GPU caches (shaders, pipelines) beside the saves; read before main(), so set here.
         user_dir = user_folders(env, data)
-        saves_dir = coop_user_dir(env, user_dir, original_game) if seamless_coop(env) else user_dir
+        saves_dir = user_dir
         writable_saves(saves_dir)
         if env.get('BB_SAVE_BACKUPS') == '1' and not restarted:  # not again for an in-game restart
             backup_saves(saves_dir)
-        if not seamless_coop(env):
-            # BBSC's bells in a character played normally (its Seamless co-op saves used here, or
-            # copied over): the game's own bells back, the saves copied first (bbsc_items.py).
-            for save in sorted(Path(saves_dir).glob('savedata/*/*/SPRJ0005')):
-                run_script('bbsc_items.py', '--repair', save, '--backups',
-                           Path(saves_dir) / 'bbsc-repair-backups', optional=True)
-        if env.get('BB_ONLINE') == '1':
-            online_overrides(env, user_dir)
+        # A character brought from Seamless co-op (BBSC) still holds its co-op items in place of the
+        # game's bells: the game's own bells back, the saves copied first (bbsc_items.py, local only).
+        for save in sorted(Path(saves_dir).glob('savedata/*/*/SPRJ0005')):
+            run_script('bbsc_items.py', '--repair', save, '--backups',
+                       Path(saves_dir) / 'bbsc-repair-backups', optional=True)
         this = ['--run'] if getattr(sys, 'frozen', False) else [str(Path(__file__).resolve())]
         restart = [sys.executable, *this, '--after', str(os.getpid()), *args]
         env['BB_RESTART_COMMAND'] = subprocess.list2cmdline(restart)

@@ -1,6 +1,7 @@
 /* System services for an offline, single-user console:
  *   - one local user (id 1) who is logged in but not signed in to PSN;
- *   - network cable unplugged: NetCtl disconnected, sockets unavailable;
+ *   - network cable unplugged: NetCtl disconnected, sockets unavailable, PSN signed out. This is
+ *     the only network there is: Lone Hunter has no online code and opens no connections;
  *   - common dialogs complete immediately (no UI is drawn yet);
  *   - the whole package is installed (PlayGo reports every chunk local).
  * Every entry here is an explicit contract; unknown functions still stop. */
@@ -13,12 +14,6 @@
 #include <pthread.h>
 #include <time.h>
 #include <SDL3/SDL.h>
-#ifdef _WIN32
-#include <winsock2.h>
-#include <ws2tcpip.h>
-#else
-#include <arpa/inet.h>
-#endif
 
 #define USER_ID 1
 #define ORBIS_OK 0
@@ -176,17 +171,45 @@ static ABI int32_t net_epoll_create(const char *name,int flags) { (void)name; (v
 static ABI int32_t net_epoll_destroy(int id) { (void)id; return 0; }
 static ABI int32_t net_resolver_create(const char *name,int pool,int flags) { (void)name; (void)pool; (void)flags; return new_id(); }
 static ABI int32_t net_resolver_destroy(int id) { (void)id; return 0; }
-static ABI uint16_t net_htons(uint16_t v) { return htons(v); }
-static ABI uint16_t net_ntohs(uint16_t v) { return ntohs(v); }
-static ABI uint32_t net_htonl(uint32_t v) { return htonl(v); }
-static ABI uint32_t net_ntohl(uint32_t v) { return ntohl(v); }
+/* Byte order and IPv4 text conversions, done here: no socket library is linked (the host is
+ * little-endian x86-64, the network order big-endian). */
+static ABI uint16_t net_htons(uint16_t v) { return __builtin_bswap16(v); }
+static ABI uint16_t net_ntohs(uint16_t v) { return __builtin_bswap16(v); }
+static ABI uint32_t net_htonl(uint32_t v) { return __builtin_bswap32(v); }
+static ABI uint32_t net_ntohl(uint32_t v) { return __builtin_bswap32(v); }
+/* inet_pton(AF_INET): exactly four decimal parts of 0..255, no signs or spaces; 1, or 0 for text
+ * that is not an address. */
+int runtime_ipv4_parse(const char *src, unsigned char out[4]) {
+    if (!src) return 0;
+    for (int part=0;part<4;part++) {
+        if (part && *src++!='.') return 0;
+        if (*src<'0' || *src>'9') return 0;
+        unsigned value=0, digits=0;
+        while (*src>='0' && *src<='9') {
+            if (++digits>3) return 0;
+            value=value*10+(unsigned)(*src++-'0');
+        }
+        if (value>255) return 0;
+        out[part]=(unsigned char)value;
+    }
+    return *src=='\0';
+}
 static ABI int32_t net_pton(int af,const char *src,void *dst) {
     if (af!=2) { net_errno=47; return NET_EINVAL; }
-    return inet_pton(AF_INET,src,dst);
+    unsigned char address[4];
+    if (!runtime_ipv4_parse(src,address)) return 0;
+    if (dst) memcpy(dst,address,4);
+    return 1;
 }
 static ABI const char *net_ntop(int af,const void *src,char *dst,uint32_t size) {
     if (af!=2) { net_errno=47; return NULL; }
-    return inet_ntop(AF_INET,src,dst,size);
+    if (!src || !dst) { net_errno=22; return NULL; }
+    const unsigned char *a=src;
+    char text[16];
+    int length=snprintf(text,sizeof(text),"%u.%u.%u.%u",a[0],a[1],a[2],a[3]);
+    if (length<0 || (uint32_t)length>=size) { net_errno=28; return NULL; }
+    memcpy(dst,text,(size_t)length+1);
+    return dst;
 }
 static ABI int32_t netctl_state(int32_t *state) { if (!state) return NET_CTL_INVALID_ADDR; *state=0; return 0; }
 static ABI int32_t netctl_info(int code,void *info) { (void)code; (void)info; return NET_CTL_NOT_CONNECTED; }
@@ -606,28 +629,6 @@ static const RuntimeExport exports[]={
     {"sceDiscMapIsRequestOnHDD",discmap_on_hdd}, {"sceDiscMap_8A828CAEE7EDD5E9",discmap_8a82},
     {"sceVoiceInit",ok_void}, {"sceVoiceEnd",ok_void},
 };
-/* Co-op (BB_ONLINE=1): network and PSN calls go to the shadNet libraries in bbgpu when they
- * implement them. Trophies, voice and the store/profile dialogs stay here. */
-static int online_symbol(const char *symbol) {
-    static const char *const online[]={"sceNet","sceNp","sceHttp","sceSsl"};
-    static const char *const local[]={"sceNpTrophy","sceNpCommerce","sceNpProfileDialog"};
-    int match=0;
-    for (size_t i=0;i<sizeof(online)/sizeof(*online);++i)
-        if (!strncmp(symbol,online[i],strlen(online[i]))) match=1;
-    for (size_t i=0;i<sizeof(local)/sizeof(*local);++i)
-        if (!strncmp(symbol,local[i],strlen(local[i]))) match=0;
-    return match;
-}
 uintptr_t runtime_services_resolve(const char *name) {
-    static int online=-1;
-    if (online<0) { const char *v=getenv("BB_ONLINE"); online=v && v[0]=='1'; }
-    if (online) {
-        const char *symbol=runtime_symbol(name);
-        if (symbol && online_symbol(symbol)) {
-            uintptr_t address=bbgpu_resolve(name);
-            if (address) return address;
-            printf("Co-op: %s has no online version; using the offline one\n",symbol);
-        }
-    }
     return RUNTIME_LOOKUP(exports,name);
 }

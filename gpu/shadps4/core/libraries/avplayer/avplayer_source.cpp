@@ -69,6 +69,16 @@ bool AvPlayerSource::Init(const AvPlayerInitData& init_data, std::string_view pa
         context->flags |= AVFMT_FLAG_CUSTOM_IO;
     };
 
+    // Lone Hunter: FFmpeg may only read local files. A media file that names a network address (a
+    // playlist, a reference) is refused by FFmpeg itself instead of being fetched.
+    const auto open_input = [](AVFormatContext** format, const char* url) {
+        AVDictionary* options = nullptr;
+        av_dict_set(&options, "protocol_whitelist", "file", 0);
+        const int result = avformat_open_input(format, url, nullptr, &options);
+        av_dict_free(&options);
+        return result;
+    };
+
     if (init_data.file_replacement.open != nullptr) {
         LOG_INFO(Lib_AvPlayer, "Opening {} through the game-provided file replacement", path);
         m_up_data_streamer = std::make_unique<AvPlayerFileStreamer>(init_data.file_replacement);
@@ -77,7 +87,7 @@ bool AvPlayerSource::Init(const AvPlayerInitData& init_data, std::string_view pa
             return false;
         }
         attach_custom_io();
-        if (AVPLAYER_IS_ERROR(avformat_open_input(&context, nullptr, nullptr, nullptr))) {
+        if (AVPLAYER_IS_ERROR(open_input(&context, nullptr))) {
             return false;
         }
     } else {
@@ -89,7 +99,7 @@ bool AvPlayerSource::Init(const AvPlayerInitData& init_data, std::string_view pa
             return false;
         }
         LOG_INFO(Lib_AvPlayer, "Opening {} from host path {}", path, host);
-        if (AVPLAYER_IS_ERROR(avformat_open_input(&context, host, nullptr, nullptr))) {
+        if (AVPLAYER_IS_ERROR(open_input(&context, host))) {
             return false;
         }
     }

@@ -62,6 +62,8 @@ uintptr_t runtime_lookup(const RuntimeExport *table, size_t count, const char *n
 uintptr_t runtime_kernel_resolve(const char *name);
 uintptr_t runtime_file_resolve(const char *name);
 uintptr_t runtime_services_resolve(const char *name);
+/* IPv4 text to its four bytes (sceNetInetPton): 1, or 0 for text that is not an address. */
+int runtime_ipv4_parse(const char *src, unsigned char out[4]);
 void runtime_file_report(void);
 void runtime_file_configure(const char *app0, const char *user);
 int runtime_file_mount(const char *guest, const char *host);
@@ -96,8 +98,6 @@ void runtime_rebirth_set_image(unsigned char *base);
 int runtime_rebirth(void);
 int runtime_rebirth_free_level(int level);
 void runtime_rebirth_closed(void);
-/* The Discord status (runtime_discord.c): started once the game image is loaded. */
-void runtime_discord_start(unsigned char *base);
 void runtime_savedata_configure(const char *title);
 uintptr_t runtime_savedata_resolve(const char *name);
 void runtime_savedata_report(void);
