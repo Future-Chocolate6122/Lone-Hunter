@@ -1,0 +1,83 @@
+{
+ "about": "Third-party binaries and data shipped in the Lone Hunter Windows package, each reviewed as docs/SECURITY_REVIEW.md describes. packaging/windows/package.sh refuses a file whose SHA-256 differs from this list.",
+ "reviewed_on": "2026-12-03",
+ "components": [
+  {
+   "name": "AMD FidelityFX SDK 2.3.0 (FSR 4.1.1 DX12 upscaler, ML frame generation 4.0.1, loader)",
+   "source": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/releases/download/v2.3.0/FidelityFX-Samples-v2.3.0-prebuilt.zip",
+   "archive_sha256": "f90890b9323bb2f4f2404ac4cdc9395e8495ecdac6f7aa0bcdf1ad1848422273",
+   "license": "AMD FidelityFX SDK runtime license (packaging/windows/licenses/AMD-FSR-SDK-LICENSE.md)",
+   "files": {
+    "bin/amd_fidelityfx_upscaler_dx12.dll": "d0dcccc74a43c44ba435b7a369b456e0970d8a4464e4bd683119b374f2c9fb46",
+    "bin/amd_fidelityfx_framegeneration_dx12.dll": "02297beedd285e822d3a64f314cf00faf378dcec0edc47ff0c4dd71b3a8c2f18",
+    "bin/amd_fidelityfx_loader_dx12.dll": "e2d85aa05a9bd9ed8b38935fdf5199372cca6f74c12015143bb6f945ee1608aa"
+   },
+   "signature": "Advanced Micro Devices (Sectigo), chain valid at the timestamp",
+   "network_imports": "none",
+   "verdict": "ok"
+  },
+  {
+   "name": "Microsoft Direct3D 12 Agility SDK 1.616.0 (D3D12Core.dll, as AMD's SDK 2.3.0 ships it)",
+   "source": "AMD FidelityFX SDK 2.3.0 archive above; identical to https://www.nuget.org/packages/Microsoft.Direct3D.D3D12/1.616.0 (build/native/bin/x64/D3D12Core.dll)",
+   "license": "Microsoft (packaging/windows/licenses/Microsoft-D3D12-Agility-LICENSE.txt)",
+   "files": {
+    "bin/D3D12Core.dll": "83820d5eed8a35ad4ba1169d6b66545d3638225fc3f640702432360a38143bc5"
+   },
+   "signature": "Microsoft Corporation, chain valid at the timestamp",
+   "network_imports": "none",
+   "verdict": "ok"
+  },
+  {
+   "name": "AMD FidelityFX SDK 2.4.0 (upscaler DX12 and Vulkan, frame generation DX12)",
+   "source": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK at 7539ae8b6568ad29ed78a753404351daf3b5cca7 (tag v2.4.0), Kits/FidelityFX/signedbin/",
+   "license": "AMD FidelityFX SDK runtime license (packaging/windows/licenses/AMD-FSR-SDK-2.4-LICENSE.md)",
+   "files": {
+    "bin/fsr24/amd_fidelityfx_upscaler_dx12.dll": "aad4fccccb29084a655f9a4f9f613bd22c8c03fb4a0f8840148cc6543b4ccace",
+    "bin/fsr24/amd_fidelityfx_upscaler_vk.dll": "4a7e895af6e0b615d40a84d59eb8c2b1054ad91cdd0c739567940270d51bdab7",
+    "bin/fsr24/amd_fidelityfx_framegeneration_dx12.dll": "e6843252f58b0341a0d80f6a20bc0d840643ee95bc48c22cac08745344577bb6"
+   },
+   "signature": "Advanced Micro Devices (Sectigo), chain valid at the timestamp",
+   "network_imports": "none",
+   "verdict": "ok"
+  },
+  {
+   "name": "fsr4vk 0.4.3 with the AMD descriptor heap fix (FSR 4.1.1 on Vulkan), built from source",
+   "source": "https://github.com/dvj5411/fsr4vk at 7c04e511195bf4420a060d64df84d625a37457e0 + packaging/windows/fsr4vk/fsr4vk-descriptor-heaps.patch, built by packaging/windows/build_fsr4vk.sh",
+   "license": "GPL-3.0 (provider), MIT (AMD shader and model data), BSD (zstd decoder)",
+   "files": {
+    "fsr4vk/amd_fidelityfx_upscaler_vk.dll": "built here; not byte-for-byte reproducible, checked by exports and imports"
+   },
+   "expected_exports": ["ffxConfigure", "ffxCreateContext", "ffxDestroyContext", "ffxDispatch", "ffxQuery"],
+   "expected_imports": ["kernel32.dll", "msvcrt.dll", "vulkan-1.dll"],
+   "signature": "unsigned (our own build)",
+   "network_imports": "none",
+   "verdict": "ok: replaces the binary of 0xCydral's release"
+  },
+  {
+   "name": "FSR 4 v07 INT8 model assets (SPIR-V passes and weights)",
+   "source": "https://github.com/FireBurn/Q2RTX at ae8d628fae208813172446d1e49ed94150b04658, baseq2/fsr4_shaders",
+   "license": "MIT (AMD FidelityFX SDK FSR 4 source), LICENSE-FSR4-v07.txt",
+   "files": "packaging/windows/fsr4-v07.json (189 files, each by SHA-256)",
+   "checks": "170 SPIR-V modules valid (spirv-val, Vulkan 1.3); 6 JSON manifests parse; the .bin files are model weights read into GPU buffers, not CPU code",
+   "network_imports": "not applicable (GPU shaders and data)",
+   "verdict": "ok: now pinned by hash and always in the package (the launcher downloaded them before, unchecked)"
+  },
+  {
+   "name": "NVIDIA DLSS SDK 310.9.16 runtime (DLSS Super Resolution and Frame Generation)",
+   "source": "https://github.com/NVIDIA/DLSS at 9981c6350dc58c0ce21f024fd65e31e851c31689 (tag v310.9.16), lib/Windows_x86_64/rel/",
+   "license": "NVIDIA RTX SDK license (LICENSE.txt of the SDK)",
+   "files": {
+    "bin/nvngx_dlss.dll": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e",
+    "bin/nvngx_dlssg.dll": "8d59d49b36410dd6b62fef2503a5871d347415bd85d943fa0848563a95dd50c7"
+   },
+   "signature": "NVIDIA Corporation (DigiCert), chain valid at the timestamp",
+   "network_imports": "none",
+   "notes": "Over-the-air DLSS updates are opt-in (NVSDK_NGX_UpdateFeature); the bridge never calls it.",
+   "verdict": "ok; pending: the bridge bbport_dlss.dll needs MSVC (see docs/SECURITY_REVIEW.md)"
+  },
+  {
+   "name": "MSYS2 CLANG64 runtime DLLs (libc++, SDL3, FFmpeg, fmt, Zydis, xxhash, ...) and the frozen launcher (Python, PyInstaller, Pillow)",
+   "verdict": "pending: reviewed when the Windows package is built (docs/SECURITY_REVIEW.md)"
+  }
+ ]
+}

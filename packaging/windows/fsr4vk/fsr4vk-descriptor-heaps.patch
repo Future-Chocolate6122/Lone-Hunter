@@ -1,0 +1,93 @@
+diff --git a/native/quality-context.hpp b/native/quality-context.hpp
+index daea410..65d0c32 100644
+--- a/native/quality-context.hpp
++++ b/native/quality-context.hpp
+@@ -506,8 +506,9 @@ public:
+         check(vkCreateSampler(device, &sampler_info, nullptr, &sampler),
+               "vkCreateSampler");
+ 
+-        const VkDescriptorBindingFlags variable_descriptor_count =
+-            VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT;
++        // No VARIABLE_DESCRIPTOR_COUNT: descriptor buffers always use the full 128, and AMD's
++        // Windows driver may report a layout size that omits a variable-count binding's maximum.
++        const VkDescriptorBindingFlags heap_binding_flags = 0;
+         const std::array<VkDescriptorType, 6> mutable_types{{
+             VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
+             VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+@@ -541,7 +542,7 @@ public:
+         VkDescriptorSetLayoutBindingFlagsCreateInfo sampler_heap_flags{
+             VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO};
+         sampler_heap_flags.bindingCount = 1;
+-        sampler_heap_flags.pBindingFlags = &variable_descriptor_count;
++        sampler_heap_flags.pBindingFlags = &heap_binding_flags;
+         create_set_layout(0, &sampler_heap_binding, 1, &sampler_heap_flags,
+                           VK_DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT);
+ 
+@@ -552,7 +553,7 @@ public:
+              VK_SHADER_STAGE_COMPUTE_BIT, nullptr},
+         }};
+         const std::array<VkDescriptorBindingFlags, 2> image_heap_flag_values{{
+-            0, variable_descriptor_count}};
++            0, heap_binding_flags}};
+         const std::array<VkMutableDescriptorTypeListEXT, 2> image_heap_lists{{
+             {0, nullptr}, mutable_list}};
+         VkMutableDescriptorTypeCreateInfoEXT image_heap_mutable_info{
+@@ -579,7 +580,7 @@ public:
+             VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO};
+         buffer_heap_flags.pNext = &buffer_heap_mutable_info;
+         buffer_heap_flags.bindingCount = 1;
+-        buffer_heap_flags.pBindingFlags = &variable_descriptor_count;
++        buffer_heap_flags.pBindingFlags = &heap_binding_flags;
+         create_set_layout(2, &buffer_heap_binding, 1, &buffer_heap_flags,
+                           VK_DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT);
+ 
+@@ -664,6 +665,31 @@ public:
+             get_binding_offset(device, set_layouts[index], descriptor_bindings[index],
+                                &descriptor_binding_offsets[index]);
+         }
++        if(build_message) {
++            // One line, logged before DescriptorLayout can throw, so a failing driver still reports it.
++            const auto& p=descriptor_properties;
++            const auto robust_text=robust_buffer_access ? std::to_string(int(*robust_buffer_access)) : std::string("unknown");
++            const auto pair=[](VkDeviceSize plain,VkDeviceSize robust){return std::to_string(plain)+"/"+std::to_string(robust);};
++            std::string line="descriptor_heaps robust="+robust_text+
++                " sampler="+std::to_string(p.samplerDescriptorSize)+
++                " uniformBuffer(plain/robust)="+pair(p.uniformBufferDescriptorSize,p.robustUniformBufferDescriptorSize)+
++                " storageBuffer="+pair(p.storageBufferDescriptorSize,p.robustStorageBufferDescriptorSize)+
++                " uniformTexelBuffer="+pair(p.uniformTexelBufferDescriptorSize,p.robustUniformTexelBufferDescriptorSize)+
++                " storageTexelBuffer="+pair(p.storageTexelBufferDescriptorSize,p.robustStorageTexelBufferDescriptorSize)+
++                " sampledImage="+std::to_string(p.sampledImageDescriptorSize)+
++                " storageImage="+std::to_string(p.storageImageDescriptorSize);
++            const auto mutable_stride=fsr4vk::DescriptorLayout::mutable_size(p,robust_buffer_access.value_or(false));
++            for (std::size_t index=0;index<descriptor_layout_sizes.size();++index) {
++                const auto computed=index==0 ? p.samplerDescriptorSize : mutable_stride;
++                const auto size=descriptor_layout_sizes[index],offset=descriptor_binding_offsets[index];
++                const auto implied=size>=offset ? (size-offset)/kDescriptorCount : VkDeviceSize(0);
++                line+=" | set"+std::to_string(index)+" size="+std::to_string(size)+" offset="+std::to_string(offset)+
++                      " stride="+std::to_string(computed)+" implied="+std::to_string(implied);
++                if(implied!=computed)
++                    line+=std::string(" !!! STRIDE_MISMATCH")+(implied<computed ? " (implied<computed: layout check will fail)" : " (implied>computed)");
++            }
++            build_message(line);
++        }
+         // Properties determine descriptor strides; queried set sizes only bound
+         // the allocation. Drivers are allowed to pad the overall layouts.
+         descriptor_layout=fsr4vk::DescriptorLayout(descriptor_properties,descriptor_layout_sizes,
+diff --git a/provider/ffx_vk_provider.cpp b/provider/ffx_vk_provider.cpp
+index f265dcc..a84f677 100644
+--- a/provider/ffx_vk_provider.cpp
++++ b/provider/ffx_vk_provider.cpp
+@@ -806,8 +806,11 @@ static ffxReturnCode_t dispatchImpl(
+                 provider->apiVersion,
+                 (provider->flags & FFX_UPSCALE_ENABLE_AUTO_EXPOSURE)==0,provider->version==kVersion411Id,
+                 provider->robust_buffer_access,provider->native_mixed_dot_enabled,
+-                provider->diagnostic_path.empty() ? std::function<void(const std::string&)>{} :
+-                    std::function<void(const std::string&)>{[path=provider->diagnostic_path,id=provider->diagnostic_id](const auto& text){write_diagnostic(path,id,text);}},
++                // The descriptor_heaps line also goes to the host's message callback (the port's log);
++                // it must not depend on FSR4_VK_LOG being set.
++                std::function<void(const std::string&)>{[provider,path=provider->diagnostic_path,id=provider->diagnostic_id](const std::string& text){
++                    if(text.rfind("descriptor_heaps ",0)==0) provider_message(*provider,FFX_API_MESSAGE_TYPE_WARNING,text);
++                    else write_diagnostic(path,id,text);}},
+                 provider->queue_family_index);
+             core=created.get();
+             provider->cores[selected_preset]=std::move(created);
