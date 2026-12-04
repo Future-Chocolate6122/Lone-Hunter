@@ -12,7 +12,6 @@ import os
 from pathlib import Path
 import re
 import time
-import webbrowser
 
 from PIL import ImageTk
 
@@ -39,12 +38,6 @@ STATE_COLORS = {'ok': theme.GOLD_LIGHT, 'warn': theme.AMBER, 'bad': theme.BLOOD_
 STATE_ICONS = {'ok': 'ok', 'warn': 'warn', 'bad': 'error'}
 PART_ICONS = {'gpu': theme.ICON['display'], 'cpu': theme.ICON['cpu'], 'ram': theme.ICON['ram']}
 PART_TITLES = {'gpu': 'Graphics card', 'cpu': 'Processor', 'ram': 'Memory'}
-
-
-def saves_by_bbsc(save):
-    """A copy Seamless co-op (BBSC) made in its bbsc/save-backups before it changed a character: its own
-    characters, with its items in them."""
-    return '/bbsc/save-backups/' in Path(save.folder).as_posix().lower()
 
 
 def tier_color(tier):
@@ -730,8 +723,6 @@ class SetupMixin:
         from Picture & performance (view 'picture')."""
         import platform
         import time as clock
-        if self.update_installing():
-            return
         if self.process or bench.game_pids():
             self.messagebox.showinfo('Bloodborne', _('Close the game first.'))
             return
@@ -798,7 +789,7 @@ class SetupMixin:
                 'Windows': platform.version(), 'Game': ' '.join(L.game_info(self.var('game_dir', 'app').get()) or ()),
                 'Settings': self.diagnostics().split('Settings: ', 1)[-1].split('\n', 1)[0]}
         folder = self.tests_dir() / (clock.strftime('%Y-%m-%d_%H%M%S') + '_' + mode)
-        settings = {**self.app, 'online': False, 'fullscreen': True}
+        settings = {**self.app, 'fullscreen': True}
         test = bench.Test(L.PORT_DIR, L.run_command(), L.game_environment(settings), self.normal_user_dir(),
                           self.var('game_dir', 'app').get(),
                           L.ini_path().read_text(encoding='utf-8') if L.ini_path().is_file() else '',
@@ -882,7 +873,7 @@ class SetupMixin:
         report = Path(folder) / 'report.html'
         if report.is_file():
             ttk.Button(self.bench_apply, text=_('Open the report'), style='Card.Accent.TButton',
-                       command=lambda: webbrowser.open(report.as_uri())).pack(side='left', pady=(px(8), 0))
+                       command=lambda: os.startfile(report)).pack(side='left', pady=(px(8), 0))
 
         def export():
             import bbport_report
@@ -958,56 +949,39 @@ class SetupMixin:
     def normal_user_dir(self):
         return Path(self.var('user_dir', 'app').get() or L.DATA_DIR / 'user')
 
-    def plays_seamless(self):
-        return L.plays_seamless({'online': self.var('online', 'app').get(),
-                                 'online_pool': self.var('online_pool', 'app').get()})
-
     def save_user_dir(self):
-        """The saves the next start plays: Seamless co-op's own while it is chosen (L.saves_user_dir)."""
-        return self.normal_user_dir() / saves.COOP_SAVES if self.plays_seamless() else self.normal_user_dir()
+        """The saves the next start plays (L.saves_user_dir)."""
+        return self.normal_user_dir()
 
     def save_target(self):
         return saves.target_dir(self.save_user_dir(), self.var('game_dir', 'app').get())
 
-    def shows_seamless(self):
-        """The Saves page shows Seamless co-op's characters: as its switch is set (both kinds stay reachable
-        there), else as the next start plays."""
-        view = getattr(self, 'saves_view', None)
-        return view.get() == 'seamless' if view is not None else self.plays_seamless()
-
     def shown_user_dir(self):
-        """The saves the Saves page shows and works on (backups, imports): its switch's kind."""
-        return self.normal_user_dir() / saves.COOP_SAVES if self.shows_seamless() else self.normal_user_dir()
+        """The saves the Saves page shows and works on (backups, imports)."""
+        return self.normal_user_dir()
 
     def shown_target(self):
         return saves.target_dir(self.shown_user_dir(), self.var('game_dir', 'app').get())
 
-    def find_saves(self, on_done, seamless=None):
+    def find_saves(self, on_done):
         """Searches this PC for saves in a helper thread (it walks folders), then calls on_done(sets)
-        in the Tk thread; one search at a time, its result kept for the next card. `seamless`: for Seamless
-        co-op's characters (the Saves page's switch), else for what the next start plays."""
+        in the Tk thread; one search at a time, its result kept for the next card."""
         import threading
         self.save_waiters = getattr(self, 'save_waiters', []) + [on_done]
         if getattr(self, 'save_searching', False):
             return
         self.save_searching = True
-        seamless = self.plays_seamless() if seamless is None else seamless
         port, game = L.PORT_DIR, self.var('game_dir', 'app').get()
-        user = self.normal_user_dir() / saves.COOP_SAVES if seamless else self.normal_user_dir()
-        mine = saves.target_dir(user, game)
-        # Seamless co-op is offered the normal characters to copy in (never the other way: BBSC changes the
-        # items of the characters it plays).
-        normal = saves.target_dir(self.normal_user_dir(), game) if seamless else None
+        mine = saves.target_dir(self.normal_user_dir(), game)
 
         def work():
             try:
-                found = saves.scan(port, game, exclude=[mine],
-                                   extra=[(_('Your normal characters'), normal)] if normal else (), seamless=seamless)
+                found = saves.scan(port, game, exclude=[mine])
             except Exception:  # a search must never take the launcher down
                 found = []
 
             def done():
-                self.save_searching, self.save_found, self.save_found_seamless = False, found, seamless
+                self.save_searching, self.save_found = False, found
                 waiters, self.save_waiters = self.save_waiters, []
                 for waiter in waiters:
                     waiter(found)
@@ -1057,18 +1031,7 @@ class SetupMixin:
                                                        'choose their folder.'),
                                           bg=theme.CARD, fg=theme.MUTED, font=(theme.BODY, 9), justify='left',
                                           anchor='w'), 640).pack(fill='x', pady=(top, 0))
-            # On the Saves page by kind: for Seamless co-op the normal characters first (to copy in), then its own
-            # safety copies, then other versions; for the normal saves never Seamless co-op's copies (its items).
-            seamless = self.shows_seamless() if manager else self.plays_seamless()
-            normal = _('Your normal characters')
             groups = [(None, list(sets or []))]
-            if manager:
-                copies = [s for s in sets or [] if saves_by_bbsc(s)]
-                rest = [s for s in sets or [] if not saves_by_bbsc(s)]
-                groups = ([(None, [s for s in rest if s.source == normal]),
-                           (_('Safety copies Seamless co-op made before it changed a character'), copies),
-                           (_('Other versions on this PC'), [s for s in rest if s.source != normal])]
-                          if seamless else [(None, rest)])
             listed = [save for _heading, items in groups for save in items][:limit or None]
             for index, (heading, items) in enumerate(groups):
                 items = [save for save in items if save in listed]
@@ -1078,7 +1041,7 @@ class SetupMixin:
                 # Other versions (the last group) folded to a few: a PC with many old installs listed dozens.
                 folded = manager and not state.get('all') and index == len(groups) - 1 and len(items) > 4
                 for save in items[:4] if folded else items:
-                    self.found_line(body, save, search, seamless and manager and save.source == normal, manager)
+                    self.found_line(body, save, search, manager)
                 if folded:
                     more = tk.Label(body, text=_('Show all {}').format(len(items)) + '  ›', bg=theme.CARD, fg=theme.GOLD,
                                     cursor='hand2', font=(theme.BODY_MEDIUM, 9))
@@ -1105,13 +1068,10 @@ class SetupMixin:
             if hide_empty and not card.winfo_ismapped():
                 card.pack(**card.pack_options)
 
-        def kind():
-            return self.shows_seamless() if manager else self.plays_seamless()
-
         def search():
             state['sets'] = None
             draw()
-            self.find_saves(show, kind())
+            self.find_saves(show)
 
         def choose():
             chosen = self.choose_save_folder()
@@ -1121,30 +1081,28 @@ class SetupMixin:
                 if hide_empty and not card.winfo_ismapped():
                     card.pack(**card.pack_options)
         def start():  # after the caller placed the card (and gave hide_empty its pack_options)
-            if getattr(self, 'save_found', None) is not None and not getattr(self, 'save_searching', False)                     and getattr(self, 'save_found_seamless', None) == kind():
+            if getattr(self, 'save_found', None) is not None and not getattr(self, 'save_searching', False):
                 show(self.save_found)
             else:
                 if not hide_empty:
                     draw()
-                self.find_saves(show, kind())
+                self.find_saves(show)
         self.root.after_idle(start)
         card.redraw = draw
         card.search = search
         return card
 
-    def found_line(self, body, save, search, copy_in, manager):
-        """One found save: where it is from, its characters and when they were played, its folder, and Import
-        (Copy into Seamless co-op for the normal characters on Seamless co-op's side)."""
+    def found_line(self, body, save, search, manager):
+        """One found save: where it is from, its characters and when they were played, its folder, and Import."""
         tk, ttk, px = self.tk, self.ttk, self.px
         tk.Frame(body, bg=theme.BORDER, height=1).pack(fill='x', pady=(px(10), px(8)))
         line = tk.Frame(body, bg=theme.CARD)
         line.pack(fill='x')
-        ttk.Button(line, text=_('Copy into Seamless co-op') if copy_in else _('Import'),
-                   style='Card.Accent.TButton' if copy_in else 'Card.TButton',
+        ttk.Button(line, text=_('Import'), style='Card.TButton',
                    command=lambda: self.import_save(save, search, shown=manager)).pack(side='right', anchor='center')
         words = tk.Frame(line, bg=theme.CARD)
         words.pack(side='left', fill='x', expand=True)
-        source = _('Safety copy by Seamless co-op') if saves_by_bbsc(save) else save.source
+        source = save.source
         # wrapped at the room beside the Import button: a long folder was cut off there in a narrow window
         for text, fg, font, top in ((source, theme.GOLD_LIGHT, (theme.BODY_SEMI, 10), 0),
                                     (self.describe_save(save) + '  ·  ' + _('last played {}').format(save.when()),
@@ -1172,19 +1130,12 @@ class SetupMixin:
         return sorted(usable, key=lambda s: -s.modified)
 
     def import_save(self, save, refresh, shown=False):
-        """`shown`: into the kind the Saves page shows (its switch), else into what the next start plays."""
+        """`shown`: from the Saves page, else from the setup guide (both into this port's saves)."""
         if self.game_running():
             self.messagebox.showinfo('Bloodborne', _('Close the game first; it writes its saves while it runs.'))
             return
         user, here = (self.shown_user_dir(), self.shown_target()) if shown else (self.save_user_dir(),
                                                                                  self.save_target())
-        if saves.from_seamless(save.folder) and user.name != saves.COOP_SAVES:
-            # Checked where the saves are written, whichever card or chosen folder offered it (the setup guide
-            # offered BBSC's copies for the normal saves, 2026-11-02).
-            self.messagebox.showerror('Bloodborne', _("These are Seamless co-op's characters, with its own items in "
-                                                      "them: they can only go into Seamless co-op's characters "
-                                                      '(Saves page, Seamless co-op characters).'))
-            return
         mine = saves.SaveSet('', here) if saves.is_save_folder(here) else None
         question = _('Import the saves from {} ({}, last played {})?').format(
             save.source, self.describe_save(save), save.when())
@@ -1221,25 +1172,10 @@ class SetupMixin:
 
     def refresh_saves(self, only_if_changed=False):
         """The characters and the backups drawn anew (on a page change only when the files changed)."""
-        if getattr(self, 'saves_mode', None) is not None and self.saves_mode.winfo_exists():
-            self.saves_mode.configure(text=self.saves_mode_text())
-        if getattr(self, 'saves_pills', None):
-            self.saves_pills()
-        seamless = self.shows_seamless()
-        if getattr(self, 'found_title', None) is not None and self.found_title.winfo_exists():
-            self.found_title.configure(text=_('Bring characters into Seamless co-op') if seamless
-                                       else _('From other versions'))
-            self.found_note.configure(text=_("Copies a save into Seamless co-op's characters: your normal characters, a "
-                                             "copy Seamless co-op made, or another version. Seamless co-op's "
-                                             'characters are backed up first; the copied save stays as it is.')
-                                      if seamless else
-                                      _('Characters from shadPS4, Awaken\'s port or a PS4 export: found on '
-                                        'this PC and copied into this port\'s saves folder. Your current saves are '
-                                        'backed up first.'))
-        found = getattr(self, 'found_view', None)
-        if found is not None and found.winfo_exists() and getattr(self, 'found_kind', None) != seamless:
-            self.found_kind = seamless
-            found.search()  # the other kind's list (Seamless co-op is offered the normal characters)
+        if getattr(self, 'found_note', None) is not None and self.found_note.winfo_exists():
+            self.found_note.configure(text=_('Characters from shadPS4, Awaken\'s port or a PS4 export: found on '
+                                             'this PC and copied into this port\'s saves folder. Your current saves '
+                                             'are backed up first.'))
         made_from = (str(self.shown_target()), L.folder_entries(self.shown_target()),
                      L.folder_entries(saves.backup_dir(self.shown_user_dir())), self.var('game_dir', 'app').get(),
                      self.var('language', 'app').get())
@@ -1250,23 +1186,6 @@ class SetupMixin:
             card = getattr(self, view, None)
             if card is not None and card.winfo_exists():
                 card.redraw()
-
-    def saves_mode_text(self):
-        """Which characters the page shows, and which ones Play starts with (they can differ: the switch only
-        looks; Online play chooses)."""
-        if getattr(self, 'saves_view', None) is None:
-            return ''
-        shown, played = self.shows_seamless(), self.plays_seamless()
-        if shown and played:
-            return _('Play starts with these characters: Seamless co-op is chosen on Online play. Your normal '
-                     'characters stay apart and untouched.')
-        if shown:
-            return _("These are Seamless co-op's own characters. Play starts with your normal ones: Seamless co-op "
-                     'is not chosen on Online play.')
-        if played:
-            return _("These are your normal characters, untouched by Seamless co-op. Play starts with Seamless "
-                     "co-op's characters: it is chosen on Online play.")
-        return _('Play starts with these characters.')
 
     def characters_card(self, parent):
         """This port's characters: what each is now (level, attributes, weapons, the bosses it beat)
@@ -1687,20 +1606,12 @@ class SetupMixin:
         words.pack(side='left', fill='both', expand=True, padx=(px(10), px(14)), pady=px(10))
         tk.Label(words, text=_('Only with your own copy of the game'), bg=bg, fg=theme.BLOOD_LIGHT, font=(theme.BODY_SEMI, 11),
                  anchor='w').pack(anchor='w')
-        self.wrap_within(tk.Label(words, text=_("The port does not come with the game, and we can't give out game "
-                                                'files or help anyone find them. Asking for them or sharing them '
-                                                'breaks rule 2 of the community Discord and can get you banned.'),
+        self.wrap_within(tk.Label(words, text=_("The port does not come with the game, and it can't give out game "
+                                                'files or help anyone find them: use a dump of a game you own.'),
                                   bg=bg, fg=theme.TEXT, font=(theme.BODY, 10), justify='left', anchor='w'),
                          wrap).pack(fill='x', pady=(px(4), 0))
         return box
 
-    def link(self, parent, text, url, bg):
-        label = self.tk.Label(parent, text=text + '  ↗', bg=bg, fg=theme.GOLD_LIGHT, cursor='hand2',
-                              font=(theme.BODY_MEDIUM, 9))
-        label.bind('<Button-1>', lambda _e: webbrowser.open(url))
-        label.bind('<Enter>', lambda _e: label.configure(fg=theme.TEXT_STRONG))
-        label.bind('<Leave>', lambda _e: label.configure(fg=theme.GOLD_LIGHT))
-        return label
 
     def gpu_choices(self):
         """(id, label) of every card in the list, the detected one first."""
@@ -1987,52 +1898,22 @@ class SetupMixin:
         done = self.app.get('last_measure') or {}
         report = Path(done.get('folder', '')) / 'report.html'
         if report.is_file():
-            webbrowser.open(report.as_uri())
+            os.startfile(report)
 
     def build_saves(self):
         px = self.px
         f = self.scrolled_page('saves', _('Saves'),
                                _('Your characters: bring them from another version, back them up, put a backup back.'))
         self.section(f, _('Your characters'), top=4)
-        tk = self.tk
-        if L.BBSC_LAUNCH.exists():
-            # Two kinds of characters with Seamless co-op: a switch to look at either; Online play decides which
-            # one Play starts with (marked ▶ here).
-            self.saves_view = tk.StringVar(value='seamless' if self.plays_seamless() else 'normal')
-            strip = tk.Frame(f, bg=L.PANEL)
-            strip.grid(row=self.next_row(f), column=0, columnspan=2, sticky='w', pady=(0, px(8)))
-            pills = {}
-            for value, text in (('normal', _('Normal characters')), ('seamless', _('Seamless co-op characters'))):
-                pill = tk.Label(strip, text=text, bg=theme.CARD, font=(theme.BODY_SEMI, 10), padx=px(14),
-                                pady=px(6), cursor='hand2', highlightthickness=px(1))
-                pill.pack(side='left', padx=(0, px(6)))
-                pill.bind('<Button-1>', lambda _e, v=value: self.saves_view.set(v))
-                pills[value] = (pill, text)
-
-            def show_pills():
-                for value, (pill, text) in pills.items():
-                    on = self.saves_view.get() == value
-                    played = (value == 'seamless') == self.plays_seamless()
-                    pill.configure(text=text + ('  ▶' if played else ''), fg=theme.GOLD_LIGHT if on else theme.MUTED,
-                                   highlightbackground=theme.GOLD if on else theme.BORDER,
-                                   highlightcolor=theme.GOLD if on else theme.BORDER)
-            self.saves_pills = show_pills
-            self.saves_view.trace_add('write', lambda *_a: self.refresh_saves())
-            show_pills()
-        self.saves_mode = self.ttk.Label(f, text=self.saves_mode_text(), style='Muted.TLabel', justify='left',
-                                         wraplength=px(640))
-        self.saves_mode.grid(row=self.next_row(f), column=0, columnspan=2, sticky='w')
         self.characters_view = self.characters_card(f)
         self.characters_view.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we', pady=(px(4), 0))
         self.index_entry(self.characters_view, _('Your characters'), _('Saves'), 'characters')
-        # Getting characters before keeping copies of them: the found saves (Seamless co-op: bringing them in)
-        # above the backups.
+        # Getting characters before keeping copies of them: the found saves above the backups.
         self.found_title = self.section(f, _('From other versions'))
         self.found_note = self.wrap_within(self.ttk.Label(f, text='', style='Muted.TLabel', justify='left',
                                                           anchor='w'), 680)
         self.found_note.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we')
         found = self.found_view = self.saves_card(f, manager=True)  # drawn anew too: the search points at the card
-        self.found_kind = self.shows_seamless()
         found.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we', pady=(px(8), 0))
         self.index_entry(found, _('Import saves from other versions'), _('From other versions'), 'button:import')
         self.section(f, _('Backups'))
@@ -2163,8 +2044,6 @@ class SetupMixin:
                     self.state_line(drivers, 'info', _(text), L.PANEL, wrap=760).pack(fill='x', pady=px(3))
         draw_drivers()
         self.rating_views.append(draw_drivers)
-        self.link(f, _('Install guide and FAQ on bbport.de'), L.COMMUNITY_SITE + 'install/', L.PANEL).grid(
-            row=self.next_row(f), column=0, columnspan=2, sticky='w', pady=(px(16), 0))
 
     def your_pc(self):
         """{requirement row: (state, text)} for this PC."""
@@ -2194,7 +2073,7 @@ class SetupMixin:
         return yours
 
     def diagnostics(self):
-        """A plain summary for asking for help (Discord, forum), in English."""
+        """A plain summary for asking for help, in English."""
         import platform
         lines = [f'Bloodborne PC port launcher v{L.VERSION} - system check']
         gpu, manual, _name = self.detected_gpu()
@@ -2222,7 +2101,7 @@ class SetupMixin:
         self.root.clipboard_append(self.diagnostics())
         note = getattr(self, 'report_note', None)
         if note:
-            note.configure(text=_('Copied: paste it into your message on Discord or in the forum.'), fg=theme.GOLD_LIGHT)
+            note.configure(text=_('Copied: paste it where you ask for help.'), fg=theme.GOLD_LIGHT)
 
     def relaunch(self):
         """Saves and starts the launcher again (its language applies at start)."""
@@ -2343,7 +2222,7 @@ def game_checks(folder):
 
 # ---- the guide ------------------------------------------------------------------------------------
 STEPS = [('welcome', 'Awakening', 'Welcome'), ('check', 'Blood test', 'Check the game'),
-         ('picture', "Hunter's sight", 'Picture & controls'), ('carry', 'The Dream', 'Saves & online'),
+         ('picture', "Hunter's sight", 'Picture & controls'), ('carry', 'The Dream', 'Your saves'),
          ('ready', 'The hunt', 'Ready to play')]
 NUMERALS = ('I', 'II', 'III', 'IV', 'V')
 
@@ -2356,14 +2235,12 @@ class SetupGuide:
         self.app, self.tk, self.ttk, self.px = app, app.tk, app.ttk, app.px
         tk, px = self.tk, self.px
         self.step, self.fill, self.phase, self.choice, self.closed = 0, 0.0, 0.0, None, False
-        self.fsr4_download = tk.BooleanVar(value=True)
         self.frame_gen = tk.BooleanVar(value=False)
         self.fullscreen_offered = False  # the picture step turns fullscreen on once (its default)
-        self.online_offered = False  # the online step turns online play on once (its default)
         resume = app.app.pop('setup_resume', None) or {}  # after the launcher's language changed (relaunch)
         self.origin = tk.StringVar(value=resume.get('origin') or 'new')  # where the player comes from (step I)
         self.mode = tk.StringVar(value=app.app.get('ui_mode') or 'simple')  # the launcher's view (step V)
-        # Repeated from Help: the player's own choices (online, fullscreen, key bindings) are only
+        # Repeated from Help: the player's own choices (fullscreen, key bindings) are only
         # changed when they say so; the first setup sets the defaults.
         self.first = not app.var('setup_done', 'app').get()
         style = self.ttk.Style()
@@ -2525,7 +2402,7 @@ class SetupGuide:
                                                     'something you can fix now. Nothing leaves your PC.')),
             'picture': (_('Picture and controls'), _('Choose how it should feel; the settings for it come from your '
                                                      'hardware.')),
-            'carry': (_('Your characters and online play'), _('Bring your saves along, and play with others.')),
+            'carry': (_('Your characters'), _('Bring your saves along from other versions.')),
             'ready': (_('The hunt begins'), _('Everything is set. Press PLAY, or look around the launcher first.')),
         }
 
@@ -2592,8 +2469,6 @@ class SetupGuide:
         app.guide = None
         app.game_changed()
         app.show('play')
-        if not skipped and self.fsr4_download.get() and app.var('upscaler', 'ini').get() == 'fsr4' and L.fsr4_missing():
-            app.download_fsr4()
         if play and L.game_info(app.var('game_dir', 'app').get()):
             app.play()
 
@@ -2857,9 +2732,6 @@ class SetupGuide:
             ttk.Checkbutton(options, text=_('{} frame generation: higher frame rates, a little more input '
                                             'latency').format(name), variable=self.frame_gen,
                             style='Card.TCheckbutton').pack(anchor='w')
-        if r and hardware.upscaler_name(r.gpu) == 'FSR 4' and L.fsr4_missing():
-            ttk.Checkbutton(options, text=_('Download the FSR 4 files now (about 30 MB)'), variable=self.fsr4_download,
-                            style='Card.TCheckbutton').pack(anchor='w')
         device = self.card(body, pady=(px(14), 0))
         self.heading(device, _('What do you play with?'))
         # The launcher's own setting (also on Play and Controls): applied at once (set_play_with).
@@ -2872,54 +2744,22 @@ class SetupGuide:
                                 'Controls page.'), bg=theme.CARD, fg=theme.MUTED, font=(theme.BODY, 9),
                  justify='left', wraplength=px(660)).pack(anchor='w', pady=(px(6), 0))
 
-    # -- IV: saves and online --
+    # -- IV: saves --
     def step_carry(self, body):
-        app, tk, ttk, px = self.app, self.tk, self.ttk, self.px
+        app, tk, px = self.app, self.tk, self.px
         origin = self.origin.get()
         played = app.saves_card(body, limit=4, title=_('Your characters from other versions'),
                                 hide_empty=origin == 'new')
         played.pack_options = {'fill': 'x', 'pady': (0, px(14))}
         if origin != 'new':
             played.pack(fill='x', pady=(0, px(14)))
-        if not self.online_offered and self.first:  # on by default (SuperMedo Server), once
-            self.online_offered = True
-            app.var('online', 'app').set(True)
-            app.var('online_pool', 'app').set('supermedo')
-        online = self.card(body)
-        played.pack_options['before'] = online.master  # found later: above the online card
-        self.heading(online, _('Play with others'))
-        ttk.Checkbutton(online, text=_('Play online: messages, bloodstains, summons and co-op'),
-                        variable=app.var('online', 'app'), style='Card.TCheckbutton').pack(anchor='w')
-        pool = app.var('online_pool', 'app')
-        if pool.get() in ('supermedo', 'seamless'):
-            # The account's three ways in (bbport_signin): online on without an account stayed offline without a
-            # word, and Discord alone left a player with an account of their own to find the Online page.
-            tk.Label(online, text=_('With SuperMedo Server or Seamless co-op: one free account. Sign in with '
-                                    'Discord or with your Online ID and password, or make one.'), bg=theme.CARD,
-                     fg=theme.TEXT_SOFT, font=(theme.BODY, 9), justify='left',
-                     wraplength=px(660)).pack(anchor='w', pady=(px(6), 0))
-            status = tk.Label(online, text='', bg=theme.CARD, fg=theme.GOLD_LIGHT, font=(theme.BODY_SEMI, 10))
-            status.pack(anchor='w', pady=(px(8), 0))
-            again = ttk.Button(online, text=_('Sign in again'), style='Card.TButton',
-                               command=lambda: (again.pack_forget(), ways.pack(anchor='w', fill='x', pady=(px(8), 0))))
-            ways = tk.Frame(online, bg=theme.CARD)
-            npid, password = app.var('supermedo_npid', 'app'), app.var('supermedo_pass', 'app')
-
-            def show_supermedo():
-                # A sign-in may answer after the guide closed or moved to another step: its widgets are gone then.
-                if status.winfo_exists():
-                    signed = npid.get().strip() and password.get()
-                    status.configure(text=_('Signed in as {}').format(npid.get().strip()) if signed else
-                                     _('Not signed in yet'), fg=theme.GOLD_LIGHT if signed else theme.AMBER)
-                    for widget in (again, ways):
-                        widget.pack_forget()
-                    (again.pack(anchor='w', pady=(px(8), 0)) if signed else
-                     ways.pack(anchor='w', fill='x', pady=(px(8), 0)))
-            L.bbport_signin.build(app, ways, theme.CARD, show_supermedo, accent='Card.Accent.TButton')
-            show_supermedo()
-        tk.Label(online, text=_('A shadNet server instead, and every option: the Online play page. Offline needs '
-                                'nothing: untick it.'), bg=theme.CARD, fg=theme.MUTED, font=(theme.BODY, 9),
-                 justify='left', wraplength=px(660)).pack(anchor='w', pady=(px(10), 0))
+        offline = self.card(body)
+        played.pack_options['before'] = offline.master  # found later: above this card
+        self.heading(offline, _('Offline, on this PC only'))
+        tk.Label(offline, text=_('Lone Hunter plays offline and never connects to the internet: no accounts, no '
+                                 'online play, no updates or downloads. Your saves stay in your saves folder, '
+                                 'and the launcher keeps backups of them.'), bg=theme.CARD, fg=theme.TEXT_SOFT,
+                 font=(theme.BODY, 9), justify='left', wraplength=px(660)).pack(anchor='w')
 
     # -- V: ready --
     def step_ready(self, body):
@@ -2935,17 +2775,12 @@ class SetupGuide:
         preset = dict(L.PRESETS).get(get('preset', 'ini'), ('',))[0].split(' (')[0]
         fps = dict(L.FPS_MODES).get(get('fps_mode', 'app'), ('?',))
         goal = app.goal_name(get('goal', 'app'))
-        account = app.account_name()
-        online = (_('On, signed in as {}').format(account) if get('online', 'app') and account else
-                  _('On, sign-in still missing') if get('online', 'app') else _('Off'))
         rows = [(theme.ICON['folder'], _('Game'), (_('{} · version {}').format(get('game_dir', 'app'), info[1])
                                                    if info else _('not set')), None),
                 (theme.ICON['display'], _('Picture'), '  ·  '.join(
                     [goal, get('output_res', 'ini').replace('x', ' × '),
                      upscaler + (f' {preset}' if get('upscaler', 'ini') not in ('off', 'taa') else ''),
-                     _(*fps), _('Fullscreen', 'Полный экран') if get('fullscreen', 'app') else _('Window')]), None),
-                (theme.ICON['online'], _('Online'), online, theme.AMBER if get('online', 'app') and not
-                 account else None)]
+                     _(*fps), _('Fullscreen', 'Полный экран') if get('fullscreen', 'app') else _('Window')]), None)]
         expected = app.expectation()
         if expected:
             rows.append((theme.ICON['system'], _('Expected'), after_colon(expected[0]), expected[1]))

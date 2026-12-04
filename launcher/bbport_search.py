@@ -7,7 +7,7 @@ moment; settings of the expert view are found in the simple view too (and say so
 Every row, switch and folder field registers itself while the pages are built (index_entry);
 the pages, the Help topics and a few cards are added in search_ready(). Words in WORDS add the
 players' words to a setting (by its key), a page or a Help topic, in German and English. The side
-bar's expert view switch and website button are found too and marked where they are; a row shown
+bar's expert view switch is found too and marked where it is; a row shown
 only for another choice (index_only) is found with a note and leads to that choice.
 
 Players type questions ("where is clear shader cache", "how do i update"): the words around what
@@ -80,28 +80,14 @@ WORDS = {
     'cheat_no_death': 'unsterblich unverwundbar nie sterben god mode godmode immortal invincible',
     'button:shortcut': 'desktop verknupfung verknuepfung shortcut icon symbol',
     'button:steam': 'steam bibliothek library non-steam deck',
-    'button:seamless_shortcut': 'seamless coop co-op desktop verknupfung verknuepfung shortcut icon symbol',
-    'button:seamless_steam': 'seamless coop co-op steam bibliothek library non-steam deck',
     'button:port_folder': 'ordner port folder installation explorer',
-    'button:updates': 'update updates aktualisieren neue neueste version launcher latest newest',
-    'button:report': 'bericht report support zip discord fehler bug bugs melden',
+    'button:report': 'bericht report support zip fehler bug bugs melden',
     'button:game_files': 'spieldateien prufen pruefen verify integrity game files beschadigt kaputt damaged broken '
                          'dump checksum',
-    'button:discord': 'discord community gemeinschaft server einladung invite chat',
-    'button:forum': 'forum support frage question fragen ask thema topic beitrag post bbport.de',
     'button:benchmark': 'benchmark test messen route kathedrale cathedral fps tester',
     'button:shader_cache': 'shader cache leeren loschen clear schwarz schwarzer bildschirm black screen '
                            'grafikfehler treiber driver',
-    'button:versions': 'version versionen andere altere alte fruhere older old previous rollback downgrade upgrade '
-                       'zuruck installieren',
     'button:respec': 'respec umverteilen neu verteilen attribute attributpunkte punkte stats skillung',
-    'button:fsr4': 'fsr4 fsr 4 herunterladen download dateien fehlen assets',
-    'button:fsr4vk': 'fsr4vk fsr 4.1 fsr411 herunterladen download reparieren vulkan',
-    'online': 'online koop coop co-op multiplayer seamless freunde friends friend glocke bell beschworen summon '
-              'summoning invasion passwort password',
-    'online_pool': 'server online shadnet supermedo spielen mit play with koop coop co-op '
-                   'seamless freunde friends friend summon bell passwort password',
-    # "install" on the page only: alone it is the port's install guide (the side bar's website button)
     'mods_enabled': 'mods mod remaster texturen add hinzufugen',
     'translucent_window': 'transparent durchsichtig transparenz glas acrylic opacity deckkraft see through '
                           'unreadable unlesbar',
@@ -110,8 +96,6 @@ WORDS = {
     'on_play': 'schliessen beenden minimieren close minimize',
     'minimize_to_tray': 'tray taskleiste infobereich symbol notification area',
     'reopen_after_game': 'wieder oeffnen reopen back',
-    'discord_status': 'discord rich presence status profil profile activity aktivitaet',
-    'discord_stats': 'discord stats statistics level echoes blood echoes insight blut echoe einsicht',
     'menu_key': 'overlay menu insert hotkey taste einstellungen ingame in-game key rebind',
     'menu_pad': 'overlay menu l3 r3 select start controller gamepad combo',
     'windows_title_bar': 'titelleiste title bar caption rahmen fensterrahmen windows',
@@ -129,23 +113,6 @@ WORDS = {
                      'ps4 export',
     'button:trophies': 'erfolge trophaen trophies achievements ubernehmen importieren import transfer alte old '
                        'installation neuer new pc windows ssd zusammenfuhren merge platin verloren lost',
-    'online_npid': 'npid online id konto account shadnet',
-    'online_password': 'passwort password kennwort',
-    'online_server': 'server adresse address shadnet ip',
-    'online_webapi': 'webapi server',
-    'online_community': 'spielserver community server nachrichten blutflecken geister messages',
-    'supermedo_npid': 'konto account supermedo npid',
-    # the Online page's buttons ("log in" is joined to "login" in query_words); "melde" and "logge" for "wie melde
-    # ich mich an", whose "an" is a stop word ("melden" alone is a report)
-    'button:signin_supermedo': 'sign signin login einloggen anmelden anmeldung melde logge discord supermedo account '
-                               'konto connexion connecter iniciar sesion entrar accedi zaloguj войти вход',
-    'button:signin_password': 'sign signin login einloggen anmelden anmeldung passwort password kennwort online id '
-                              'npid supermedo account konto connexion mot de passe contrasena senha haslo пароль войти',
-    'button:signout': 'logout signout abmelden ausloggen account konto wechseln switch deconnexion выйти',
-    'button:create_account': 'account konto registrieren registrierung register signup erstellen anlegen neu new '
-                             'create supermedo email compte cuenta conta аккаунт',
-    'button:test_connection': 'verbindung connection testen test prufen check ping erreichbar reachable offline '
-                              'verbindungstest connexion conexion',
     'extra_env': 'umgebungsvariablen environment variablen env',
     'mouse:layout': 'dark souls ds3 wasd layout tastenbelegung keyboard tastatur maus',
     'mouse:stick': 'maus mouse steuert kamera bewegung stick',
@@ -167,7 +134,7 @@ WORDS = {
     # Launcher customization (the page key stays 'language'): the launcher's own language, look and shortcuts;
     # the game's text, voices and sound are on Gameplay
     'page:language': 'launcher anpassen customization customize aussehen look sprache language transparent tray '
-                     'verknupfung shortcut desktop steam discord',
+                     'verknupfung shortcut desktop steam',
     'page:gameplay': 'sprache language textsprache untertitel subtitles stimmen voices sprachausgabe synchro ton '
                      'sound audio lautstarke volume stumm mute intro tweaks anderungen spielername',
     'action:setup': 'einrichtung ersteinrichtung setup assistent guide wizard erster start first start neu '
@@ -175,19 +142,17 @@ WORDS = {
     # the side bar's own buttons
     'button:expert': 'experte expertenansicht expertenmodus expert ansicht view modus mode einfach simple mehr more '
                      'alle all optionen options einstellungen settings',
-    'button:site': 'website webseite homepage seite site faq guide anleitung install installation installieren',
     # Help's last card and the Picture page
     'button:copy_summary': 'kopieren copy zusammenfassung summary diagnose diagnostics zwischenablage clipboard specs',
     'button:show_log': 'log logs protokoll ausgabe output',
     'button:undo': 'ruckgangig zuruck revert vorher before previous empfehlung recommended',
     'page:trophies': 'erfolge trophaen trophies achievements platin',
-    'page:online': 'online koop coop multiplayer freunde friends friend shadnet anmelden discord',
     'page:mods': 'reihenfolge order ziehen drag drop mods mod remaster patches add install hinzufugen installieren',
     'page:system': 'pc hardware grafikkarte prozessor anforderungen requirements system',
     'page:picture': 'grafik bild leistung fps ziel flussig ausgewogen leise laptop akku',
     'page:graphics': 'grafik graphics alle einstellungen',
     'page:cheats': 'cheats unsterblich god mode tricks debug',
-    'page:advanced': 'erweitert update updates aktualisieren versionen diagnose diagnostics',
+    'page:advanced': 'erweitert diagnose diagnostics',
     'page:log': 'log protokoll ausgabe',
     'page:game': 'spieldateien spielordner ordner eboot dlc game files dump',
     'topic:page_file': 'absturz crash code 3 stürzt schliesst startet nicht speicher auslagerungsdatei ram guest memory',
@@ -210,12 +175,10 @@ WORDS = {
                        'switch',
     'topic:smartscreen': 'smartscreen windows geschutzt schutz warnung',
     'topic:black_screen': 'schwarz schwarzer bildschirm black screen shader cache leeren',
-    'topic:play_together': 'zusammen spielen freunde freund friends mitspielen coop co-op koop summon beschworen '
-                           'glocke bell party host gast guest multiplayer seamless',
 }
 # Korean players' own words where the Korean titles do not have them.
 for _key, _words in {'ui_language': '한국어 한글', 'language': '한국어 한글 자막', 'voice_language': '음성 더빙',
-                     'fullscreen': '전체화면', 'online': '멀티 협동 코옵', 'online_pool': '멀티 협동 코옵',
+                     'fullscreen': '전체화면',
                      'fps_mode': '렉 프레임', 'user_dir': '저장'}.items():
     WORDS[_key] = WORDS.get(_key, '') + ' ' + _words
 # With the game tests on (bbport_launcher_win.GAME_TESTS): their words, added to their pages.
@@ -345,7 +308,7 @@ class SearchMixin:
                                         'title': str(title), 'hint': str(hint or ''), 'key': key, 'reveal': reveal})
 
     def index_only(self, widgets, note, key):
-        """The settings in `widgets` show only for another choice (another online pool, another
+        """The settings in `widgets` show only for another choice (another
         upscaler): they stay findable, the result says `note` ("only with …"), and the jump marks the
         setting `key`, where that choice is made. The choice itself stays as the player set it."""
         names = {str(widget) for widget in widgets}
@@ -369,7 +332,7 @@ class SearchMixin:
         self.page_titles = titles
         pages = {str(frame): name for name, frame in self.pages.items()}
         if getattr(self, 'side', None) is not None:
-            pages[str(self.side)] = 'side'  # the side bar's own buttons: the expert view, the website
+            pages[str(self.side)] = 'side'  # the side bar's own buttons: the expert view
         entries = []
         for entry in getattr(self, 'search_settings', []):
             widget, page = entry['widget'], None

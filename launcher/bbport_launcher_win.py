@@ -22,87 +22,27 @@ import runpy
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import time
-import urllib.request
-import webbrowser
-import zipfile
 
 FROZEN = getattr(sys, 'frozen', False)
 PORT_DIR = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PORT_DIR / 'scripts'))
 import fetch_fsr4vk
 DATA_DIR = Path(os.environ.get('BB_DATA_DIR', PORT_DIR))
-# Co-op test build: its own settings, and no updates (a public release would replace it).
-COOP_TEST = False
-CONFIG_DIR = Path(os.environ.get('APPDATA', Path.home())) / ('bbport-launcher-coop' if COOP_TEST else 'bbport-launcher')
+CONFIG_DIR = Path(os.environ.get('APPDATA', Path.home())) / 'bbport-launcher'
 CONFIG_FILE = CONFIG_DIR / 'settings.json'
 PATCH_VERSION = '01.09'
 MAX_LOG_LINES = 6000
 NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
-# This build; GitHub release tags are windows-v<VERSION>.
+# This build.
 VERSION = '1.9.8.6'
-# A beta of VERSION (its number), or 0: shown as 'v1.9.5 beta 1', and the release of VERSION itself is
-# offered as its update.
-BETA = 0
-VERSION_TEXT = f'{VERSION} beta {BETA}' if BETA else VERSION
-BETA_PAGE = 'https://github.com/Bloodborne-Port-supermedo/bbport-supermedo/releases'
-# The port's Discord application (discord.com/developers: its Application ID; an art asset named
-# "bloodborne" is the picture). Empty: no Discord status, and its setting is not shown.
-DISCORD_APPLICATION_ID = '1563260197835907232'
-# Co-op: the community server that answers the game's own server requests.
-COMMUNITY_SERVER = 'https://game.supermedo.com'
-# SuperMedo Server: the shadNet server (accounts, bells and summons) and the game server above,
-# both supermedo.com's own.
-SUPERMEDO_SERVER, SUPERMEDO_WEBAPI = 'np.supermedo.com:31313', 'http://np.supermedo.com:31315'
-# The Russia route (Online page, SuperMedo Server only): a relay in Almaty, Kazakhstan that forwards the SuperMedo
-# server's game ports (31313, 31314 UDP, 31315, 443, 18671, 20443) to it, for players whose network blocks the
-# server's own address (2026-11-08). Only the address the game and the launcher connect to changes: TLS still
-# names game.supermedo.com and checks its certificate.
-RUSSIA_RELAY = '89.126.206.250'
-RUSSIA_RELAY_HOSTS = ('np.supermedo.com', 'game.supermedo.com')
-
-
-def relay_routes(s):
-    """{host: relay address} while the Russia route is on with SuperMedo Server, else {}."""
-    if s.get('online_relay') and s.get('online_pool', 'supermedo') in ('supermedo', 'seamless'):
-        return {host: RUSSIA_RELAY for host in RUSSIA_RELAY_HOSTS}
-    return {}
-# SuperMedo Seamless co-op (beta): BBSC's seamless co-op on supermedo.com's own seamless server, with the same
-# SuperMedo account (both servers share one account database). The game starts through BBSC's bbsc-launch.exe
-# (bbsc\ next to the launcher), which runs bin\bb-probe.exe with its mod; its game server speaks HTTP.
-SEAMLESS_SERVER, SEAMLESS_WEBAPI = 'seamless.supermedo.com:31313', 'http://seamless.supermedo.com:31315'
-SEAMLESS_GAME_SERVER = 'http://seamless.supermedo.com:20443'
-BBSC_LAUNCH = PORT_DIR / 'bbsc' / 'bbsc-launch.exe'
-
-
-def plays_seamless(s):
-    """A start with these settings plays SuperMedo Seamless co-op (BBSC: game_environment sets its BB_PROBE)."""
-    return bool(s.get('online')) and s.get('online_pool') == 'seamless' and BBSC_LAUNCH.exists()
+VERSION_TEXT = VERSION
 
 
 def saves_user_dir(s):
-    """The folder whose saves a start with these settings plays and the Saves page shows: Seamless co-op keeps
-    its own characters (run.py COOP_SAVES), apart from the normal ones it would change."""
-    user = Path(s.get('user_dir') or DATA_DIR / 'user')
-    return user / saves.COOP_SAVES if plays_seamless(s) else user
-RELEASES_API = 'https://api.github.com/repos/Supermedo/bloodborne_pc/releases/latest'
-RELEASES_PAGE = 'https://github.com/Supermedo/bloodborne_pc/releases/latest'
-# The community site (install guide, FAQ, forum), linked from the side bar.
-COMMUNITY_SITE = 'https://bbport.de/'
-RELEASES_LIST_API = 'https://api.github.com/repos/Supermedo/bloodborne_pc/releases?per_page=100'
-# The betas (pre-releases v<VERSION>-beta.<N>): a beta asks here too, for the next one (update_to_offer).
-BETAS_API = 'https://api.github.com/repos/emurphy04/bloodborne_pc/releases?per_page=30'
-# The oldest version Advanced > Other versions offers: older ones cannot read today's settings. (A copy of
-# this launcher installs it, whatever version: update_installer.)
-OLDEST_INSTALLABLE = '1.8.2'
-# The downloads, one folder per update (install_version); cleared at a start without an update underway.
-UPDATE_DIR = Path(tempfile.gettempdir()) / 'bbport-update'
-# Never put in place by an update (bbport_update.stage), whatever the package holds.
-USER_FILES = ('user', 'out', 'mods', 'fsr4vk', 'bbport.ini', 'input.ini', 'mods.json', 'patches.json', 'last_run.log')
-# The GitHub asset's digest ("sha256:…") by download URL, noted by game_zip: the download is checked against it.
-ASSET_DIGESTS = {}
+    """The folder whose saves a start with these settings plays and the Saves page shows."""
+    return Path(s.get('user_dir') or DATA_DIR / 'user')
 
 
 # ---------------------------------------------------------------------------------------------
@@ -271,16 +211,13 @@ import bbport_lang_ui  # noqa: E402,F401 (the regrouped pages, the side bar, the
 import bbport_lang_world  # noqa: E402,F401 (the new texts in the other eleven languages)
 import bbport_lang_port  # noqa: E402,F401 (the 1.9.3 texts and the Controls page's key names)
 import bbport_lang_195  # noqa: E402,F401 (the 1.9.5 texts: the shadNet server that turns the port away)
-import bbport_lang_pools  # noqa: E402,F401 (the co-op pools' texts)
 import bbport_lang_mistakes  # noqa: E402,F401 (the repairs of player mistakes, in the other eleven languages)
 import bbport_lang_vram  # noqa: E402,F401 (the video memory warning's switch)
 import bbport_lang_borderless  # noqa: E402,F401 (the borderless fullscreen switch)
 import bbport_lang_motion  # noqa: E402,F401 (shared object-motion reasons and troubleshooting)
 import bbport_lang_latency  # noqa: E402,F401 (the low latency options)
-import bbport_lang_yharnam  # noqa: E402,F401 (the Seamless co-op page, BBSC 1.0.0)
 import bbport_lang_gpu  # noqa: E402,F401 (a graphics card Windows has and Vulkan does not see)
 import bbport_lang_ready  # noqa: E402,F401 (the start's other prerequisites: runtime, folders, firewall)
-import bbport_lang_audit1  # noqa: E402,F401 (the launcher's own update: its checks and the installer's window)
 import bbport_lang_audit2  # noqa: E402,F401 (the wrong and stale texts of the launcher check, rewritten)
 import bbport_lang_audit3  # noqa: E402,F401 (background work that no longer ends without a word, the shader cache)
 import bbport_lang_audit4  # noqa: E402,F401 (the search: the side bar's buttons, notes for other choices)
@@ -303,13 +240,8 @@ import bbport_help  # noqa: E402
 import bbport_search  # noqa: E402
 import bbport_setup  # noqa: E402
 import bbport_news  # noqa: E402
-import bbport_seamless  # noqa: E402
-import bbport_signin  # noqa: E402
-import bbport_yharnam  # noqa: E402
 import bbport_trophies as trophies  # noqa: E402
 import bbport_theme as theme  # noqa: E402
-import bbport_tls  # noqa: E402 (every HTTPS request: no expired certificates of the stores, Windows' trust)
-import bbport_update as updater  # noqa: E402 (the launcher's own update: checked, swapped in by renaming)
 from bbport_trophy_icons import TrophyIcons  # noqa: E402
 from bbport_input_config import (STICK_OUTPUTS, OUTPUT_LABELS, ACTION_GROUPS, SLOTS, keysym_to_name,
                                   button_num_to_name, input_ini_path, load_input_ini, reserved_keys,
@@ -428,13 +360,9 @@ APP_DEFAULTS = {'ui_language': '', 'game_dir': str(PORT_DIR.parent / 'CUSA03173'
                 'fps_mode': 'uncap', 'frame_cap': '', 'draw_pipe': '', 'readbacks': '', 'low_vram': '', 'vram_warning': True,
                 'frames_ahead': '', 'low_latency': 'auto', 'low_latency_auto': True, 'async_pipelines': '', 'vrr': '', 'early_submit': '', 'frame_stats': False, 'gpu_profile': False,
                 'vk_validation': False, 'extra_env': '', 'close_on_play': False,
-                'on_play': 'stay', 'reopen_after_game': False, 'minimize_to_tray': False, 'discord_status': True,
-                'discord_stats': True,
+                'on_play': 'stay', 'reopen_after_game': False, 'minimize_to_tray': False,
                 'menu_key': 'Insert', 'menu_pad': 'l3+r3',
-                'check_updates': True, 'save_backups': False, 'online': False, 'online_server': 'srv.shadps4.net:31313',
-                'online_webapi': '', 'online_npid': '', 'online_password': '', 'online_upnp': True, 'online_relay': False,
-                'online_custom_servers': False, 'supermedo_npid': '', 'supermedo_pass': '', 'party_key': '',
-                'online_community': COMMUNITY_SERVER, 'online_pool': 'supermedo',
+                'save_backups': False,
                 # The setup guide ran (or the launcher was set up before it existed); a graphics card
                 # chosen by hand when the detected one is not in the hardware check's list.
                 'setup_done': False, 'gpu_override': '',
@@ -471,8 +399,20 @@ APP_DEFAULTS = {'ui_language': '', 'game_dir': str(PORT_DIR.parent / 'CUSA03173'
                 # Game tests (System & performance): the kind, the scenario, its options.
                 'test_mode': 'performance', 'test_scenario': 'hunters-view', 'test_compare': 'preset',
                 'test_repeats': '1', 'test_minutes': '10', 'test_saves': {}}  # the last check of eboot.bin (bbport_help), kept while the file is unchanged
-APP_DEFAULTS.update(bbport_seamless.DEFAULTS)  # Seamless co-op's difficulty and options
-APP_DEFAULTS.update(bbport_yharnam.DEFAULTS)  # the Seamless co-op page's host rules (BBSC 1.0.0)
+
+
+def legacy_key(key):
+    """Settings of the original port that Lone Hunter no longer has: online play, Seamless co-op, the Discord
+    status and updates. Dropped when the settings are read, so they are never written again (a password
+    among them)."""
+    return key in LEGACY_KEYS or key.startswith(LEGACY_PREFIXES)
+
+
+LEGACY_KEYS = {'online', 'online_server', 'online_webapi', 'online_npid', 'online_password', 'online_upnp',
+               'online_relay', 'online_custom_servers', 'online_community', 'online_pool', 'supermedo_npid',
+               'supermedo_pass', 'supermedo_user', 'supermedo_password', 'party_key', 'thd_online_id', 'thd_token',
+               'bridge_live_map', 'discord_status', 'discord_stats', 'check_updates', 'beta_channel'}
+LEGACY_PREFIXES = ('bbsc_', 'yt_', 'online_', 'seamless_')
 
 UPSCALERS = [('dlss', ('DLSS (NVIDIA GeForce RTX)',)),
              ('fsr4', ('FSR 4 (best quality)', 'FSR 4 (лучшее качество)')),
@@ -587,9 +527,6 @@ EARLY_SUBMIT = [('', ('Off', 'Выкл.')), ('1', ('On (about 2 ms less lag)', '
 ASYNC_PIPELINES = [('', ('In the background (no stutter)', 'В фоне (без фризов)')),
                    ('0', ('Wait for each (exact)', 'Ждать каждый (точно)'))]
 UI_LANGUAGES = bbport_lang.LANGUAGE_NAMES
-
-FSR4_COMMIT = 'ae8d628fae208813172446d1e49ed94150b04658'
-FSR4_BASE = f'https://raw.githubusercontent.com/FireBurn/Q2RTX/{FSR4_COMMIT}/baseq2/fsr4_shaders'
 
 
 def fsr4_files():
@@ -913,309 +850,10 @@ def dlc_status(game_dir, dlc_dir, user_dir):
     return 'none', _('The Old Hunters: not found. Only needed if you own it; without it its areas stay closed.')
 
 
-def webapi_address(server):
-    """The shadNet WebAPI of a server address host:port (the server's default port 31315)."""
-    host = server.rsplit(':', 1)[0] if server.count(':') == 1 else server
-    return f'http://{host}:31315'
-
-
-def community_address(value):
-    """The game server (messages, bloodstains, ghosts) as https://host, SuperMedo Server's by default."""
-    value = str(value).strip() or COMMUNITY_SERVER
-    scheme, _sep, rest = value.rpartition('://')
-    host = rest.split('/')[0].split(':')[0]  # the game picks the ports (20443, 18671)
-    return f'{scheme or "https"}://{host}'
-
-
-def game_server(s):
-    """The game server the game uses: the address field only where the Online page shows it (Own server,
-    online_custom_servers), the SuperMedo game server otherwise. Other tools write their own address into the
-    field (a co-op tool's)."""
-    if s.get('online_pool') == 'shadnet' and s.get('online_custom_servers'):
-        return community_address(s.get('online_community', ''))
-    if s.get('online_pool') == 'seamless':
-        return SEAMLESS_GAME_SERVER
-    return COMMUNITY_SERVER
-
-
-def shadnet_servers(s):
-    """(server, WebAPI) of shadNet the game uses: the address fields only with own servers (online_custom_servers:
-    the Own server pool, where the Online page shows them), the public server otherwise. A field another tool or an earlier setup left behind
-    (a WebAPI with https://, where shadNet speaks http) then cannot break the public one."""
-    if s.get('online_custom_servers'):
-        return str(s.get('online_server', '')).strip() or APP_DEFAULTS['online_server'], webapi_setting(s)
-    server = APP_DEFAULTS['online_server']
-    return server, webapi_address(server)
-
-
-def has_own_servers(s):
-    """For settings saved before online_custom_servers existed: on when they hold other addresses (a
-    private server, a friend's), which the game used then."""
-    return any(str(s.get(key, '')).strip() not in ('', APP_DEFAULTS[key])
-               for key in ('online_server', 'online_webapi', 'online_community'))
-
-
-def started_by_bbsc(env=None):
-    """BBSC's own "OPEN BBPORT LAUNCHER + BBSC" (tools/play-bbport.ps1) opened this launcher, with its
-    bbsc-launch.exe as the game program (BB_PROBE) and its server in the shadNet boxes."""
-    env = os.environ if env is None else env
-    return Path(env.get('BB_PROBE', '')).name.lower() == 'bbsc-launch.exe'
-
-
-def settled_pool(s, env=None):
-    """The co-op pool a launcher start keeps (online_custom_servers already settled): SuperMedo Server (the
-    default). Since 1.9.5 beta 10 the launcher offers no other server: players who chose shadPS4's public one
-    (which refuses the port), another own server or a pool no longer offered were confused about where they
-    played, so they move to SuperMedo Server. Only Seamless co-op's own start (started_by_bbsc) keeps its shadNet
-    server."""
-    pool = s.get('online_pool')
-    if pool == 'seamless' and BBSC_LAUNCH.exists():
-        return pool
-    if started_by_bbsc(env) and ((pool == 'shadnet' and s.get('online_custom_servers')) or bbsc_server_saved(s, env)):
-        return 'shadnet'
-    return 'supermedo'
-
-
-def bbsc_server_saved(s, env=None):
-    """BBSC's start names the server its script saved in the shadNet boxes (BB_SHADNET_SERVER = online_server):
-    its pool again, though a normal launcher start since moved the pool to SuperMedo Server and saved that."""
-    env = os.environ if env is None else env
-    theirs = env.get('BB_SHADNET_SERVER', '').strip().partition(':')[0].lower()
-    ours = str(s.get('online_server', '')).strip().partition(':')[0].lower()
-    return bool(theirs) and theirs == ours
-
-
-def settled_online(app, saved):
-    """The online settings a start keeps, in the launcher window and in a start without it (--play: Steam, a
-    shortcut, where the window's settled pool never ran): own servers (online_custom_servers) on for settings
-    from before that setting when they hold other addresses, then the co-op pool (settled_pool). Up to 1.9.5 beta 8 SuperMedo
-    Server's account was in the shadNet boxes, which a co-op tool writes too: one saved on SuperMedo Server
-    becomes its own account, and the boxes stay shadNet's."""
-    custom = saved['online_custom_servers'] if 'online_custom_servers' in saved else has_own_servers(app)
-    pool = settled_pool({**app, 'online_custom_servers': custom})
-    settled = {'online_custom_servers': custom or pool == 'shadnet', 'online_pool': pool}  # BBSC's server counts
-    if 'supermedo_npid' not in saved and saved.get('online_pool') == 'supermedo':
-        settled.update(supermedo_npid=app.get('online_npid', ''), supermedo_pass=app.get('online_password', ''))
-    return settled
-
-
-# The co-op pools the launcher knows; a pool saved by an older version that is no longer offered plays on
-# SuperMedo Server.
-POOLS = ('supermedo', 'seamless', 'shadnet')
-
-
-def chosen_pool(s):
-    """The pool a start plays on: one no longer offered is SuperMedo Server, before the window or settled_pool
-    has rewritten the choice."""
-    pool = s.get('online_pool', 'supermedo')
-    return pool if pool in POOLS else 'supermedo'
-
-
-def pool_account(s):
-    """The account the game signs in with on the chosen pool, '' without one. Each pool keeps its own, so a
-    change of pool (or a co-op tool writing the shadNet boxes) never signs another one out: SuperMedo Server's
-    account, the shadNet boxes."""
-    pool = chosen_pool(s)
-    if pool in ('supermedo', 'seamless'):  # one account for both SuperMedo servers
-        return str(s.get('supermedo_npid', '')).strip() if s.get('supermedo_pass') else ''
-    return str(s.get('online_npid', '')).strip()
-
-
-def signed_out_server(s):
-    """With online on: the name of the chosen server when the launcher has no account for it (SuperMedo Server),
-    else ''. A Seamless co-op start (shadnet) brings its own."""
-    pool = chosen_pool(s)
-    if not s.get('online') or pool != 'supermedo' or pool_account(s):
-        return ''
-    return 'SuperMedo Server'
-
-
-# The Online page's settings in settings.json. A co-op tool (Seamless co-op) writes shadNet's there; the pool and
-# the SuperMedo Server sign-in are the launcher's own.
-SHADNET_KEYS = ('online_server', 'online_webapi', 'online_community', 'online_npid', 'online_password',
-                'online_custom_servers')
-OWN_ONLINE_KEYS = ('online_pool', 'supermedo_npid', 'supermedo_pass', 'party_key')
-
-
-def outside_online_changes(written, on_disk):
-    """What another program changed in settings.json since the launcher read or wrote it (`written`): the
-    shadNet settings it set ({key: value}, taken), and the launcher's own it changed ([key], kept as they were)."""
-    taken = {key: on_disk[key] for key in SHADNET_KEYS if key in on_disk and on_disk[key] != written.get(key)}
-    kept = [key for key in OWN_ONLINE_KEYS if key in on_disk and on_disk[key] != written.get(key)]
-    return taken, kept
-
-
-def webapi_setting(s):
-    """The WebAPI field, unless it holds the game server's address (a common mix-up): then the
-    co-op server's own WebAPI is used."""
-    webapi = str(s['online_webapi']).strip()
-    community_host = community_address(s['online_community']).split('://', 1)[1].split(':')[0]
-    if webapi and community_host in webapi:
-        webapi = ''
-    return webapi or webapi_address(str(s['online_server']).strip() or APP_DEFAULTS['online_server'])
-
-
-def server_check(server, webapi, community):
-    """A line about each online address: reachable, or why not (runs off the Tk thread). Every error counts as an
-    answer: a broken HTTP reply (BadStatusLine from a proxy or a virus scanner) is no OSError, and it ended the
-    test's thread with "Checking…" left on the Online page for good."""
-    import socket
-    lines = []
-    try:
-        # The game's port, unless the address names its own (Seamless co-op's game server does).
-        base = community if re.search(r':\d+$', community.split('://', 1)[-1]) else community + ':20443'
-        with bbport_tls.urlopen(base + '/bb-eu/ss.info', timeout=6) as reply:
-            reply.read(64)
-        lines.append(_('Game server {0}: reachable').format(community))
-    except Exception as error:
-        lines.append(_('Game server {0}: not reachable ({1})').format(community, error_text(error)))
-    host, _sep, port = server.rpartition(':')
-    try:
-        socket.create_connection((host or server, int(port or 31313)), timeout=4).close()
-        lines.append(_('Server {0}: reachable').format(server))
-    except Exception as error:
-        lines.append(_('Server {0}: not reachable ({1})').format(server, error_text(error)))
-    try:
-        with bbport_tls.urlopen(webapi.rstrip('/') + '/status', timeout=4) as reply:
-            ok = b'"ok":true' in reply.read(512).replace(b' ', b'')
-        lines.append(_('WebAPI {0}: reachable').format(webapi) if ok else
-                     _('WebAPI {0}: answered, but it is not a shadNet server').format(webapi))
-    except Exception as error:
-        lines.append(_('WebAPI {0}: not reachable ({1})').format(webapi, error_text(error)))
-    return '\n'.join(lines)
-
-
 SIGN_IN_TOO_LONG = 'the sign-in took too long; start it again'  # Korean only, kept out of _('...') for the translation test
 SHADNET_ERRORS = {3: 'The name or the email address is not valid.', 4: 'Too soon: try again in a minute.',
                   11: 'This name is taken.', 12: 'This email provider is not allowed.',
                   13: 'An account with this email address exists already.', 23: 'Sign-up is closed.'}
-
-
-def shadnet_register(address, npid, password, email, timeout=15):
-    """Creates an account on a shadNet server (its Create command: the RegistrationRequest
-    protobuf, framed as shadNet's documentation describes). Returns None, or why it failed."""
-    import socket
-    import struct
-
-    def varint(n):
-        out = b''
-        while True:
-            byte, n = n & 0x7F, n >> 7
-            out += bytes([byte | (0x80 if n else 0)])
-            if not n:
-                return out
-
-    def text(field, value):
-        data = value.encode('utf-8')
-        return varint(field << 3 | 2) + varint(len(data)) + data if data else b''
-
-    def read(sock, n):
-        data = b''
-        while len(data) < n:
-            chunk = sock.recv(n - len(data))
-            if not chunk:
-                raise OSError('the server closed the connection')
-            data += chunk
-        return data
-    host, _sep, port = address.rpartition(':')
-    proto = text(1, npid) + text(2, password) + text(4, email)
-    payload = struct.pack('<I', len(proto)) + proto
-    with socket.create_connection((host, int(port)), timeout=timeout) as sock:
-        info = read(sock, 15)
-        read(sock, struct.unpack_from('<I', info, 3)[0] - 15)  # ServerInfo: the protocol version
-        sock.sendall(struct.pack('<BHIQ', 0, 2, 15 + len(payload), 1) + payload)
-        reply = read(sock, 16)
-    error = reply[15]
-    return None if error == 0 else _(SHADNET_ERRORS.get(error, 'The server said no (error {}).')).format(error)
-
-
-def shadnet_check_login(address, npid, password, timeout=15):
-    """Whether a shadNet server takes this Online ID and password: its Login command (the LoginRequest
-    protobuf, as the game sends it, with appear_offline so nobody sees the check), then the connection is
-    closed. Returns None, or why it was refused. "Already logged in" means the password is right (the account
-    is online elsewhere, the game itself for example)."""
-    import socket
-    import struct
-
-    def varint(n):
-        out = b''
-        while True:
-            byte, n = n & 0x7F, n >> 7
-            out += bytes([byte | (0x80 if n else 0)])
-            if not n:
-                return out
-
-    def text(field, value):
-        data = value.encode('utf-8')
-        return varint(field << 3 | 2) + varint(len(data)) + data if data else b''
-
-    def read(sock, n):
-        data = b''
-        while len(data) < n:
-            chunk = sock.recv(n - len(data))
-            if not chunk:
-                raise OSError('the server closed the connection')
-            data += chunk
-        return data
-    host, _sep, port = address.rpartition(':')
-    proto = text(1, npid) + text(2, password) + varint(6 << 3) + varint(1)  # appear_offline = true
-    payload = struct.pack('<I', len(proto)) + proto
-    with socket.create_connection((host, int(port)), timeout=timeout) as sock:
-        info = read(sock, 15)
-        read(sock, struct.unpack_from('<I', info, 3)[0] - 15)  # ServerInfo: the protocol version
-        sock.sendall(struct.pack('<BHIQ', 0, 0, 15 + len(payload), 1) + payload)
-        reply = read(sock, 16)
-    error = reply[15]
-    if error in (0, 6):
-        return None
-    return {7: _('No account has this Online ID.'), 8: _('The password is wrong.')}.get(
-        error, _(SHADNET_ERRORS[error]) if error in SHADNET_ERRORS else _('The server said no (error {}).').format(error))
-
-
-def party_call(call, body=None, key=''):
-    """A call to SuperMedo Server's parties (/party/v1/<call>): (HTTP status, its JSON answer). The key
-    comes from signin (the SuperMedo account) and stays in the settings (party_key)."""
-    request = urllib.request.Request(COMMUNITY_SERVER + '/party/v1/' + call, data=json.dumps(body or {}).encode(),
-                                     method='POST', headers={'Content-Type': 'application/json',
-                                                             'Authorization': 'Bearer ' + key,
-                                                             'User-Agent': f'bbport-launcher/{VERSION}'})
-    try:
-        with bbport_tls.urlopen(request, timeout=20) as response:
-            return response.status, json.loads(response.read())
-    except urllib.error.HTTPError as error:
-        try:
-            return error.code, json.loads(error.read())
-        except ValueError:
-            return error.code, {'error': str(error)}
-
-
-def party_line(party):
-    """The party's hunters for the Online page: 'Alice (host, online) · Bob (offline)'."""
-    return ' · '.join('{} ({})'.format(m['name'], ', '.join(
-        ([_('host')] if m.get('host') else []) + [_('online') if m.get('online') else _('offline')]))
-        for m in party.get('members', []))
-
-
-def discord_sign_in(server, on_page, timeout=600):
-    """Sign in with Discord on SuperMedo Server (its /auth pages): opens the sign-in page through
-    on_page(url), waits for it and returns (Online ID, password), or raises ValueError (why)."""
-    def call(path, data=None):
-        request = urllib.request.Request(server + path, data=data, method='POST' if data is not None else 'GET')
-        with bbport_tls.urlopen(request, timeout=15) as response:
-            return json.loads(response.read())
-    started = call('/auth/start', b'')
-    on_page(started['url'])
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        time.sleep(2)
-        reply = call('/auth/poll?session=' + started['session'])
-        if reply.get('status') == 'done':
-            return reply['npid'], reply['password']
-        if reply.get('status') == 'failed':
-            raise ValueError(_(reply.get('message') or 'the sign-in failed'))
-        if reply.get('status') == 'expired':
-            break
-    raise ValueError(_(SIGN_IN_TOO_LONG))
 
 
 def vulkan_verdict(env):
@@ -1332,22 +970,8 @@ def cache_folder(s):
     return DATA_DIR / 'user'
 
 
-# What BBSC's script hands the launcher it opens (game_environment).
-BBSC_SCRIPT_VARIABLES = ('BB_PROBE', 'BBSC_EMULATOR', 'BB_ONLINE', 'BB_SHADNET_SERVER', 'BB_SHADNET_WEBAPI',
-                         'BB_SHADNET_NPID', 'BB_SHADNET_PASSWORD', 'BB_COMMUNITY_SERVER', 'BB_USER_NAME')
-
-
 def game_environment(s, graphics=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith(('BB_FG_', 'BB_FG401_'))}
-    # BBSC's own "OPEN BBPORT LAUNCHER + BBSC" (tools/play-bbport.ps1) opens this launcher with
-    # BBSC as the game program and its server: kept for a start on that server only (the shadNet
-    # choice it points there). Offline or another server start without BBSC.
-    if started_by_bbsc(env):
-        theirs = env.get('BB_SHADNET_SERVER', '').strip().partition(':')[0].lower()
-        ours = str(s.get('online_server', '')).strip().partition(':')[0].lower()
-        if not (s.get('online') and s.get('online_pool') == 'shadnet' and theirs and theirs == ours):
-            for key in BBSC_SCRIPT_VARIABLES:
-                env.pop(key, None)
     env.pop('BB_TEST_AMD_VK_RUNTIME', None)
     env.pop('BB_TEST_AMD_DX_RUNTIME', None)
     graphics = graphics if graphics is not None else load_ini(s)[0]
@@ -1365,10 +989,6 @@ def game_environment(s, graphics=None):
     env['BB_PATCHES_DIR'] = s['patches_dir'] or str(DATA_DIR / 'patches')
     env['BB_PATCHES_CONFIG'] = str(DATA_DIR / 'patches.json')
     env['BB_LANGUAGE'] = s['language']
-    env['BB_DISCORD'] = '1' if DISCORD_APPLICATION_ID and s.get('discord_status', True) else '0'  # src/runtime_discord.c
-    env['BB_DISCORD_STATS'] = '1' if s.get('discord_stats', True) else '0'
-    if DISCORD_APPLICATION_ID:
-        env['BB_DISCORD_APP_ID'] = DISCORD_APPLICATION_ID
     env['BB_MENU_KEY'] = str(s.get('menu_key') or 'Insert')  # the in-game menu's key and combination
     env['BB_MENU_PAD'] = str(s.get('menu_pad') or 'l3+r3')
     env['BB_EXIT_BACKUP'] = '1' if s.get('exit_backup', False) else '0'
@@ -1409,36 +1029,6 @@ def game_environment(s, graphics=None):
     env['BB_FSR411_NATIVE'] = '1' if fsr411_backend(graphics) == 'dx12' else '0'
     cache = graphics.get('object_motion_cache', '0') == '1' and motion_cache_available(graphics)
     env['BB_OBJECT_MOTION_CACHE'] = '1' if cache else '0'
-    if s.get('online'):
-        server, webapi = shadnet_servers(s)
-        env['BB_ONLINE'] = '1'
-        env['BB_SHADNET_SERVER'] = server
-        env['BB_SHADNET_WEBAPI'] = webapi
-        env['BB_SHADNET_NPID'] = str(s['online_npid']).strip()
-        env['BB_SHADNET_PASSWORD'] = str(s['online_password'])
-        env['BB_UPNP'] = '1' if s['online_upnp'] else '0'
-        env['BB_COMMUNITY_SERVER'] = game_server(s)
-        if s.get('online_pool', 'supermedo') == 'supermedo':  # SuperMedo Server: its own addresses and account
-            env['BB_SHADNET_SERVER'] = SUPERMEDO_SERVER
-            env['BB_SHADNET_WEBAPI'] = SUPERMEDO_WEBAPI
-            env['BB_SHADNET_NPID'] = str(s.get('supermedo_npid', '')).strip()
-            env['BB_SHADNET_PASSWORD'] = str(s.get('supermedo_pass', ''))
-            if routes := relay_routes(s):  # the Russia route: the relay's address, the hosts' names
-                env['BB_SHADNET_SERVER'] = f'{RUSSIA_RELAY}:31313'
-                env['BB_SHADNET_WEBAPI'] = f'http://{RUSSIA_RELAY}:31315'
-                env['BB_HOST_ROUTES'] = ','.join(f'{host}={address}' for host, address in routes.items())
-        if s.get('online_pool') == 'seamless':  # BBSC with the SuperMedo account on the seamless server
-            env['BB_SHADNET_SERVER'] = SEAMLESS_SERVER
-            env['BB_SHADNET_WEBAPI'] = SEAMLESS_WEBAPI
-            env['BB_SHADNET_NPID'] = str(s.get('supermedo_npid', '')).strip()
-            env['BB_SHADNET_PASSWORD'] = str(s.get('supermedo_pass', ''))
-            env['BB_COMMUNITY_SERVER'] = SEAMLESS_GAME_SERVER
-            env['BB_PROBE'] = str(BBSC_LAUNCH)
-            env['BBSC_EMULATOR'] = str(PORT_DIR / 'bin' / 'bb-probe.exe')
-            env.update(bbport_seamless.environment(s))  # the difficulty and options chosen on the Online page
-    # Which build a server sees (shadNet's client version).
-    # The servers tell clients apart by this User-Agent: name/version (bbport/1.9.1).
-    env.setdefault('BB_CLIENT_VERSION', f'bbport/{VERSION}')
     # Started from Steam, the game gets Steam's Vulkan layers. Its shader pre-caching (Fossilize) cannot record
     # the port's pipelines ("Fossilize ERROR: Cannot copy unknown pNext"), and a tester's AMD driver crashed
     # right after; the port keeps its own pipeline cache. Steam's overlay stays.
@@ -1454,7 +1044,6 @@ def game_environment(s, graphics=None):
 # The colours of bbport_theme (bbport.de): BG is the side bar, PANEL the pages.
 BG, PANEL, CARD, LINE = theme.DEEP, theme.BG, theme.CARD, theme.BORDER
 TEXT, MUTED, GOLD, BLOOD, BLOOD_HI = theme.TEXT, theme.MUTED, theme.GOLD_LIGHT, theme.BLOOD, theme.BLOOD_HOVER
-DISCORD_BLURPLE, DISCORD_BLURPLE_HOVER = '#5865f2', '#4752c4'  # Discord's own colour: the button stands out
 # Trophy glyphs only: the grade colours of the console, toned to the launcher's palette.
 TROPHY_COLORS = {trophies.PLATINUM: '#c4ccd8', trophies.GOLD: GOLD, trophies.SILVER: '#adb1b7',
                  trophies.BRONZE: '#b0774f'}
@@ -1466,7 +1055,7 @@ GRADE_NAMES = {trophies.PLATINUM: ('Platinum', 'Платиновый'), trophies
 # The side bar: the pages a player needs, then the expert's (shown in the expert view only).
 NAV_SIMPLE = [('play', ('Play', 'Играть')), ('picture', ('Picture & performance',)),
               ('controls', ('Controls', 'Управление')), ('gameplay', ('Gameplay', 'Игровой процесс')),
-              ('online', ('Online play',)), ('seamless', ('Seamless co-op',)), ('saves', ('Saves',)),
+              ('saves', ('Saves',)),
               ('mods', ('Mods',)), ('language', ('Launcher customization', 'Настройки лаунчера')),
               ('trophies', ('Achievements', 'Достижения')), ('help', ('Help', 'Помощь'))]
 # The game tests (Measure on this PC, the Game tests on System & tests) are off for now, until they play
@@ -1503,7 +1092,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         self.tk, self.ttk, self.filedialog, self.messagebox = tk, ttk, filedialog, messagebox
         self.root = root
         saves.LANGUAGE = LANG  # the dates it shows (bbport_saves.date_format)
-        saved = load_settings()
+        saved = {key: value for key, value in load_settings().items() if not legacy_key(key)}
         self.app = {**APP_DEFAULTS, **saved}
         if self.app.get('readbacks') == '0':  # Off left the launcher (READBACKS)
             self.app['readbacks'] = ''
@@ -1511,12 +1100,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             if self.app.get('low_latency') == 'off':
                 self.app['low_latency'] = 'auto'
             self.app['low_latency_auto'] = True
-        self.app.update(settled_online(self.app, saved))  # dead ends to SuperMedo Server
-        bbport_tls.set_routes(relay_routes(self.app))  # the Russia route for the launcher's own connections
-        self.online_written = {key: saved.get(key) for key in SHADNET_KEYS + OWN_ONLINE_KEYS}
-        # 1.9.2's account (the password in plain text) and the sign-in of a server no longer offered.
-        for key in ('supermedo_user', 'supermedo_password', 'thd_online_id', 'thd_token', 'bridge_live_map'):
-            self.app.pop(key, None)
         if self.app.get('ui_mode') not in ('simple', 'expert'):
             # Set up with an earlier launcher: every page as before (expert). New: the simple view.
             self.app['ui_mode'] = 'expert' if saved.get('setup_done') or saved.get('game_dir') else 'simple'
@@ -1553,8 +1136,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             self.app['on_play'] = 'stay'
         if 'on_play' not in saved and saved.get('close_on_play'):
             self.app['on_play'] = 'close'
-        self.downloading = False
-        self.fsr411_downloading = False
         self.output = queue.Queue()
         self.gpu_text = _('• Checking the graphics card…', '• Проверка видеокарты…')
         self.vulkan = None  # scripts/vulkan_check.py's answer for this PC (asked before PLAY)
@@ -1598,8 +1179,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         root.after(300, self.poll_trophies)
         root.after(800, self.temporary_warning)
         threading.Thread(target=self.detect_gpu, daemon=True).start()
-        if self.app.get('check_updates', True) and not COOP_TEST:
-            threading.Thread(target=self.check_update, daemon=True).start()
 
     def temporary_warning(self):
         """Once per start of a port opened from inside a zip or rar, its saves in it (saves_in_temporary_folder):
@@ -1893,21 +1472,10 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         return holder
 
     def select_fsr411_backend(self, method):
-        if self.var('upscaler', 'ini').get() not in ('fsr411','fsr412') or getattr(self, 'fsr411_downloading', False):
+        if self.var('upscaler', 'ini').get() not in ('fsr411', 'fsr412'):
             return
-        backend = self.var('fsr411_backend', 'ini')
-        status = self.fsr41_status(method)
-        if status['supported']:
-            backend.set(method)
-        elif self.var('upscaler','ini').get() == 'fsr411' and method == 'vk' and not getattr(self, 'process', None) and bbport_fsr411.can_download(
-                status, getattr(self, 'fsr411_support', None)):
-            if not self.messagebox.askyesno(bbport_fsr411.DOWNLOAD_TITLE, _(bbport_fsr411.DOWNLOAD_QUESTION), parent=self.root):
-                return
-            previous = backend.get()
-            def activate():
-                if self.var('upscaler', 'ini').get() == 'fsr411' and backend.get() == previous:
-                    backend.set('vk')
-            self.download_fsr411(on_success=activate)
+        if self.fsr41_status(method)['supported']:
+            self.var('fsr411_backend', 'ini').set(method)
 
     def readouts_section(self, f):
         """The FPS counter's lines, one box each in two columns (also in the in-game menu)."""
@@ -2139,8 +1707,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         words.pack(side='left', fill='x')
         tk.Label(words, text='BLOODBORNE', bg=BG, fg=theme.TEXT_STRONG, font=(theme.HEAD_BOLD, 14)).pack(anchor='w')
         tk.Label(words, text='PC PORT', bg=BG, fg=GOLD, font=(theme.HEAD, 8)).pack(anchor='w')
-        self.byline = tk.Label(side, text=_('by Super Medo') + f'  ·  v{VERSION_TEXT}' +
-                               ('\n' + _('co-op test build') if COOP_TEST else ''),
+        self.byline = tk.Label(side, text=_('by Super Medo') + f'  ·  v{VERSION_TEXT}',
                                bg=BG, fg=MUTED, justify='left', font=(theme.BODY, 9))
         self.byline_pads = ((px(2), px(8)), (0, px(4)))  # its gaps under the full head and the narrower ones
         self.byline.pack(anchor='w', padx=px(22), pady=self.byline_pads[0])
@@ -2188,54 +1755,21 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             c.bind('<Leave>', lambda _e, n=name: self.nav_paint(n))
             self.nav[name] = (c, items)
             self.nav_paint(name)
-        self.update_box = None
-        self.version_window = None  # Advanced > Other versions
-        self.versions_listed = False  # its list arrived: its Install may be used
-        self.updating = False  # an update is being downloaded or started: one at a time (update_buttons)
-        self.installing = False  # its installer is starting and this launcher closes for it (update_installing)
         # The view: the switch never changes a setting, only which pages are shown.
         expert = tk.BooleanVar(value=self.app['ui_mode'] == 'expert')
         self.expert_var = expert
         # Packed ahead of the search and the entries: the switch and the link stay at the bottom
         # however short the window gets (the entries get flatter instead, fit_nav).
-        # The community's Discord and website as two buttons in the corner (they were small gold links, and
-        # most players never found the Discord): the Discord in its own blurple, the site as a card.
-        site = COMMUNITY_SITE.split('//')[1].strip('/')
-        self.community_buttons = []
-        for icon, text, url, fill, hover, outline, colour in (
-                ('\ue8f2', _('Join our Discord'), bbport_help.DISCORD, DISCORD_BLURPLE, DISCORD_BLURPLE_HOVER,
-                 None, '#ffffff'),
-                ('\ue774', site, COMMUNITY_SITE, CARD, theme.SURFACE, LINE, TEXT)):
-            pills = (self.theme.box(224, 36, 8, fill, outline, bg=BG), self.theme.box(224, 36, 8, hover, outline, bg=BG))
-            c = tk.Canvas(side, width=px(224), height=px(36), bg=BG, highlightthickness=0, bd=0, cursor='hand2')
-            c.create_image(0, 0, anchor='nw', image=pills[0], tags='pill')
-            c.create_text(px(20), px(18), text=icon, fill=colour, font=(theme.ICONS, 11))
-            label = c.create_text(px(40), px(18), text=text, fill=colour, anchor='w', font=(theme.BODY_SEMI, 10))
-            for size in (9, 8):  # a long translation (German, Polish) ran into the arrow: a size smaller then
-                if c.bbox(label)[2] <= px(198):
-                    break
-                c.itemconfigure(label, font=(theme.BODY_SEMI, size))
-            c.create_text(px(208), px(18), text='\u2197', fill=colour, font=(theme.BODY, 10))
-            c.bind('<Button-1>', lambda _e, u=url: webbrowser.open(u))
-            c.bind('<Enter>', lambda _e, c=c, p=pills[1]: c.itemconfigure('pill', image=p))
-            c.bind('<Leave>', lambda _e, c=c, p=pills[0]: c.itemconfigure('pill', image=p))
-            c.pills = pills  # kept: Tk does not hold the images
-            self.community_buttons.append(c)
-        # Packed from the bottom: the site last, the Discord above it.
-        self.community_buttons[1].pack(side='bottom', padx=px(12), pady=(px(4), px(14)), before=self.search_box)
-        self.community_buttons[0].pack(side='bottom', padx=px(12), pady=(px(6), 0), before=self.search_box)
         self.mode_switch = ttk.Checkbutton(side, text=_('Expert view'), variable=expert, command=self.toggle_mode,
                                            style='Bar.TCheckbutton')  # drawn on the side bar's colour
-        self.mode_switch.pack(side='bottom', anchor='w', padx=px(22), pady=(px(4), px(6)), before=self.search_box)
+        self.mode_switch.pack(side='bottom', anchor='w', padx=px(22), pady=(px(4), px(14)), before=self.search_box)
         # Found by the search too ("expert view", "website"): the jump marks them where they are.
         self.index_entry(self.mode_switch, _('Expert view'), key='button:expert')
-        self.index_entry(self.community_buttons[1], site, _('Install guide and FAQ on bbport.de'), key='button:site')
         # A short window narrows these gaps (their pady: full, narrow) and then takes the by-line away before the
         # entries get too flat to read (fit_nav).
         self.head_pads = [(brand, (px(20), px(4)), (px(8), px(2))), (self.search_box, (0, px(10)), (0, px(6))),
-                          (self.mode_switch, (px(4), px(6)), (px(2), px(3))),
-                          (self.community_buttons[1], (px(4), px(14)), (px(4), px(8)))]
-        # The list's room changes with the window and with the update notice above the switch.
+                          (self.mode_switch, (px(4), px(14)), (px(2), px(8)))]
+        # The list's room changes with the window.
         self.nav_list.bind('<Configure>', lambda _e: self.root.after_idle(self.fit_nav))
         self.apply_mode()
 
@@ -2265,8 +1799,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         self.build_play()
         self.build_picture()
         self.build_controls()
-        self.build_online()
-        self.build_seamless()
         self.build_saves()
         self.build_mods()
         self.build_language()
@@ -2636,8 +2168,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         if self.page_wanted and self.page_wanted != name:
             self.show(self.page_wanted)
             return
-        if name == 'online':
-            self.check_online_routes()
         if name == 'controls':  # SDL starts after the page is there (it takes a moment)
             self.root.after(60, lambda: self.pad_start() if self.current_page == 'controls' else None)
 
@@ -2676,12 +2206,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         elif name == 'trophies':
             self.render_trophies()
         elif name == 'saves':
-            view = getattr(self, 'saves_view', None)
-            if view is not None and getattr(self, 'saves_view_next', None):
-                view.set(self.saves_view_next)  # asked for a kind (Seamless co-op's settings link there)
-            elif view is not None:
-                view.set('seamless' if self.plays_seamless() else 'normal')  # opened: what Play starts with
-            self.saves_view_next = None
             self.refresh_saves(only_if_changed=True)
         elif name == 'system':
             self.update_rating()
@@ -2707,8 +2231,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         ttk.Label(info, text=_('Ready check', 'Проверка'), style='Card.Section.TLabel').pack(anchor='w', pady=(0, px(8)))
         # One line per thing that matters; a line that is not fine leads to its fix with a click.
         self.checks, self.check_lines, self.check_targets = {}, {}, {}
-        for key in ('news', 'system', 'gpu', 'runtime', 'settings', 'game', 'files', 'saves', 'online', 'firewall',
-                    'cheats', 'fsr4'):
+        for key in ('news', 'system', 'gpu', 'runtime', 'settings', 'game', 'files', 'saves', 'cheats', 'fsr4'):
             line = ttk.Frame(info, style='Inner.TFrame')
             line.pack(fill='x', pady=px(4))
             icon = tk.Label(line, text='', bg=CARD, fg=MUTED, font=(theme.ICONS, 11))
@@ -2753,7 +2276,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
 
         def fit_device(_event=None):
             # A narrow card (a small window, a longer language) shows the switch without its label: beside it, the
-            # card's edge cut "Keyboard and mouse" off, and under it the card had no room left for Play online.
+            # card's edge cut "Keyboard and mouse" off.
             # Its two choices say what it is.
             wide = device.winfo_width() >= label.winfo_reqwidth() + switch.winfo_reqwidth() + px(16)
             if wide == getattr(device, 'wide', None):
@@ -2769,17 +2292,9 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             'Keyboard and mouse', 'Клавиатура и мышь')), 'play_with')
         ttk.Checkbutton(toggles, text=_('Fullscreen', 'Полный экран'), variable=self.var('fullscreen', 'app'),
                         style='Card.TCheckbutton').pack(anchor='w')
-        online = ttk.Frame(toggles, style='Inner.TFrame')
-        online.pack(fill='x', pady=(px(6), 0))
-        ttk.Checkbutton(online, text=_('Play online'), variable=self.var('online', 'app'),
-                        style='Card.TCheckbutton').pack(side='left')
-        self.online_note = tk.Label(online, text='', bg=CARD, fg=MUTED, font=(theme.BODY, 9), cursor='hand2')
-        self.online_note.pack(side='left', padx=(px(12), 0))
-        self.online_note.bind('<Button-1>', lambda _e: self.show('online'))
         for key in ('fps_mode', 'upscaler', 'output_res'):
             self.var(key, 'app' if key == 'fps_mode' else 'ini').trace_add('write', lambda *_a: self.refresh_status())
         self.vars['output_res'].trace_add('write', lambda *_a: self.show_rating_check())
-        self.var('online', 'app').trace_add('write', lambda *_a: self.refresh_status())
         self.show_rating_check()
 
     GOAL_TEXTS = {'smooth': ('Smooth', 'As many frames as the game allows, up to 120 FPS; the picture made for your PC.'),
@@ -3057,18 +2572,8 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         self.section(f, _('FSR 4 assets', 'Ассеты FSR 4'))
         self.fsr4_label = self.wrap_within(ttk.Label(f, text='', justify='left', anchor='w', style='Muted.TLabel'), 640)
         self.fsr4_label.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we')
-        holder = ttk.Frame(f)
-        holder.grid(row=self.next_row(f), column=0, columnspan=2, sticky='w', pady=(8, 0))
-        self.fsr4_button = ttk.Button(holder, text=_('Download FSR 4 assets', 'Скачать ассеты FSR 4'),
-                                      command=self.download_fsr4)
-        self.fsr4_button.pack(side='left')
-        self.index_entry(self.fsr4_button, _('Download FSR 4 assets', 'Скачать ассеты FSR 4'), key='button:fsr4')
-        self.fsr4_progress = ttk.Progressbar(holder, length=280, maximum=len(fsr4_files()))
-        self.fsr4_progress.pack(side='left', padx=12)
-        self.note(f, _("From FireBurn/Q2RTX on GitHub (built from AMD's MIT-licensed FidelityFX source), "
-                       'about 30 MB, into the fsr4_shaders folder of the port.',
-                       'С GitHub FireBurn/Q2RTX (собраны из MIT-исходников AMD FidelityFX), около 30 МБ, '
-                       'в папку fsr4_shaders порта.'), top=6)
+        self.note(f, _("Included with Lone Hunter, checked file by file (built by Q2RTX from AMD's MIT-licensed "
+                       'FidelityFX source).'), top=6)
         before = set(f.grid_slaves())
         self.section(f, _('FSR 4.1.1 (experimental)', 'FSR 4.1.1 (экспериментально)'))
         def muted():
@@ -3078,14 +2583,8 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         self.fsr411_native_label.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we')
         holder = ttk.Frame(f)
         holder.grid(row=self.next_row(f), column=0, columnspan=2, sticky='w', pady=(8, 0))
-        self.fsr411_button = ttk.Button(holder, text=_('Download fsr4vk'),
-                                        command=self.download_fsr411)
-        self.fsr411_button.pack(side='left')
-        self.index_entry(self.fsr411_button, _('Download fsr4vk'), key='button:fsr4vk')
-        self.fsr411_progress = ttk.Progressbar(holder, length=280, maximum=100)
-        self.fsr411_progress.pack(side='left', padx=12)
         self.ttk.Button(holder, text=_('Recheck support'), command=self.recheck_fsr411).pack(side='left')
-        self.note(f, _('Download fsr4vk here. AMD DX12 is included.'), top=6)
+        self.note(f, _('Both are included with Lone Hunter: fsr4vk built from its source, and AMD DX12.'), top=6)
         fsr411_asset_rows = list(set(f.grid_slaves()) - before)
         self.index_only(fsr411_asset_rows, _('only with FSR 4.1.1'), 'upscaler')  # found, and the jump marks Upscaler
 
@@ -3170,19 +2669,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                  _('Closed, it ends with the game; minimized, it waits on the task bar (or in the tray).'))
         self.check(f, 'reopen_after_game', 'app', _('Open the launcher again when the game closes'),
                    _('After a crash it always comes back, with the log.'))
-        if DISCORD_APPLICATION_ID:  # without the port's Discord application there is nothing to show
-            self.check(f, 'discord_status', 'app', _("Show what I'm playing on Discord"),
-                       _('Your area, the boss you fight and your level on your Discord profile, while the Discord '
-                         'app runs.'))
-            stats = self.check(f, 'discord_stats', 'app', _("Show my hunter's stats on Discord"),
-                               _('Your level, Blood Echoes and Insight; the area and boss still show.'))
-            status = self.var('discord_status', 'app')
-
-            def sync_stats(*_args):
-                stats.configure(state='normal' if status.get() else 'disabled')
-
-            status.trace_add('write', sync_stats)
-            sync_stats()
         self.check(f, 'minimize_to_tray', 'app', _('Minimize to the system tray'),
                    _('Minimized, the launcher leaves the task bar for an icon next to the clock: click it to '
                      'open the launcher again.'))
@@ -3225,8 +2711,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                                  'play-through.', 'Патчи игры для версии 1.09, применяются при запуске. Для обычного '
                                  'прохождения оставьте их выключенными.'))
         self.version_warning(f)
-        self.note(f, _('Offline only: when you play online, the game starts without them, fair to the other '
-                       'players.'), top=0)
         self.section(f, _('Cheats', 'Читы'), top=4)
         for key, title, _on in CHEATS:
             self.check(f, key, 'ini', _(*title))
@@ -3339,769 +2823,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         points()
         win.grab_set()
 
-    def build_online(self):
-        ttk = self.ttk
-        f = self.scrolled_page('online', _('Online play'),
-                               _('Messages, bloodstains and ghosts come from the game server; bells and summons '
-                                 'go through a shadNet server.'))
-        self.check(f, 'online', 'app', _('Play online'),
-                   _('Off: the game stays offline, as before.') + ' ' +
-                   _('Cheats, debug features and third-party patches run offline only.'))
-        self.var('online', 'app').trace_add('write', lambda *_a: self.refresh_status())
-        # Where the player stands, in one line above everything: online where and as whom, or what is missing.
-        state_line = self.wrap_within(ttk.Label(f, text='', justify='left', anchor='w'), 680)
-        state_line.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we', pady=(self.px(10), 0))
-        self.section(f, _('Co-op pool'))
-        pool = self.var('online_pool', 'app')
-        pool.trace_add('write', lambda *_a: self.refresh_status())
-        # SuperMedo Server first (the default). An own server only for Seamless co-op's own start (settled_pool):
-        # other servers confused players about where they played. Each keeps its own account (pool_account): switching back and forth signs none out.
-        # Each server is a tab: choosing one shows only its settings (show_pool below).
-        tabs = []
-        if not BBSC_LAUNCH.exists() and pool.get() == 'seamless':
-            pool.set('supermedo')
-        if pool.get() not in POOLS:  # one no longer offered
-            pool.set('supermedo')
-        bbsc = started_by_bbsc()
-        if not bbsc and pool.get() == 'shadnet':
-            pool.set('supermedo')
-        tabs.append(('supermedo', _('SuperMedo Server'),
-                     _("SuperMedo Server (recommended): supermedo.com's own servers, with a free account made below.")))
-        if BBSC_LAUNCH.exists():
-            tabs.append(('seamless', _('SuperMedo Seamless co-op (beta)'),
-                         _('SuperMedo Seamless co-op (beta): BBSC seamless co-op (up to 5 hunters through deaths, '
-                           'lamps and areas) on its own SuperMedo server, with the same account. Everyone in a '
-                           'session picks it.')))
-        if bbsc:
-            tabs.append(('shadnet', _("Own server (Seamless co-op, a friend's)"),
-                         _("Own server: Seamless co-op's or a friend's private server, with its address and "
-                           'account.')))
-        tk, px = self.tk, self.px
-        # The ways to play online as cards side by side: what each one is, in a line or two, and the chosen one
-        # framed in gold (the tabs before showed only the names, and the difference was below them).
-        blurbs = {'supermedo': _('Online as on the PS4: messages, bloodstains, summons and invasions, and parties '
-                                 'to play with friends.'),
-                  'seamless': _('Up to 5 hunters stay together through deaths, lamps and areas (BBSC). It plays '
-                                'its own characters, and everyone in the session chooses it.')}
-        pools = tk.Frame(f, bg=PANEL)
-        pools.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we', pady=(px(4), 0))
-        cards = {}
-        for index, (value, title, hint) in enumerate(tabs):
-            pools.columnconfigure(index, weight=1, uniform='pools')
-            card = tk.Frame(pools, bg=theme.CARD, highlightthickness=px(2), cursor='hand2')
-            card.grid(row=0, column=index, sticky='nsew', padx=(0, px(10) if index < len(tabs) - 1 else 0))
-            top = tk.Frame(card, bg=theme.CARD)
-            top.pack(fill='x', padx=px(14), pady=(px(10), 0))
-            dot = tk.Label(top, text='', bg=theme.CARD, font=(theme.BODY_SEMI, 11))
-            dot.pack(side='left')
-            name = tk.Label(top, text=title, bg=theme.CARD, font=(theme.BODY_SEMI, 11), anchor='w')
-            name.pack(side='left', padx=(px(6), 0))
-            words = self.wrap_within(tk.Label(card, text=blurbs.get(value, hint), bg=theme.CARD, fg=theme.MUTED,
-                                              font=(theme.BODY, 9), justify='left', anchor='w'), 480)
-            words.pack(fill='x', padx=px(14), pady=(px(4), px(12)))
-            for widget in (card, top, dot, name, words):
-                widget.bind('<Button-1>', lambda _e, v=value: pool.set(v))
-            cards[value] = (card, dot, name)
-
-        def show_tabs(*_a):
-            for value, (card, dot, name) in cards.items():
-                on = pool.get() == value
-                card.configure(highlightbackground=theme.GOLD if on else theme.BORDER,
-                               highlightcolor=theme.GOLD if on else theme.BORDER)
-                dot.configure(text='●' if on else '○', fg=theme.GOLD if on else theme.MUTED)
-                name.configure(fg=theme.GOLD_LIGHT if on else theme.TEXT)
-        pool.trace_add('write', show_tabs)
-        show_tabs()
-        pools.setting_key = 'online_pool'  # the search's words (bbport_search.WORDS)
-        self.index_entry(pools, _('Play with'), ' '.join(hint for _v, _t, hint in tabs), 'online_pool')
-        # Each pool shows only its own settings (show_pool below).
-        groups = {}
-        before = set(f.grid_slaves())
-
-        def group(name):
-            nonlocal before
-            now = set(f.grid_slaves())
-            groups[name] = groups.get(name, []) + list(now - before)
-            before = now
-
-        self.section(f, _('Account'))
-        group('account')
-        self.row(f, _('Online ID (NPID)'), ttk.Entry(f, textvariable=self.var('online_npid', 'app'), width=40),
-                 _('Your account name on that server, not your email.'))
-        self.row(f, _('Password'), ttk.Entry(f, textvariable=self.var('online_password', 'app'), width=40, show='•'),
-                 _('Saved on this PC with the other launcher settings.'))
-        # The own server's addresses below always count on its pool (online_custom_servers on): the public
-        # shadNet server, the only other one, turned the port away.
-        custom = self.var('online_custom_servers', 'app')
-        group('shadnet')
-        # SuperMedo Server and Seamless co-op share one account. Signed in, the section is the name and Sign out;
-        # signed out, the three ways in: Discord, the Online ID with its password (an account made here or on
-        # another PC: the launcher had only Discord and sign-up), and a new account, folded until asked for.
-        # Its own settings, not the shadNet boxes (a co-op tool writes those).
-        npid_var, password_var = self.var('supermedo_npid', 'app'), self.var('supermedo_pass', 'app')
-        self.section(f, _('SuperMedo account'))
-        self.note(f, _('One account for SuperMedo Server and Seamless co-op.'), top=0)
-        group('supermedo')
-        # Sign out stays beside the name, greyed out while nobody is signed in: hidden, the search ranked it
-        # behind other answers to "how do I sign out".
-        account = ttk.Frame(f)
-        signed = ttk.Label(account, text='', justify='left')
-        signed.pack(side='left')
-        buttons = ttk.Frame(f)
-
-        def signed_name():
-            return pool_account({'online_pool': 'supermedo', 'supermedo_npid': npid_var.get(),
-                                 'supermedo_pass': password_var.get()})
-
-        def show_signed(*_args):
-            name = signed_name()
-            signed.configure(text=_('Signed in as {}').format(name) if name else _('Not signed in'))
-            sign_out_button.state(['!disabled'] if name else ['disabled'])
-            show_account()
-        npid_var.trace_add('write', show_signed)
-        password_var.trace_add('write', show_signed)
-
-        def sign_out():
-            npid_var.set('')
-            password_var.set('')
-            self.collect()
-        sign_out_button = ttk.Button(account, text=_('Sign out'), command=sign_out)
-        sign_out_button.pack(side='left', padx=(px(14), 0))
-        self.row(f, _('Account'), account, key='supermedo_npid')
-        self.index_entry(sign_out_button, _('Sign out'), _('SuperMedo account'), key='button:signout')
-        group('supermedo')
-        discord_line = self.wrap_within(ttk.Label(f, text='', style='Muted.TLabel', justify='left', anchor='w'), 560)
-
-        def sign_in_discord():
-            discord_line.configure(text=_('Starting the sign-in…'))
-
-            def on_page(page):
-                webbrowser.open(page)
-                self.ui_calls.put(lambda: discord_line.configure(
-                    text=_('Sign in with Discord in the page that opened, then come back here.')))
-
-            def work():
-                try:
-                    npid, password = discord_sign_in(COMMUNITY_SERVER, on_page)
-                except Exception as error:  # a broken reply too (BadStatusLine): the line always answers
-                    self.ui_calls.put(lambda e=connection_error(error, COMMUNITY_SERVER): discord_line.configure(
-                        text=_('Sign-in failed: {}').format(e)))
-                    return
-                self.ui_calls.put(lambda: (npid_var.set(npid), password_var.set(password),
-                                           discord_line.configure(text=''), self.collect()))
-            threading.Thread(target=work, daemon=True).start()
-        button = ttk.Button(buttons, text=_('Sign in with Discord'), command=sign_in_discord)
-        button.pack(side='left')
-        hint = _('Discord makes your SuperMedo account the first time, named after your Discord name; nothing to '
-                 'remember. Sign in again on any PC.')
-        self.index_entry(button, _('Sign in with Discord'), hint, key='button:signin_supermedo')
-        self.row(f, 'Discord', buttons, hint, key='supermedo_npid')
-        discord_line.grid(row=self.next_row(f), column=1, sticky='we', pady=(6, 0))
-        # The Online ID and its password: checked with the server's own login before they are kept, so a typo
-        # never leaves the game to fail at the start (the game logs in with exactly these).
-        login_npid, login_password = self.tk.StringVar(value=''), self.tk.StringVar(value='')
-        login_line = self.wrap_within(ttk.Label(f, text='', style='Muted.TLabel', justify='left', anchor='w'), 560)
-
-        def sign_in_password():
-            npid, password = login_npid.get().strip(), login_password.get()  # read here, not in the thread
-            if not npid or not password:
-                login_line.configure(text=_('Enter your Online ID and your password.'))
-                return
-            login_line.configure(text=_('Checking the account…'))
-
-            def work():
-                problem = bbport_signin.password_problem(npid, password)  # the line always answers
-                if problem:
-                    self.ui_calls.put(lambda: login_line.configure(text=problem))
-                    return
-                self.ui_calls.put(lambda: (npid_var.set(npid), password_var.set(password), login_password.set(''),
-                                           login_line.configure(text=''), self.collect()))
-            threading.Thread(target=work, daemon=True).start()
-        self.row(f, _('Online ID'), ttk.Entry(f, textvariable=login_npid, width=40), key='supermedo_npid')
-        login_row = ttk.Frame(f)
-        password_box = ttk.Entry(login_row, textvariable=login_password, width=28, show='•')
-        password_box.pack(side='left')
-        password_box.bind('<Return>', lambda _e: sign_in_password())
-        login_button = ttk.Button(login_row, text=_('Sign in'), command=sign_in_password)
-        login_button.pack(side='left', padx=(px(8), 0))
-        self.row(f, _('Password'), login_row,
-                 _('An account made here, on another PC or before: its Online ID and password.'), key='supermedo_npid')
-        self.index_entry(login_button, _('Online ID and password'), _('Sign in'), key='button:signin_password')
-        login_line.grid(row=self.next_row(f), column=1, sticky='we', pady=(4, 0))
-        # A new account: a gold link opens its boxes (most players sign in with Discord).
-        register_link = self.tk.Label(f, text='', bg=PANEL, fg=GOLD, cursor='hand2', font=(theme.BODY_MEDIUM, 9))
-        register_link.grid(row=self.next_row(f), column=1, sticky='w', pady=(px(10), 0))
-        group('supermedo_out')
-        register_open = [False]
-
-        def toggle_register(_e=None, show=None):
-            register_open[0] = (not register_open[0]) if show is None else show
-            show_account()
-        register_link.bind('<Button-1>', toggle_register)
-        sign_up = self.wrap_within(ttk.Label(f, text='', style='Muted.TLabel', justify='left', anchor='w'), 560)
-        new_npid, new_password, email = (self.tk.StringVar(value='') for _n in range(3))
-
-        def create_account():
-            # All three read here: a Tk variable read in the worker thread raised there (no account, and
-            # "Creating the account…" stayed).
-            npid, password, mail = new_npid.get().strip(), new_password.get(), email.get().strip()
-            if not npid or not password or '@' not in mail:
-                sign_up.configure(text=_('Enter a new Online ID, a password and your email address.'))
-                return
-            sign_up.configure(text=_('Creating the account…'))
-
-            def work():
-                problem = bbport_signin.register_problem(npid, password, mail)  # never "Creating…" for good
-                if problem:
-                    self.ui_calls.put(lambda: sign_up.configure(text=problem))
-                    return
-                text = _('Account {} created and signed in. Press Play to go online.').format(npid)
-                self.ui_calls.put(lambda: (npid_var.set(npid), password_var.set(password),
-                                           sign_up.configure(text=text), self.collect()))
-            threading.Thread(target=work, daemon=True).start()
-        self.row(f, _('New Online ID'), ttk.Entry(f, textvariable=new_npid, width=40),
-                 _('1 to 16 letters, numbers, _ or -. Other players see this name.'), key='supermedo_npid')
-        self.row(f, _('New password'), ttk.Entry(f, textvariable=new_password, width=40, show='•'),
-                 key='supermedo_npid')
-        self.row(f, _('Email address'), ttk.Entry(f, textvariable=email, width=40),
-                 _('Only to make the account.'), key='supermedo_npid')
-        button = self.row(f, '', ttk.Button(f, text=_('Create account'), command=create_account))
-        self.index_entry(button, _('Create account'), _('New SuperMedo account'), key='button:create_account',
-                         reveal=lambda: toggle_register(show=True))
-        sign_up.grid(row=self.next_row(f), column=1, sticky='we', pady=(6, 0))
-        group('register')
-        built = []  # the page's last row is made
-
-        def show_account():
-            """Signed in: the name and Sign out. Signed out: the ways in, and the new account's boxes once
-            asked for. Only on the pools with the SuperMedo account (show_pool hides it on the others), and once
-            the page is built: rows hidden earlier are not counted by next_row, and the rows built after them
-            took the same numbers (the party's lay over the new account's boxes when they opened)."""
-            if pool.get() not in ('supermedo', 'seamless') or not built:
-                return
-            signed_in = bool(signed_name())
-            for name, wanted in (('supermedo_out', not signed_in), ('register', not signed_in and register_open[0])):
-                for widget in groups.get(name, []):
-                    widget.grid() if wanted else widget.grid_remove()
-            register_link.configure(text=_('No account yet? Make one') + ('  ⌄' if register_open[0] else '  ›'))
-        show_signed()
-        self.build_party(f, npid_var, password_var)
-        group('party')
-        if BBSC_LAUNCH.exists():
-            bbport_seamless.build(self, f)
-        group('seamless')
-        self.section(f, _('Game server (messages, bloodstains, ghosts)'))
-        community = self.var('online_community', 'app')
-        self.row(f, _('Game server'), ttk.Entry(f, textvariable=community, width=40),
-                 _('game.supermedo.com by default. Only the name is needed; the game picks the ports.'))
-        self.section(f, _('Co-op server (bells and summons)'))
-        server = self.var('online_server', 'app')
-        self.row(f, _('Server address'), ttk.Entry(f, textvariable=server, width=40),
-                 _('host:port from the person who runs the server (Seamless co-op: its own address).'))
-        self.row(f, _('WebAPI address'), ttk.Entry(f, textvariable=self.var('online_webapi', 'app'), width=40),
-                 _('Of the shadNet server, not the game server. Leave empty: the server address with '
-                   'port 31315 is used.'))
-        group('servers')
-        self.section(f, _('Connection'))
-        self.check(f, 'online_upnp', 'app', _('UPnP (open a port on the router automatically)'),
-                   _('Turn it off on Tailscale or another VPN.'))
-        group('upnp')
-        self.check(f, 'online_relay', 'app', _('Russia route (through a relay in Kazakhstan)',
-                                               'Маршрут для России (через ретранслятор в Казахстане)'),
-                   _('Only if your network in Russia cannot reach the SuperMedo server: the connection goes '
-                     'through a relay to the same server and players. Leave it off otherwise.',
-                     'Только если ваша сеть в России не может подключиться к серверу SuperMedo: соединение идёт '
-                     'через ретранслятор к тому же серверу и игрокам. В остальных случаях не включайте.'))
-        group('relay')
-
-        def route_changed(*_args):
-            bbport_tls.set_routes(relay_routes({'online_relay': self.var('online_relay', 'app').get(),
-                                                'online_pool': pool.get()}))
-        self.var('online_relay', 'app').trace_add('write', route_changed)
-        pool.trace_add('write', route_changed)
-        result = ttk.Label(f, text='', style='Muted.TLabel', justify='left')
-
-        def check():
-            values = {key: self.var(key, 'app').get()
-                      for key in ('online_server', 'online_webapi', 'online_community')}
-            online_on = self.var('online', 'app').get()
-            pool_name = pool.get()
-            own = custom.get()
-            address, webapi = (SUPERMEDO_SERVER, SUPERMEDO_WEBAPI) if pool_name == 'supermedo' else \
-                (SEAMLESS_SERVER, SEAMLESS_WEBAPI) if pool_name == 'seamless' else \
-                shadnet_servers({**values, 'online_custom_servers': own})
-            game = game_server({**values, 'online_pool': pool_name, 'online_custom_servers': own})
-            supermedo_name = npid_var.get().strip() if password_var.get() else ''
-            result.configure(text=_('Checking…'))
-
-            def work():
-                try:
-                    text = server_check(address, webapi, game)
-                    if pool_name in ('supermedo', 'seamless'):
-                        text += '\n' + (_('Signed in as {}').format(supermedo_name) if supermedo_name else
-                                        _('Not signed in: sign in with Discord, or create an account below.'))
-                    if pool_name == 'shadnet' and own and values['online_webapi'].strip() \
-                            and values['online_webapi'].strip() != webapi:
-                        text += '\n' + _('The WebAPI box holds the game server address; it is ignored.')
-                    if not online_on:
-                        text += '\n' + _('"Play online" is off: the game starts offline.')
-                except Exception as error:  # the line never stays at "Checking…" (R85); only a bug gets here
-                    text = _('The check stopped: {}').format(error_text(error, kind=True))
-                self.ui_calls.put(lambda: result.configure(text=text))
-            threading.Thread(target=work, daemon=True).start()
-        button = self.row(f, '', ttk.Button(f, text=_('Test connection'), command=check))
-        self.index_entry(button, _('Test connection'), _('Connection'), key='button:test_connection')
-        result.grid(row=self.next_row(f), column=1, sticky='w', pady=(6, 0))
-        self.note(f, _('Everyone in a session needs the same game version (1.09) and the same server.') + ' ' +
-                  _('Cheats, debug features and third-party patches run offline only.'))
-        shown = {'shadnet': {'account', 'shadnet', 'servers', 'upnp'},
-                 'supermedo': {'supermedo', 'supermedo_out', 'register', 'party', 'upnp', 'relay'},
-                 'seamless': {'supermedo', 'supermedo_out', 'register', 'party', 'seamless', 'upnp'}}
-
-        def show_state(*_args):
-            title = next((title for value, title, _hint in tabs if value == pool.get()), '')
-            name = self.account_name()
-            if not self.var('online', 'app').get():
-                text, colour = _('• Online play is off: the game starts offline.'), theme.MUTED
-            elif name:
-                text, colour = _('✓ Online with {0}, signed in as {1}.').format(title, name), theme.GOLD_LIGHT
-            else:
-                text, colour = _("⚠ Not signed in yet: sign in below to play online."), theme.AMBER
-            state_line.configure(text=text, foreground=colour)
-        for var in (self.var('online', 'app'), npid_var, password_var):
-            var.trace_add('write', show_state)
-
-        def show_pool(*_args):
-            if pool.get() not in POOLS:  # one no longer offered
-                pool.set('supermedo')  # runs show_pool again
-                return
-            want = set(shown.get(pool.get(), shown['shadnet']))
-            if pool.get() == 'shadnet' and not custom.get():
-                custom.set(True)  # an own server: its addresses count
-                if server.get().strip() == APP_DEFAULTS['online_server']:
-                    server.set('')  # shadPS4's public one, which turns the port away: to be filled in
-            for name, widgets in groups.items():
-                for widget in widgets:
-                    widget.grid() if name in want else widget.grid_remove()
-            show_account()  # of the SuperMedo account's rows, only those for signed in or out
-            show_state()
-        pool.trace_add('write', show_pool)
-        custom.trace_add('write', show_pool)
-        built.append(True)
-        show_pool()
-        # The other pools' rows stay findable ("sign in" while another pool is chosen): the search says
-        # which pool they need and marks "Play with". An own server's only while it can be chosen.
-        only = {'supermedo': _('only with SuperMedo Server'),
-                'shadnet': _('only with an own server') if bbsc else None,
-                'seamless': _('only with SuperMedo Seamless co-op')}
-        for name, widgets in groups.items():
-            choices = [p for p, wanted in shown.items() if name in wanted]  # (pools is the "Play with" frame)
-            if len(choices) == 1 and only[choices[0]]:
-                self.index_only(widgets, only[choices[0]], 'online_pool')
-
-    def build_party(self, f, npid_var, password_var):
-        """Party (play with friends): a party code from SuperMedo Server (parties.go there). While in a party,
-        the hunter's signs and bells find only the party's hunters (the server gives them the party's summon
-        password), on SuperMedo Server and in Seamless co-op: a password of their own in the game's network
-        settings kept them apart. Seamless co-op had no party until 2026-11-02 (Nick: the party brings its
-        hunters together there too)."""
-        ttk = self.ttk
-        key = self.var('party_key', 'app')
-        self.section(f, _('Party (play with friends)'))
-        line = ttk.Label(f, text=_('Not in a party.'), justify='left', wraplength=self.px(560))
-        self.row(f, _('Your party'), line,
-                 _("While you are in a party, your bells and summon signs find only your party's hunters, with no "
-                   "level limit. Leave the password in the game's network settings empty: the party brings you "
-                   'together.'), key='party_key')
-        code_row = ttk.Frame(f)
-        code = ttk.Label(code_row, text='', style='Code.TLabel')
-        code.pack(side='left')
-
-        def copy():
-            self.root.clipboard_clear()
-            self.root.clipboard_append(code.cget('text'))
-        ttk.Button(code_row, text=_('Copy'), command=copy).pack(side='left', padx=(14, 0))
-        ttk.Button(code_row, text=_('New code'), command=lambda: act('new_code')).pack(side='left', padx=(8, 0))
-        self.row(f, _('Party code'), code_row,
-                 _('Send this code to your friends. A new code stops the old one; friends already in stay.'),
-                 key='party_key')
-        first_row = int(code_row.grid_info()['row'])
-        members = ttk.Frame(f)
-        self.row(f, '', members)
-        join_row = ttk.Frame(f)
-        typed = self.tk.StringVar(value='')
-        ttk.Entry(join_row, textvariable=typed, width=16).pack(side='left')
-        ttk.Button(join_row, text=_('Join'), command=lambda: act('join', {'code': typed.get().strip()})).pack(
-            side='left', padx=(8, 0))
-        self.row(f, _('Join a party'), join_row, _('Paste the code a friend sent you (SM-XXXX-XXXX).'), key='party_key')
-        # Right of the code and the join field: the party's hunters with their levels.
-        roster = self.tk.Frame(f, bg=theme.SURFACE, highlightthickness=1, highlightbackground=theme.BORDER_STRONG)
-        roster.grid(row=first_row, column=2, rowspan=int(join_row.grid_info()['row']) - first_row + 2, sticky='nw',
-                    padx=(self.px(24), 0), pady=(self.px(6), 0))
-        roster.grid_remove()
-        buttons = ttk.Frame(f)
-        ttk.Button(buttons, text=_('Make party code'), command=lambda: act('host')).pack(side='left')
-        leave = ttk.Button(buttons, text=_('Leave party'), command=lambda: act('leave'))
-        leave.pack(side='left', padx=(8, 0))
-        ttk.Button(buttons, text=_('Refresh'), command=lambda: act('status')).pack(side='left', padx=(8, 0))
-        self.row(f, '', buttons)
-        said = ttk.Label(f, text='', style='Muted.TLabel', justify='left', wraplength=self.px(560))
-        said.grid(row=self.next_row(f), column=1, sticky='w', pady=(4, 0))
-
-        def show_roster(party):
-            for child in roster.winfo_children():
-                child.destroy()
-            tk, hunters = self.tk, party.get('members', [])
-            tk.Label(roster, text=_('IN THE PARTY  {}/{}').format(len(hunters), party.get('size', 4)), bg=theme.SURFACE,
-                     fg=theme.GOLD, font=(theme.HEAD, 8)).grid(row=0, column=0, columnspan=3, sticky='w',
-                                                               padx=self.px(12), pady=(self.px(8), self.px(4)))
-            for i, m in enumerate(hunters, start=1):
-                last = i == len(hunters)
-                pady = (0, self.px(10) if last else self.px(2))
-                tk.Label(roster, text='●', bg=theme.SURFACE, fg=theme.GOLD_LIGHT if m.get('online') else theme.BORDER_HOVER,
-                         font=(theme.BODY, 9)).grid(row=i, column=0, sticky='w', padx=(self.px(12), self.px(6)), pady=pady)
-                name = m['name'] + ('  ★' if m.get('host') else '')
-                tk.Label(roster, text=name, bg=theme.SURFACE, fg=theme.TEXT_STRONG if m.get('online') else theme.TEXT_SOFT,
-                         font=(theme.BODY_SEMI, 10)).grid(row=i, column=1, sticky='w', pady=pady)
-                tk.Label(roster, text=_('Level {}').format(m['level']) if m.get('level') else '–', bg=theme.SURFACE,
-                         fg=theme.MUTED, font=(theme.BODY, 9)).grid(row=i, column=2, sticky='e',
-                                                                   padx=(self.px(18), self.px(12)), pady=pady)
-            roster.grid()
-
-        def show(answer):
-            party = answer.get('party')
-            for child in members.winfo_children():
-                child.destroy()
-            if not party:
-                line.configure(text=_('Not in a party.'))
-                code_row.grid_remove()
-                roster.grid_remove()
-                leave.state(['disabled'])
-                return
-            line.configure(text=party_line(party))
-            show_roster(party)
-            leave.state(['!disabled'])
-            if party.get('code'):  # the host's: copy it, and kick a hunter
-                code.configure(text=party['code'])
-                code_row.grid()
-                for m in party.get('members', []):
-                    if not m.get('host'):
-                        ttk.Button(members, text=_('Kick') + ' ' + m['name'],
-                                   command=lambda n=m['name']: act('kick', {'member': n})).pack(side='left', padx=(0, 8))
-            else:
-                code_row.grid_remove()
-
-        def act(call, body=None, quiet=False):
-            name, password = npid_var.get().strip(), password_var.get()
-            if not name or not password:
-                if not quiet:
-                    said.configure(text=_('Sign in to your SuperMedo account first (above).'))
-                return
-            if not quiet:
-                said.configure(text=_('Checking…'))
-            stored = key.get()
-
-            def work():
-                try:
-                    status, answer = party_call(call, body, stored) if stored else (401, {})
-                    if status == 401:  # no key yet, or an old one: sign in with the account once
-                        status, signed = party_call('signin', {'name': name, 'password': password})
-                        if status != 200:
-                            raise ValueError(signed.get('error', status))
-                        # Kept only while the account is still the one asked for (a late answer after a switch
-                        # gave the new account the old one's key).
-                        self.ui_calls.put(lambda k=signed['key']: (key.set(k), self.collect())
-                                          if npid_var.get().strip() == name else None)
-                        status, answer = party_call(call, body, signed['key'])
-                    if status != 200:
-                        raise ValueError(answer.get('error', status))
-                    if not isinstance(answer, dict):
-                        raise ValueError(_('an answer that is not a party'))
-                except Exception as error:  # every failure answers (a broken reply too): "Checking…" stayed for good
-                    if not quiet:
-                        self.ui_calls.put(lambda e=error: said.configure(text=_('SuperMedo Server said: {}').format(e)))
-                    return
-                self.ui_calls.put(lambda: (show(answer), quiet or said.configure(text=''))
-                                  if npid_var.get().strip() == name else None)
-            threading.Thread(target=work, daemon=True).start()
-
-        def poll():  # while the party box is on screen: friends who join or leave show up by themselves
-            if roster.winfo_ismapped() and key.get():
-                act('status', quiet=True)
-            self.root.after(15000, poll)
-
-        code_row.grid_remove()
-        leave.state(['disabled'])
-        npid_var.trace_add('write', lambda *_a: key.set(''))  # another account: its own key
-        if npid_var.get().strip() and password_var.get() and key.get():
-            self.root.after(500, lambda: act('status'))
-        self.root.after(15000, poll)
-
-    # ---- Seamless co-op (BBSC: Yharnam Together 1.0.0, bbport_yharnam.py) --------------------------------------
-    # A page of its own under Online play, apart from the normal online game: the window's PLAY, the Online page and
-    # the normal game's log, saves and sign-in are not touched by it. Its Play starts BBSC's game on SuperMedo's
-    # seamless server with the SuperMedo account; the party made here is the game's co-op team there.
-
-    def build_seamless(self):
-        ttk, px = self.ttk, self.px
-        f = self.scrolled_page('seamless', _('Seamless co-op'),
-                               _("BBSC: Yharnam Together on SuperMedo's seamless server: up to 5 hunters stay "
-                                 'together through deaths, lamps and areas.'))
-        npid_var, password_var = self.var('supermedo_npid', 'app'), self.var('supermedo_pass', 'app')
-        top = ttk.Frame(f)
-        self.seamless_button = ttk.Button(top, text=_('Play Seamless co-op'), style='Accent.TButton',
-                                          command=self.play_seamless)
-        self.seamless_button.pack(side='left')
-        self.seamless_said = ttk.Label(top, text='', style='Muted.TLabel')
-        if not bbport_yharnam.available(PORT_DIR):  # a build without it (scripts/fetch_yharnam.py)
-            self.seamless_button.state(['disabled'])
-        self.seamless_said.pack(side='left', padx=(px(14), 0))
-        top.grid(row=self.next_row(f), column=0, columnspan=2, sticky='w', pady=(px(4), 0))
-        self.note(f, _('This starts Seamless co-op, not the normal game: the PLAY button below starts the normal game '
-                       'as always.'), top=8)
-
-        self.section(f, _('SuperMedo account'))
-        account = self.wrap_within(ttk.Label(f, text='', justify='left', anchor='w'), 560)
-        self.row(f, _('Account'), account, _('Seamless co-op signs in with your SuperMedo account, the one of the '
-                                             'Online page.'), key='supermedo_npid')
-        to_online = self.row(f, '', ttk.Button(f, text=_('Sign in on the Online page'),
-                                               command=lambda: self.show('online')))
-
-        def show_account(*_a):
-            name = npid_var.get().strip() if password_var.get() else ''
-            account.configure(text=_('Signed in as {}').format(name) if name else
-                              _('Not signed in: sign in or make a free account on the Online page.'))
-            to_online.grid_remove() if name else to_online.grid()
-        for var in (npid_var, password_var):
-            var.trace_add('write', show_account)
-        show_account()
-
-        # The Russia route here too (the same setting as the Online page's): the relay forwards the seamless server.
-        self.check(f, 'online_relay', 'app', _('Russia route (through a relay in Kazakhstan)',
-                                               'Маршрут для России (через ретранслятор в Казахстане)'),
-                   _('Only if your network in Russia cannot reach the SuperMedo server: the connection goes '
-                     'through a relay to the same server and players. Leave it off otherwise.',
-                     'Только если ваша сеть в России не может подключиться к серверу SuperMedo: соединение идёт '
-                     'через ретранслятор к тому же серверу и игрокам. В остальных случаях не включайте.'))
-
-        self.build_party(f, npid_var, password_var)
-        self.note(f, _('In Seamless co-op your party is your co-op team: start Seamless co-op, and the hunters of your '
-                       'party find each other in the game. Everyone plays Seamless co-op from this page.'), top=8)
-
-        self.section(f, _('Host rules'))
-        self.note(f, _("The team leader's rules count for the whole team. Changes count from the next start."), top=0)
-        enemies = ttk.Frame(f)
-        for value, text in (('off', _('Normal')), ('auto', _('Auto: stronger with each hunter on the same map')),
-                            ('bit', _('A bit harder')), ('on', _('Harder')), ('much', _('Much harder')),
-                            ('custom', _('Custom'))):
-            ttk.Radiobutton(enemies, text=text, value=value, variable=self.var('yt_enemies', 'app')).pack(
-                anchor='w', pady=(0, px(2)))
-        # Custom (testers, 2026-11-06): the three multipliers, shown only with Custom chosen.
-        custom = ttk.Frame(enemies)
-        for column, (key, title) in enumerate(zip(bbport_yharnam.CUSTOM_ENEMIES,
-                                                  (_('Health ×'), _('Damage ×'), _('Poise ×')))):
-            ttk.Label(custom, text=title).grid(row=0, column=column * 2, sticky='w',
-                                               padx=(0 if column == 0 else px(14), px(4)))
-            ttk.Spinbox(custom, from_=1, to=10, increment=0.25, width=5, textvariable=self.var(key, 'app')).grid(
-                row=0, column=column * 2 + 1, sticky='w')
-        enemies_var = self.var('yt_enemies', 'app')
-
-        def show_custom(*_a):
-            if enemies_var.get() == 'custom':
-                custom.pack(anchor='w', padx=(px(26), 0), pady=(px(2), px(4)))
-            else:
-                custom.pack_forget()
-        enemies_var.trace_add('write', show_custom)
-        show_custom()
-        self.row(f, _('Enemies'), enemies, _('Harder: enemy health ×3, damage ×1.5, poise ×3 (a bit harder: ×1.5, '
-                                              '×1.25, ×1.5; much harder: ×5, ×2, ×5). Auto goes up to Harder for a '
-                                              'full team.') + ' ' + _("Custom: your own, each from 1 (the game's own) "
-                                                                       'to 10.'), key='yt_enemies')
-        tempos = (('', _("Vanilla: the game's own")), ('aggressive', _('Aggressive: half the pauses, turns ×1.3')),
-                  ('relentless', _('Relentless: a quarter of the pauses, turns ×1.6')))
-        tempo = self.var('yt_tempo', 'app')
-        box = ttk.Combobox(f, values=[text for _v, text in tempos], state='readonly', width=44)
-        box.current([v for v, _t in tempos].index(tempo.get()) if tempo.get() in bbport_yharnam.BOSS_TEMPOS else 0)
-        box.bind('<<ComboboxSelected>>', lambda _e: tempo.set(tempos[box.current()][0]))
-        self.row(f, _('Boss tempo'), box, _("Bosses rest less between their attacks and turn faster; their moves and "
-                                            "damage stay the game's."), key='yt_tempo')
-        self.check(f, 'yt_rot', 'app', _('Rot: each real death adds a penalty (up to 5)'),
-                   _('A lamp, a level up, a boss, your killer or your bloodstain takes it away.'))
-        self.check(f, 'yt_travel', 'app', _('Travel together'),
-                   _('A lamp or headstone asks to take the whole team with you. Off: everyone travels on their own.'))
-        vote = self.check(f, 'yt_vote', 'app', _('With a vote'), _('The team has 20 s; one No stops the trip.'))
-        vote.grid_configure(padx=(px(26), 0))
-        travel = self.var('yt_travel', 'app')
-        travel.trace_add('write', lambda *_a: vote.state(['!disabled'] if travel.get() else ['disabled']))
-        vote.state(['!disabled'] if travel.get() else ['disabled'])
-        self.check(f, 'yt_revive', 'app', _('Revival: a fallen hunter goes down and teammates strike them back up'),
-                   _('Off: a fallen hunter dies for real, as in the normal game.'))
-
-        self.section(f, _('Picture and characters'))
-        self.note(f, _("Seamless co-op is this port's own game with every setting of this launcher: picture, "
-                       'frame rate, controls, mods and patches.'), top=0)
-        self.note(f, _('Seamless co-op plays its own characters, kept apart from your normal saves (seamless\\user in '
-                       'the launcher folder). The game folder of the Game files page is used as it is: nothing in it '
-                       'is changed.'), top=6)
-        self.note(f, _("Server: {}. Everyone in the team needs this launcher's Seamless co-op ({}).").format(
-            bbport_yharnam.SERVER, bbport_yharnam.VERSION), top=6)
-
-        # Its own desktop shortcut and Steam entry (Play Bloodborne.exe --seamless), beside the normal game's.
-        self.section(f, _('Shortcuts'))
-        shortcuts = ttk.Frame(f)
-        button = ttk.Button(shortcuts, text=_('Desktop shortcut', 'Ярлык на рабочем столе'),
-                            command=self.seamless_shortcut)
-        button.pack(side='left')
-        # Named with the page in the search: the normal game's buttons keep their own titles first.
-        self.index_entry(button, _('Seamless co-op') + ': ' + _('Desktop shortcut', 'Ярлык на рабочем столе'),
-                         key='button:seamless_shortcut')
-        button = ttk.Button(shortcuts, text=_('Add to Steam'), command=lambda: self.add_to_steam(seamless=True))
-        button.pack(side='left', padx=(6, 0))
-        self.index_entry(button, _('Seamless co-op') + ': ' + _('Add to Steam'), key='button:seamless_steam')
-        if not bbport_yharnam.available(PORT_DIR):
-            for button in shortcuts.winfo_children():
-                button.state(['disabled'])
-        self.row(f, '', shortcuts,
-                 _('Both start Seamless co-op straight away with the settings saved in this launcher, as '
-                   '"Bloodborne Seamless co-op"; the normal game keeps its own shortcut and Steam entry.'),
-                 key='button:seamless_shortcut')
-
-    def play_seamless(self):
-        """Seamless co-op's Play: the game view, the co-op event files and the server's addresses are made in a
-        helper thread (bbport_yharnam.prepare), then this port's own game starts with the seamless engine
-        (seamless_start)."""
-        if (self.process or getattr(self, 'seamless_preparing', False) or self.update_installing()
-                or not bbport_yharnam.available(PORT_DIR)):
-            return
-        if game_underway():
-            front_game_window()
-            self.seamless_said.configure(text=_('The game runs already (started from Steam, a shortcut or the in-game '
-                                                'restart): its window was brought to the front.',
-                                                'Игра уже запущена (из Steam, ярлыка или после перезапуска в игре): её '
-                                                'окно выведено на передний план.'))
-            return
-        if not (self.var('supermedo_npid', 'app').get().strip() and self.var('supermedo_pass', 'app').get()):
-            self.messagebox.showinfo('Bloodborne', _('Not signed in: sign in or make a free account on the Online '
-                                                     'page.'))
-            self.show('online')
-            return
-        if not game_info(self.app['game_dir']):
-            self.messagebox.showerror('Bloodborne', _('Choose the game folder with eboot.bin.',
-                                                      'Выберите папку игры с eboot.bin.'))
-            self.show('game')
-            return
-        # The owner (2026-11-06): every start says Seamless co-op keeps its own saves; a new game is best.
-        if not self.seamless_saves_said():
-            return
-        if not self.save_settings():
-            return
-        settings, graphics = dict(self.app), dict(self.ini)
-        self.seamless_preparing = True
-        self.seamless_button.state(['disabled'])
-        self.play_button.configure(state='disabled')
-        self.seamless_said.configure(text=_('Preparing the game; it opens in its own window…',
-                                            'Подготовка игры; она откроется в своём окне…'))
-        self.set_log('')
-        self.append(f'BBSC: Yharnam Together {bbport_yharnam.VERSION} · {bbport_yharnam.SERVER}\n')
-        result = {}
-
-        def work():
-            try:
-                bbport_yharnam.learn_from_log(PORT_DIR)  # the last run's first-use key, before its log is rotated
-                game_dir = settings['game_dir']
-                if bbport_yharnam.needs_prepare(PORT_DIR, game_dir):
-                    root, note = bbport_yharnam.prepare(
-                        PORT_DIR, game_dir, lambda folder: (game_info(folder) or (None, None))[1],
-                        say=lambda line: self.output.put(line + '\n'))
-                else:
-                    root, note = bbport_yharnam.view_root(PORT_DIR), ''
-                    bbport_yharnam.copy_events(PORT_DIR, root)
-                ip = bbport_yharnam.server_ip(settings)  # the relay's with the Russia route on
-                bbport_yharnam.write_host_overrides(PORT_DIR, ip, bbport_yharnam.ports(settings)[2])
-                # The player's mods as the normal game has them (game_environment), with the party HUD over them.
-                view, config, hud_note = bbport_yharnam.mods_view(
-                    PORT_DIR, Path(root) / bbport_yharnam.TITLE, settings['mods_dir'] or str(DATA_DIR / 'mods'),
-                    DATA_DIR / 'mods.json', settings['mods_enabled'])
-                bbport_yharnam.rotate_logs(PORT_DIR)
-                result.update(root=root, note='\n'.join(filter(None, (note, hud_note))), ip=ip, mods=(view, config))
-            except (RuntimeError, OSError, ValueError) as error:
-                result['error'] = str(error)
-            self.ui_calls.put(lambda: self.seamless_start(settings, graphics, result))
-        threading.Thread(target=work, daemon=True).start()
-
-    def seamless_start(self, settings, graphics, result):
-        self.seamless_preparing = False
-        if 'error' in result:
-            self.seamless_button.state(['!disabled'])
-            self.play_button.configure(state='normal')
-            self.seamless_said.configure(text=_('Seamless co-op could not start.'))
-            self.refresh_status()  # the window's PLAY as its own checks have it
-            self.append(result['error'] + '\n')
-            self.messagebox.showerror('Bloodborne', result['error'])
-            return
-        if result['note']:
-            self.append(result['note'] + '\n')
-        # The normal game's start (every setting of this launcher) without the normal online game; the seamless
-        # engine, server, event files and saves over it (bbport_yharnam.environment).
-        env = bbport_yharnam.environment(PORT_DIR, result['root'], settings, result['ip'],
-                                         bbport_yharnam.link_key(PORT_DIR),
-                                         game_environment({**settings, 'online': False}, graphics), result['mods'])
-        self.pad_stop()  # the game reads the controller now
-        try:
-            self.process = subprocess.Popen(run_command(), cwd=PORT_DIR, env=env,
-                                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                            stderr=subprocess.STDOUT, creationflags=NO_WINDOW)
-        except OSError as error:
-            self.process = None
-            self.seamless_button.state(['!disabled'])
-            self.play_button.configure(state='normal')
-            self.seamless_said.configure(text=_('Could not start: {}', 'Не удалось запустить: {}').format(error))
-            self.refresh_status()
-            return
-        self.job = GameJob(self.process)
-        threading.Thread(target=self.read_seamless_output, args=(self.process,), daemon=True).start()
-        self.stop_button.configure(state='normal')
-        self.stop_button.pack(side='right', after=self.play_button)
-        self.seamless_said.configure(text=_('The game is running.', 'Игра запущена.'))
-        self.status.configure(text=_('Preparing the game; it opens in its own window…',
-                                     'Подготовка игры; она откроется в своём окне…'), fg=GOLD)
-
-    def read_seamless_output(self, process):
-        """Helper thread: Seamless co-op's output to the Log page and to seamless\\user\\log\\console.txt (not the
-        normal game's last_run.log); its end to seamless_ended."""
-        log = bbport_yharnam.user_dir(PORT_DIR) / 'log' / 'console.txt'
-        try:
-            out = open(log, 'w', encoding='utf-8', errors='replace')
-        except OSError:
-            out = None
-        for raw in iter(process.stdout.readline, b''):
-            text = raw.decode('utf-8', errors='replace')
-            self.output.put(text)
-            if out:
-                try:
-                    out.write(text.replace('\r\n', '\n'))
-                    out.flush()
-                except OSError:
-                    pass
-        if out:
-            out.close()
-        code = process.wait()
-        self.ui_calls.put(lambda: self.seamless_ended(code))
-
-    def seamless_ended(self, code):
-        self.process = None
-        self.append(_('\n— the game exited (code {}) —\n', '\n— игра завершилась (код {}) —\n').format(code))
-        if self.job:
-            self.reported(self.job.close)
-            self.job = None
-        self.stop_button.configure(state='disabled')
-        self.stop_button.pack_forget()
-        self.seamless_button.state(['!disabled'])
-        self.play_button.configure(state='normal')
-        self.seamless_said.configure(text='')
-        self.status.configure(text='', fg=MUTED)
-        self.reported(bbport_yharnam.learn_from_log, PORT_DIR)
-        self.reported(self.refresh_status)
 
     def build_mods(self):
         f = self.scrolled_page('mods', _('Mods & patches', 'Моды и патчи'),
@@ -4120,8 +2841,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                     _('shadPS4/GoldHEN XML patch files for version 1.09. Empty: {}',
                       'XML-патчи shadPS4/GoldHEN для версии 1.09. Пусто: {}').format(DATA_DIR / 'patches'),
                     on_change=self.refresh_lists)
-        self.note(f, _('Offline only: when you play online, the game starts without them, fair to the other '
-                       'players.'), top=6)
         self.patches_frame = self.ttk.Frame(f)
         self.patches_frame.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we', pady=(8, 0))
         self.ttk.Button(f, text=_('Refresh', 'Обновить'), command=self.refresh_lists).grid(
@@ -5041,8 +3760,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                                _('Launcher options, performance switches and diagnostics.',
                                  'Настройки лаунчера, производительность и диагностика.'))
         self.section(f, _('Launcher', 'Лаунчер'), top=4)
-        self.check(f, 'check_updates', 'app', _('Check for updates when the launcher opens',
-                                                'Проверять обновления при открытии лаунчера'))
         holder = ttk.Frame(f)
         holder.grid(row=self.next_row(f), column=0, columnspan=2, sticky='w', pady=(10, 0))
         button = ttk.Button(holder, text=_('Port folder', 'Папка порта'), command=lambda: self.open_path(DATA_DIR))
@@ -5052,15 +3769,8 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             side='left', padx=6)
         ttk.Button(holder, text='bbport.ini', command=lambda: self.open_path(ini_path())).pack(side='left')
         ttk.Button(holder, text=_('Repeat the setup'), command=self.open_setup).pack(side='left', padx=6)
-        # The updates and the shader cache: here since the original launcher, and on Help for the simple view (the
-        # search finds them there, a page of both views), the shader cache also in Help's black screen topic.
-        holder = ttk.Frame(f)
-        holder.grid(row=self.next_row(f), column=0, columnspan=2, sticky='w', pady=(10, 0))
-        ttk.Button(holder, text=_('Check for updates', 'Проверить обновления'), command=self.check_update_now).pack(
-            side='left')
-        ttk.Button(holder, text=_('Other versions…', 'Другие версии…'), command=self.choose_version).pack(
-            side='left', padx=(6, 0))
-        ttk.Label(holder, text=f'v{VERSION_TEXT}', style='Muted.TLabel').pack(side='left', padx=10)
+        # The shader cache: here since the original launcher, and on Help for the simple view (the search finds it
+        # there, a page of both views), also in Help's black screen topic.
         holder = ttk.Frame(f)
         holder.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we', pady=(10, 0))
         ttk.Button(holder, text=_('Clear the shader cache'), command=self.clear_cache).pack(side='left')
@@ -5126,8 +3836,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         in fullscreen; at the end its report as a zip, shown in Explorer."""
         import bbport_benchmark as bench
         title = _('Benchmark for bug reports…').rstrip('…')
-        if self.update_installing():
-            return
         if self.process or bench.game_pids():
             self.messagebox.showinfo(title, _('Close the game first.'))
             return
@@ -5152,7 +3860,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                 'Processor': self.cpu.name if self.cpu else '?', 'Memory': f'{self.ram} GB', 'Display': f'{w} × {h}',
                 'Windows': platform.version(), 'Game': ' '.join(game_info(self.var('game_dir', 'app').get()) or ())}
         folder = self.tests_dir() / (clock.strftime('%Y-%m-%d_%H%M%S') + '_benchmark')
-        settings = {**self.app, 'online': False, 'fullscreen': True}
+        settings = {**self.app, 'fullscreen': True}
         self.bench = bench.Test(PORT_DIR, run_command(), game_environment(settings), self.normal_user_dir(),
                                 self.var('game_dir', 'app').get(),
                                 ini_path().read_text(encoding='utf-8') if ini_path().is_file() else '',
@@ -5281,32 +3989,19 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                         if info and bbport_help.synced_game(self.var('game_dir', 'app').get()) else '',
                         lambda: self.open_topic('game_location'))
         # AMD's DirectX 12 FSR 4 and frame generation could not be loaded, and the Visual C++ runtime is missing.
-        self.check_line('runtime', '• ' + _('AMD FSR 4 needs the Microsoft Visual C++ Redistributable: click to '
-                                            'download it') if self.runtime_problem() else '', self.open_vc_redist)
-        self.check_line('fsr4', _('• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)')
-                        if missing and self.var('upscaler', 'ini').get() == 'fsr4' else '', self.download_fsr4)
+        self.check_line('runtime', '• ' + _('AMD FSR 4 needs the Microsoft Visual C++ Redistributable (Help)')
+                        if self.runtime_problem() else '', self.open_vc_redist)
+        self.check_line('fsr4', _('• FSR 4 files missing: FSR 3.1 is used meanwhile. Unpack Lone Hunter again (Help)')
+                        if missing and self.var('upscaler', 'ini').get() == 'fsr4' else '',
+                        lambda: self.open_topic('package_files'))
         fsr411_ready, status = True, None
         if self.var('upscaler', 'ini').get() == 'fsr411':
             status = self.fsr411_status(self.var('fsr411_backend', 'ini').get())
             fsr411_ready = status['supported']
             self.check_line('fsr4', '' if fsr411_ready else '• FSR 4.1.1: ' + bbport_fsr411.hint(status, _),
                             lambda: self.show('graphics'))
-        online = self.var('online', 'app').get()
-        name = self.account_name()
-        signed_in = bool(name)
-        self.check_line('online', ('⚠ ' + _('Online is on, but you are not signed in yet: sign in now')
-                                   if online and not signed_in else ''), lambda: self.show('online'))
-        # Cancel at Windows' "allow this app" question: the firewall blocks the game's incoming connections.
-        self.check_line('firewall', '⚠ ' + _('Windows Firewall blocks the game: co-op can fail (Help)')
-                        if online and getattr(self, 'firewall_blocked', False) else '',
-                        lambda: self.open_topic('firewall'))
-        if getattr(self, 'online_note', None):
-            self.online_note.configure(text=(_('signed in as {}').format(name) if online and signed_in and name else
-                                             _('not signed in ›') if online and not signed_in else ''),
-                                       fg=MUTED if signed_in else theme.AMBER)
         cheats = ', '.join(_(*title).split(' (')[0] for key, title, _on in CHEATS if self.var(key, 'ini').get())
-        self.check_line('cheats', ('• ' + _('Cheats on: {} (they stay off online)').format(cheats) if online else
-                                   '⚠ ' + _('Cheats on: {}').format(cheats)) if cheats else '',
+        self.check_line('cheats', '⚠ ' + _('Cheats on: {}').format(cheats) if cheats else '',
                         lambda: self.show('cheats'))
         news = self.var('setup_done', 'app').get() and self.app.get('seen_version') != VERSION_TEXT
         self.check_line('news', '• ' + _('New in version {}: what has changed').format(VERSION_TEXT) if news else '',
@@ -5319,37 +4014,11 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                 label.grid_remove()
         if not self.process:
             self.play_button.configure(state='normal' if info and fsr411_ready and not self.test_running()
-                                       and not self.fsr411_downloading else 'disabled')
+                                       else 'disabled')
             self.status.configure(text=bbport_fsr411.hint(status, _) if info and not fsr411_ready else
                                   self.summary() if info else _('Choose the game folder first.',
                                                                 'Сначала выберите папку игры.'), fg=MUTED)
 
-    def check_online_routes(self):
-        """The Online page opened: settings.json again, in case another program wrote it meanwhile (Seamless
-        co-op writes its server). The shadNet settings it set are taken; the pool and the SuperMedo Server sign-in
-        stay as the launcher has them, settled again (settled_pool), and are written
-        back, so the page and the next start use the right sign-in."""
-        written = getattr(self, 'online_written', None)
-        if written is None or not CONFIG_FILE.exists():
-            return
-        taken, kept = outside_online_changes(written, load_settings())
-        if not taken and not kept:
-            return
-        for key, value in taken.items():
-            self.var(key, 'app').set(value)
-        pool = self.var('online_pool', 'app')
-        settled = settled_pool({'online_pool': pool.get(), 'online_server': self.var('online_server', 'app').get(),
-                                'online_custom_servers': self.var('online_custom_servers', 'app').get()})
-        if settled != pool.get():
-            pool.set(settled)
-        self.collect()
-        self.append(_('Online: another program changed the online settings (a co-op tool?). Its shadNet '
-                      'settings are used; your service and sign-ins stay as they were.') + '\n')
-
-    def account_name(self):
-        """The chosen pool's account (pool_account) as the page shows it now."""
-        return pool_account({key: self.var(key, 'app').get() for key in (
-            'online_pool', 'supermedo_npid', 'supermedo_pass', 'online_npid')})
 
     def maybe_show_news(self):
         """At start: What's new, once per version (VERSION_TEXT: every beta counts). A new installation's
@@ -5363,10 +4032,9 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             self.open_news()
 
     def open_news(self):
-        """The What's new window (bbport_news), or the release page for a version without notes."""
+        """The What's new window (bbport_news); nothing for a version without notes."""
         if bbport_news.notes(VERSION_TEXT) is None:
             self.app['seen_version'] = VERSION_TEXT
-            webbrowser.open(BETA_PAGE if BETA else RELEASES_PAGE)
             self.refresh_status()
         elif not getattr(self, 'news_panel', None):
             self.news_panel = bbport_news.NewsPanel(self, VERSION_TEXT)
@@ -5382,8 +4050,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             upscaler += ' · ' + ('DX12' if self.var('fsr411_backend', 'ini').get() == 'dx12'
                                   else 'AMD Vulkan' if selected == 'fsr412' else 'fsr4vk')
         output = self.var('output_res', 'ini').get().replace('x', ' × ')
-        online = _('Online') if self.var('online', 'app').get() else _('Offline')
-        return f'{_(*fps)}   ·   {upscaler}   ·   {output}   ·   {online}'
+        return f'{_(*fps)}   ·   {upscaler}   ·   {output}'
 
     def detect_gpu(self):
         """Helper thread: the graphics card, its support checks and the processor (detect_hardware), for the Play
@@ -5444,7 +4111,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             self.refresh_status()
         self.ui_calls.put(fsr411_done)
         self.fg401_support = bbport_fg401.query_versions(PORT_DIR, env)
-        self.firewall_blocked = bbport_help.firewall_blocks(PORT_DIR / 'bin' / 'bb-probe.exe')
         self.gpu_line = hardware.best_gpu_line(names)  # 'Name, discrete, 16304 MiB' for the hardware check
         try:
             self.cpu, self.ram = hardware.detect_cpu(), hardware.memory_gb()
@@ -5454,16 +4120,10 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
 
     def refresh_fsr4(self):
         total, missing = len(fsr4_files()), len(fsr4_missing())
-        self.fsr4_progress.configure(value=total - missing)
-        if missing:  # how much is there; a full bar beside a finished download says nothing
-            self.fsr4_progress.pack(side='left', padx=12)
-        else:
-            self.fsr4_progress.pack_forget()
         self.fsr4_label.configure(
             text=_('Installed: {} files in {}.', 'Установлены: {} файлов в {}.').format(total, PORT_DIR / 'fsr4_shaders')
             if not missing else _('{} of {} files missing in {}.', 'Нет {} из {} файлов в {}.').format(
                 missing, total, PORT_DIR / 'fsr4_shaders'))
-        self.fsr4_button.configure(state='normal' if missing and not self.downloading else 'disabled')
 
     def fsr411_status(self, method):
         return bbport_fsr411.method_status(PORT_DIR, DATA_DIR, method,
@@ -5509,77 +4169,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             refresh()
         for refresh in getattr(self, 'fsr411_upscaler_refreshers', []):
             refresh()
-        caps = getattr(self, 'fsr411_support', None)
-        hardware_ok = caps is None or caps['vk']['supported'] or caps['vk']['reason'] == 'check'
-        self.fsr411_button.configure(state='normal' if hardware_ok and not installed and not self.fsr411_downloading and not self.process else 'disabled')
-        if installed:
-            self.fsr411_progress.configure(value=100)
-        if self.fsr411_downloading:  # the bar only while fsr4vk downloads
-            beside = {'after': self.fsr411_button} if self.fsr411_button.winfo_manager() == 'pack' else {}
-            self.fsr411_progress.pack(side='left', padx=12, **beside)
-        else:
-            self.fsr411_progress.pack_forget()
 
-    def download_fsr411(self, on_success=None):
-        if self.process or self.fsr411_downloading:
-            return
-        self.fsr411_downloading = True
-        self.play_button.configure(state='disabled')
-        self.refresh_fsr411()
-        folder = self.fsr411_folder()
-
-        def progress(done, total):
-            percent = min(100, done * 100 // max(total, 1))
-            self.ui_calls.put(lambda p=percent: self.fsr411_progress.configure(value=p))
-
-        def work():
-            error = None
-
-            def done():
-                self.fsr411_downloading = False
-                if not error and on_success and self.fsr411_status('vk')['supported']:
-                    on_success()
-                self.refresh_fsr411()
-                self.refresh_status()
-                if error:
-                    self.messagebox.showerror('FSR 4.1.1', _('Download failed: {}', 'Не удалось скачать: {}').format(error))
-            try:
-                fetch_fsr4vk.fetch(folder, progress)
-                if not fetch_fsr4vk.files_ok(folder):
-                    raise fetch_fsr4vk.FetchError(_('Vulkan (fsr4vk): files missing or need updating.'))
-            except Exception as failure:  # a broken download too (IncompleteRead)
-                error = error_text(failure)
-            finally:  # Play and the button come back whatever happened (R85)
-                self.ui_calls.put(done)
-        threading.Thread(target=work, daemon=True).start()
-
-    def download_fsr4(self):
-        self.downloading = True
-        self.fsr4_button.configure(state='disabled')
-        folder = PORT_DIR / 'fsr4_shaders'
-
-        def work():
-            error = None
-
-            def done():
-                self.downloading = False
-                self.refresh_fsr4()
-                self.refresh_status()
-                if error:
-                    self.messagebox.showerror('FSR 4', _('Download failed: {}', 'Не удалось скачать: {}').format(error))
-            try:
-                folder.mkdir(parents=True, exist_ok=True)
-                for name in fsr4_missing():
-                    part = folder / (name + '.part')
-                    with bbport_tls.urlopen(f'{FSR4_BASE}/{name}', timeout=60) as response:
-                        part.write_bytes(response.read())
-                    part.replace(folder / name)
-                    self.ui_calls.put(self.refresh_fsr4)
-            except Exception as failure:  # a broken download too (IncompleteRead)
-                error = connection_error(failure, FSR4_BASE)
-            finally:  # the button comes back whatever happened: it stayed grey (R85)
-                self.ui_calls.put(done)
-        threading.Thread(target=work, daemon=True).start()
 
     def refresh_lists(self, only_if_changed=False):
         """The mods and the patch files drawn anew (on a page change only when something changed)."""
@@ -5788,8 +4378,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             textfile.REPAIRS.append(f"Output: {own}, the player's own size, set again (the game's menu had "
                                     f"written {INI_DEFAULTS['output_res']})")
         self.app['output_custom'] = custom_output(self.ini.get('output_res'), self.app)
-        write_settings(self.app)
-        self.online_written = {key: self.app.get(key) for key in SHADNET_KEYS + OWN_ONLINE_KEYS}
+        write_settings({key: value for key, value in self.app.items() if not legacy_key(key)})
         save_ini({**{key: self.ini[key] for key in INI_DEFAULTS},
                   **{key: str(self.app.get(key, APP_DEFAULTS[key])) for key in MIRRORED_KEYS}}, self.ini_lines)
         self.ini, self.ini_lines = load_ini()
@@ -5823,22 +4412,9 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             textfile.write(DATA_DIR / 'patches.json', json.dumps(
                 {'enabled': sorted(enabled), 'disabled': sorted(disabled)}, indent=2))
 
-    # ---- game process ------------------------------------------------------------------------
-    def offline_only_on(self):
-        """What is on of what patches.py leaves out of an online start (its OFFLINE_ONLY, third-party patches)."""
-        names = [_(*title).split(' (')[0] for key, title, _on in CHEATS + EXTRAS
-                 if key != 'skip_intro' and self.var(key, 'ini').get()]
-        if self.patch_vars:  # the Mods page's boxes, maybe changed since patches.json was written
-            return names + [key for key, var in self.patch_vars.items() if var.get()]
-        try:
-            from patches import external_patches, external_selection
-            found = external_patches(Path(self.var('patches_dir', 'app').get() or DATA_DIR / 'patches'), PATCH_VERSION)
-            return names + [key for key, _path, _meta in external_selection(found, DATA_DIR / 'patches.json')]
-        except (OSError, ValueError, ImportError):
-            return names
 
     def play(self):
-        if self.process or self.fsr411_downloading or self.update_installing():
+        if self.process:
             return
         if game_underway():
             # Started from Steam, a shortcut or the in-game restart: its window comes to the front instead of a
@@ -5850,43 +4426,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                           'на передний план.') + '\n')
             self.status.configure(text=_('The game is running.', 'Игра запущена.'), fg=GOLD)
             return
-        online, npid = self.var('online', 'app'), self.var('online_npid', 'app')
-        if not online.get() and self.account_name():
-            choice = self.messagebox.askyesnocancel(
-                'Bloodborne', _('An online account is filled in, but "Play online" is off.\n\n'
-                                'Yes: play online.   No: play offline.'))
-            if choice is None:
-                return
-            online.set(bool(choice))
-        pool_name = self.var('online_pool', 'app').get()
-        # "No: play offline this time" is this start only: it turned "Play online" off for good before
-        # (2026-11-02), and every later start from Steam or a shortcut stayed offline without a word.
-        offline_once = False
-        if online.get() and not offline_once and pool_name in ('supermedo', 'seamless') and not self.account_name():
-            # Online without an account was offline without a word (a new player, the setup's default). Asked with
-            # the account's three ways in: signed in there, this start goes online (it offered Discord alone and
-            # sent the player to the Online page before).
-            answer = bbport_signin.ask(self)
-            if answer is None:
-                return
-            offline_once = answer == 'offline'
-        if online.get() and not offline_once and pool_name == 'shadnet' and '@' in npid.get():
-            self.messagebox.showwarning(
-                'Bloodborne', _('The Online ID is the account name (NPID) you registered on the server, '
-                                'not your email address.'))
-            self.show('online')
-            return
-        # Fair play: patches.py leaves cheats, debug features and third-party patches out of every online start.
-        # Asked here, so the player chooses instead of finding them gone in the game.
-        offline_only = self.offline_only_on() if online.get() and not offline_once else []
-        if offline_only:
-            choice = self.messagebox.askyesnocancel(
-                'Bloodborne', _('Cheats and debug features run offline only, fair to the other players. On now: '
-                                '{}.').format(', '.join(offline_only)) + '\n\n' +
-                _('Yes: play online without them.   No: play offline with them.'))
-            if choice is None:
-                return
-            offline_once = not choice
         if self.var('output_display', 'app').get():
             self.var('output_res', 'ini').set(display.size_text(self.game_monitor_size()))
         if not self.save_settings():
@@ -5926,7 +4465,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             self.messagebox.showinfo('Bloodborne', _("These are a PS4's own encrypted backups (sdimg_…); they cannot "
                                                      'be used. Export the save with Apollo Save Tool on the PS4 '
                                                      'instead.') + '\n\n' + encrypted)
-        start = {**self.app, 'online': False} if offline_once else self.app  # the settings of this one start
+        start = self.app
         self.auto_backup(start)
         self.remember_game_start()
         try:
@@ -6181,291 +4720,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             path.mkdir(parents=True, exist_ok=True)
         os.startfile(str(path))
 
-    # ---- updates -------------------------------------------------------------------------------
-    def check_update_now(self):
-        """The Check for updates buttons (Help, Advanced): asked at once, the answer either way."""
-        threading.Thread(target=self.check_update, args=(True,), daemon=True).start()
-
-    def check_update(self, manual=False):
-        """Helper thread: asks GitHub for the newest release (and a beta for the next beta) and offers it. Asked by
-        the button, it always answers: a broken reply (BadStatusLine) ended the thread without a word."""
-        try:
-            offer = update_to_offer()
-        except Exception as failure:
-            if manual:
-                self.ui_calls.put(lambda error=connection_error(failure, RELEASES_API): self.messagebox.showerror(
-                    'Bloodborne', _('Could not check for updates: {}', 'Не удалось проверить обновления: {}').format(error)))
-            return
-
-        def show():
-            if offer:
-                self.offer_update(*offer)
-            elif manual:
-                self.messagebox.showinfo('Bloodborne', _('You have the latest version ({}).',
-                                                         'У вас последняя версия ({}).').format(VERSION_TEXT))
-        self.ui_calls.put(show)
-
-    def offer_update(self, version, url, page):
-        if self.update_box:
-            return
-        tk, ttk = self.tk, self.ttk
-        text = _('Version {} is available.', 'Доступна версия {}.').format(version)
-        box = tk.Frame(self.side, bg=CARD, highlightthickness=1, highlightbackground=theme.GOLD)
-        self.update_label = tk.Label(box, text=text, bg=CARD, fg=GOLD, font=(theme.BODY_SEMI, 10),
-                                     wraplength=self.px(180), justify='left')
-        self.update_label.pack(anchor='w', padx=12, pady=(10, 8))
-        buttons = tk.Frame(box, bg=CARD)
-        buttons.pack(fill='x', padx=12, pady=(0, 12))
-        buttons.columnconfigure((0, 1), weight=1, uniform='update')
-        self.update_button = ttk.Button(buttons, text=_('Update', 'Обновить'), style='Card.Tight.Accent.TButton',
-                                        command=lambda: self.install_update(version, url, page),
-                                        state='disabled' if self.updating else 'normal')
-        self.update_button.grid(row=0, column=0, sticky='we')
-        ttk.Button(buttons, text=_("What's new", 'Что нового'), style='Card.Tight.TButton',
-                   command=lambda: webbrowser.open(page)).grid(row=0, column=1, sticky='we', padx=(6, 0))
-        # above the Expert view switch at the bottom of the side bar (side_note of the old launcher
-        # is gone: the box failed to show, so 1.9.3 never offered an update)
-        box.pack(side='bottom', fill='x', padx=self.px(14), pady=(self.px(8), self.px(4)), before=self.search_box)
-        self.root.after_idle(self.fit_nav)
-        self.update_box = box
-        if not self.process:
-            self.status.configure(text=text, fg=GOLD)
-
-    def install_update(self, version, url, page):
-        """The side box's Update button."""
-        def say(text):
-            self.update_label.configure(text=text)
-
-        def failed():
-            say(_('Version {} is available.', 'Доступна версия {}.').format(version))
-        self.install_version(version, url, page, say, failed)
-
-    def update_buttons(self):
-        """The side box's Update and Other versions' Install, off while an update is under way: two at once shared
-        one download folder, and the second one's start took the first one's files away."""
-        state = 'disabled' if self.updating else 'normal'
-        button = getattr(self, 'update_button', None)
-        if button is not None and button.winfo_exists():
-            button.configure(state=state)
-        if self.versions_listed and self.version_window and self.version_window.winfo_exists():
-            self.version_install.configure(state=state)
-
-    def install_version(self, version, url, page, say, failed):
-        """Downloads release `version`, checks it and starts an installer that puts it in place of this installation
-        once this launcher has closed (saves, settings and mods stay; bbport_update). say(text) shows how far it is,
-        failed() puts the caller's view back. One update at a time; False when nothing was started."""
-        if self.updating:
-            return False
-        if self.game_running():
-            self.messagebox.showinfo('Bloodborne', _('Close the game before updating.', 'Закройте игру перед обновлением.'))
-            return False
-        if self.test_running():  # its game runs from the files the update replaces
-            self.messagebox.showinfo('Bloodborne', _('A game test is running. Update when it has finished.'))
-            return False
-        if not FROZEN or not url:  # a source tree updates with git
-            webbrowser.open(page)
-            return False
-        if version_tuple(version) < version_tuple(VERSION):
-            question = _('Install the older version {} now? The launcher closes, installs it and opens again. Saves and '
-                         'settings are kept. To stay on it, switch off "Check for updates when the launcher opens".',
-                         'Установить старую версию {} сейчас? Лаунчер закроется, установит её и откроется снова. '
-                         'Сохранения и настройки останутся. Чтобы остаться на ней, выключите «Проверять обновления '
-                         'при открытии лаунчера».')
-        else:
-            question = _('Install version {} now? The launcher closes, installs it and opens again. Saves and settings are kept.',
-                         'Установить версию {} сейчас? Лаунчер закроется, установит её и откроется снова. Сохранения и '
-                         'настройки останутся.')
-        if not self.messagebox.askyesno('Bloodborne', question.format(version)):
-            return False
-        self.updating = True
-        self.update_buttons()
-        digest = ASSET_DIGESTS.get(url)
-
-        def work():
-            folder = None
-            try:
-                UPDATE_DIR.mkdir(parents=True, exist_ok=True)
-                # A folder of its own: no leftover and no other download mixes into it.
-                folder = Path(tempfile.mkdtemp(prefix=re.sub(r'[^\w.]+', '-', f'v{version}') + '-', dir=UPDATE_DIR))
-                archive = folder / 'update.zip'
-                request = urllib.request.Request(url, headers={'User-Agent': 'bbport-launcher'})
-                with bbport_tls.urlopen(request, timeout=60) as response, open(archive, 'wb') as out:
-                    total, done, shown = int(response.headers.get('Content-Length') or 0), 0, -1
-                    while chunk := response.read(1 << 20):
-                        out.write(chunk)
-                        done += len(chunk)
-                        percent = done * 100 // total if total else 0
-                        if percent != shown:
-                            shown = percent
-                            self.ui_calls.put(lambda p=percent: say(_('Downloading version {}… {}%',
-                                                                      'Загрузка версии {}… {}%').format(version, p)))
-                self.ui_calls.put(lambda: say(_('Checking the download…')))
-                inside = updater.check_package(archive, digest)  # before anything is unpacked or replaced
-                with zipfile.ZipFile(archive) as package:
-                    package.extractall(folder / 'new')
-                    listed = updater.listed_files(package, inside)
-                archive.unlink()
-                # What the copy in the installation must hold, whatever happens to the unpacked files until then.
-                (folder / 'files.json').write_text(json.dumps(listed), encoding='utf-8')
-                installer = update_installer(folder)
-            except Exception as failure:  # whatever it was (a broken HTTP answer is no OSError), the buttons come back
-                self.ui_calls.put(lambda error=connection_error(failure, url) or type(failure).__name__:
-                                  self.update_failed(failed, error, folder))
-                return
-            self.ui_calls.put(lambda: self.start_installer(version, installer, folder, folder / 'new' / inside, say,
-                                                           failed))
-        threading.Thread(target=work, daemon=True).start()
-        return True
-
-    def update_failed(self, failed, error, folder=None):
-        """The update stopped before the launcher closed: the buttons come back, and the attempt's folder goes (a
-        player retrying a broken download filled the system drive with them)."""
-        if folder:
-            shutil.rmtree(folder, ignore_errors=True)
-        self.updating = self.installing = False
-        self.update_buttons()
-        failed()
-        self.messagebox.showerror('Bloodborne', _('Update failed: {}', 'Не удалось обновить: {}').format(error))
-
-    def update_installing(self):
-        """True while the installer starts and this launcher is about to close for it (the status line says so): a
-        game or a game test started now would keep the launcher open (close() only hides it while a game runs), and
-        the installer would wait for their files."""
-        if not getattr(self, 'installing', False):
-            return False
-        self.status.configure(text=_('An update is being installed. The launcher opens by itself when it is done.'),
-                              fg=GOLD)
-        return True
-
-    def start_installer(self, version, installer, folder, new, say, failed):
-        """The download is checked: the installer starts, and once it holds the update mutex (then a second start can
-        no longer take its files away) this launcher closes the usual way, settings saved and the tray icon gone. A
-        game or a game test started during the download is waited for first; from here on none starts."""
-        if self.game_running() or self.test_running():
-            say(_('Version {} is downloaded: it installs once the game is closed.').format(version))
-            self.root.after(2000, lambda: self.start_installer(version, installer, folder, new, say, failed))
-            return
-        self.installing = True
-        say(_('Starting the installation…'))
-        env = {key: value for key, value in os.environ.items() if not key.upper().startswith('BB_UPDATE_')}
-        env.update(BB_UPDATE_FROM=str(new), BB_UPDATE_VERSION=version, BB_UPDATE_FILES=str(folder / 'files.json'))
-        try:
-            process = subprocess.Popen([str(installer), '--install-update', str(PORT_DIR), str(os.getpid())],
-                                       cwd=str(installer.parent), stdin=subprocess.DEVNULL, env=env,
-                                       creationflags=NO_WINDOW)
-        except OSError as failure:
-            self.update_failed(failed, _('the new version did not start ({}). An antivirus program may have stopped '
-                                         'it.').format(failure), folder)
-            return
-
-        def wait():
-            problem = updater.wait_for_installer(process)
-            if problem is None:
-                self.ui_calls.put(self.close)
-            else:
-                self.ui_calls.put(lambda: self.update_failed(failed, _(
-                    'the new version did not start ({}). An antivirus program may have stopped it.').format(problem),
-                    folder))
-        threading.Thread(target=wait, daemon=True).start()
-
-    def choose_version(self):
-        """Help or Advanced > Other versions: any release from OLDEST_INSTALLABLE on, chosen by the player."""
-        if self.version_window and self.version_window.winfo_exists():
-            self.version_window.lift()
-            return
-        tk, ttk = self.tk, self.ttk
-        window = tk.Toplevel(self.root)
-        self.version_window = window
-        window.title(_('Other versions', 'Другие версии'))
-        window.configure(bg=BG)
-        window.transient(self.root)
-        window.resizable(False, False)
-        frame = ttk.Frame(window, padding=self.px(16))
-        frame.pack(fill='both', expand=True)
-        ttk.Label(frame, text=_('Install another version of the port, newer or older (back to {}). Saves, settings '
-                                'and mods are kept.', 'Установить другую версию порта, новее или старше (до {}). '
-                                'Сохранения, настройки и моды останутся.').format(OLDEST_INSTALLABLE),
-                  wraplength=self.px(380), justify='left').pack(anchor='w')
-        status = ttk.Label(frame, text=_('Loading the list of versions…', 'Загрузка списка версий…'),
-                           style='Muted.TLabel', wraplength=self.px(380), justify='left')
-        status.pack(anchor='w', pady=(10, 4))
-        box = ttk.Combobox(frame, state='disabled', width=40)
-        box.pack(anchor='w', fill='x')
-        buttons = ttk.Frame(frame)
-        buttons.pack(anchor='w', pady=(12, 0))
-        install = ttk.Button(buttons, text=_('Install', 'Установить'), state='disabled')
-        install.pack(side='left')
-        self.version_install, self.versions_listed = install, False
-        notes = ttk.Button(buttons, text=_("What's new", 'Что нового'), state='disabled')
-        notes.pack(side='left', padx=6)
-        ttk.Button(buttons, text=_('Close', 'Закрыть'), command=window.destroy).pack(side='left')
-        found = []
-
-        def chosen():
-            index = box.current()
-            return found[index] if 0 <= index < len(found) else None
-
-        def show(versions):
-            if not window.winfo_exists():
-                return
-            found.extend(versions)
-            if not found:
-                status.configure(text=_('No versions found.', 'Версии не найдены.'))
-                return
-            labels = []
-            for version, _url, _page in found:
-                label = f'v{version}'
-                if version == found[0][0]:
-                    label += _(' (latest)', ' (последняя)')
-                if version_tuple(version) == version_tuple(VERSION):
-                    label += _(' (installed)', ' (установлена)')
-                labels.append(label)
-            box.configure(values=labels, state='readonly')
-            current = next((i for i, (v, _u, _p) in enumerate(found)
-                            if version_tuple(v) == version_tuple(VERSION)), 0)
-            box.current(current)
-            status.configure(text=_('Installed: v{}', 'Установлена: v{}').format(VERSION))
-            self.versions_listed = True
-            install.configure(state='disabled' if self.updating else 'normal')  # the side box's may run
-            notes.configure(state='normal')
-
-        def failed_list(error):
-            if window.winfo_exists():
-                status.configure(text=_('Could not load the list of versions: {}',
-                                        'Не удалось загрузить список версий: {}').format(error))
-
-        def on_install():
-            release = chosen()
-            if not release:
-                return
-            version, url, page = release
-            if version_tuple(version) == version_tuple(VERSION):
-                self.messagebox.showinfo('Bloodborne', _('Version {} is already installed.',
-                                                         'Версия {} уже установлена.').format(version))
-                return
-
-            def say(text):
-                if window.winfo_exists():
-                    status.configure(text=text)
-
-            def failed():
-                if window.winfo_exists():
-                    box.configure(state='readonly')
-                    status.configure(text=_('Installed: v{}', 'Установлена: v{}').format(VERSION))
-            if self.install_version(version, url, page, say, failed):
-                box.configure(state='disabled')
-
-        install.configure(command=on_install)
-        notes.configure(command=lambda: (release := chosen()) and webbrowser.open(release[2]))
-
-        def fetch():
-            try:
-                versions = installable_releases()
-            except Exception as failure:  # a broken reply too: never "Loading the list of versions…" for good
-                self.ui_calls.put(lambda error=connection_error(failure, RELEASES_LIST_API): failed_list(error))
-                return
-            self.ui_calls.put(lambda: show(versions))
-        threading.Thread(target=fetch, daemon=True).start()
 
     def clear_cache(self):
         """Shader and pipeline caches; they are rebuilt while playing. Not while a game runs, also one started
@@ -6510,48 +4764,11 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         else:
             self.messagebox.showerror('Bloodborne', result.stderr.decode(errors='replace')[:400])
 
-    def seamless_shortcut(self):
-        """Bloodborne Seamless co-op.lnk on the desktop: Seamless co-op straight away (Play Bloodborne.exe
-        --seamless: main, play_seamless_without_window), as its Steam entry; the normal Bloodborne.lnk opens this
-        launcher."""
-        if not self.seamless_saves_said():
-            return
-        self.collect()  # the start reads the saved settings
-        if FROZEN:
-            target, arguments, icon = PORT_DIR / 'Play Bloodborne.exe', '--seamless', f'{sys.executable},0'
-        else:  # a source tree: the launcher script with the windowless Python
-            pythonw = Path(sys.executable).with_name('pythonw.exe')
-            target = pythonw if pythonw.exists() else Path(sys.executable)
-            arguments = f'"{Path(__file__).resolve()}" --play --seamless'
-            icon = PORT_DIR / 'launcher' / 'bloodborne.ico'
 
-        def quoted(value):  # a PowerShell string as it is: an apostrophe in a folder name stays one
-            return "'" + str(value).replace("'", "''") + "'"
-        script = ('$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath("Desktop")'
-                  '+"\\Bloodborne Seamless co-op.lnk");'
-                  f'$s.TargetPath={quoted(target)};$s.Arguments={quoted(arguments)};'
-                  f'$s.WorkingDirectory={quoted(PORT_DIR)};$s.IconLocation={quoted(icon)};$s.Save()')
-        result = subprocess.run(['powershell', '-NoProfile', '-Command', script], capture_output=True,
-                                creationflags=NO_WINDOW)
-        if result.returncode == 0:
-            self.messagebox.showinfo('Bloodborne', _('Shortcut created on the desktop.', 'Ярлык создан на рабочем столе.'))
-        else:
-            self.messagebox.showerror('Bloodborne', result.stderr.decode(errors='replace')[:400])
-
-    def seamless_saves_said(self):
-        """The notice every Seamless co-op Play gives (its own saves), given when its shortcut or Steam entry is made:
-        those start without the launcher's window. False when the player cancels."""
-        return self.messagebox.askokcancel('Bloodborne', _(
-            'Seamless coop uses its own save file folder. It is recommended to start a new game for a seamless '
-            'coop playthrough. Using your save files from the main game might cause some issues. If you want to '
-            'use it despite the risk - you have to manually put your saves into seamless folder.'), parent=self.root)
-
-    def add_to_steam(self, seamless=False):
+    def add_to_steam(self):
         """Bloodborne in the Steam library (a non-Steam game that starts Play Bloodborne.exe). Steam has to close
         for it: the wait for that (up to half a minute) and the writing run in a helper thread, as the window froze
-        while it waited on the Tk thread. The window closed meanwhile only hides until it is done (close).
-        `seamless`: "Bloodborne Seamless co-op", its own entry (Play Bloodborne.exe --seamless) beside the normal
-        game's (bbport_steam.seamless_options)."""
+        while it waited on the Tk thread. The window closed meanwhile only hides until it is done (close)."""
         if getattr(self, 'steam_adding', False):  # a second click while the first one waits for Steam
             self.messagebox.showinfo('Bloodborne', _('Bloodborne is still being added to Steam: Steam closes for it '
                                                      'first, which can take up to half a minute.'))
@@ -6562,16 +4779,12 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         if not configs:
             self.messagebox.showerror('Bloodborne', _('Steam was not found on this PC (or nobody has signed in to it yet).'))
             return
-        if seamless and not self.seamless_saves_said():
-            return
         if FROZEN:
             exe, options = PORT_DIR / 'Play Bloodborne.exe', ''
         else:
             pythonw = Path(sys.executable).with_name('pythonw.exe')
             exe, options = (pythonw if pythonw.exists() else Path(sys.executable)), f'"{Path(__file__).resolve()}" --play'
-        name = 'Bloodborne Seamless co-op' if seamless else 'Bloodborne'
-        if seamless:
-            options = (options + ' --seamless').strip()
+        name = 'Bloodborne'
         self.collect()  # Play Bloodborne.exe starts the game with the saved settings
         running = bbport_steam.steam_running()
         if running and not self.messagebox.askyesno('Bloodborne', _('Steam has to close while the game is added; it '
@@ -6588,10 +4801,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             else:
                 if running:
                     os.startfile('steam://open/games')
-                if not closing and seamless:
-                    self.messagebox.showinfo('Bloodborne', _('Bloodborne Seamless co-op is in your Steam library. '
-                                                             'It starts with the settings saved in this launcher.'))
-                elif not closing:  # closed, Steam's library with the game is the answer
+                if not closing:  # closed, Steam's library with the game is the answer
                     self.messagebox.showinfo('Bloodborne', _('Bloodborne is in your Steam library. It starts with '
                                                              'the settings saved in this launcher.'))
             if closing:
@@ -6747,70 +4957,18 @@ def remember_window(size):
         pass
 
 
-# OpenSSL's words for a certificate outside its dates, which is what every certificate looks like to a PC whose
-# clock is wrong.
-CERTIFICATE_DATES = re.compile(r'certificate (?:has expired|is not yet valid)', re.I)
-# Windows' own connection check answers plain HTTP with its time, where a server does not (api.github.com).
-TIME_HOST = 'www.msftconnecttest.com'
-
-
-def clock_off(host):
-    """Seconds this PC's clock is off, by the Date of a plain HTTP answer from `host` (no certificate to check);
-    None when it cannot be asked."""
-    import email.utils
-    import http.client
-    try:
-        connection = http.client.HTTPConnection(host, 80, timeout=6)
-        try:
-            connection.request('HEAD', '/', headers={'User-Agent': f'bbport-launcher/{VERSION}'})
-            date = connection.getresponse().getheader('Date')
-        finally:
-            connection.close()
-        return time.time() - email.utils.parsedate_to_datetime(date).timestamp()
-    except (OSError, ValueError, TypeError, http.client.HTTPException):
-        return None
-
-
-def connection_error(error, url):
-    """The words for a failed HTTPS call: "Your PC's date is wrong" when the certificate seemed expired or not yet
-    valid and this PC's clock is more than a day off (the one thing to do: set it); else the error itself. Run off
-    the Tk thread: it may ask the server's time."""
-    if CERTIFICATE_DATES.search(str(error)):
-        import urllib.parse
-        off = clock_off(urllib.parse.urlsplit(url).hostname or '')
-        if off is None:
-            off = clock_off(TIME_HOST)
-        if off is not None and abs(off) > 86400:
-            return _("Your PC's date is wrong ({}), so secure connections fail. Set the date in Windows: Settings > "
-                     'Time & language > Date & time, "Set time automatically".',
-                     'Дата на вашем ПК неверна ({}), поэтому защищённые соединения не работают. Установите дату в '
-                     'Windows: Параметры > Время и язык > Дата и время, «Установить время автоматически».').format(
-                time.strftime(saves.date_format(clock=False)))
-    return error_text(error)
-
-
 def error_text(error, kind=False):
     """An error a helper thread caught, in a few words: its own text, with its kind only where the text alone says
-    little (BadStatusLine('') reads "''", KeyError('tag_name') "'tag_name'", http.client's other errors a bare piece
-    of the reply) or where `kind` asks for it (a Log page line about an error nobody expected); never empty. A text
-    that says what happened stays as it is: "FetchError: " or "BadZipFile: " in front of it read worse to players."""
-    import http.client
+    little (KeyError('x') reads "'x'") or where `kind` asks for it (a Log page line about an error nobody
+    expected); never empty. A text that says what happened stays as it is: "BadZipFile: " in front of it read worse
+    to players."""
     name, text = type(error).__name__, str(error).strip()
     if not text or text in ("''", '""'):
         return name
     if text.startswith(name):
         return text
     quoted = len(text) > 1 and text[0] == text[-1] and text[0] in '\'"'
-    bare_reply = isinstance(error, http.client.HTTPException) and not isinstance(error, OSError)
-    return f'{name}: {text}' if kind or quoted or bare_reply else text
-
-
-def needs_sign_in(settings):
-    """Online with SuperMedo Server without its account: run.py would stop the start, or the
-    game would stay offline without a word. A start from Steam or a shortcut opens the launcher, whose Play asks."""
-    if not settings.get('online') or pool_account(settings):
-        return False
-    return chosen_pool(settings) in ('supermedo', 'seamless')
+    return f'{name}: {text}' if kind or quoted else text
 
 
 def custom_output(size, settings):
@@ -6937,14 +5095,6 @@ def play_without_window(settings):
     if encrypted:
         notes.append(f'Saves: {encrypted} holds an encrypted PS4 save (sdimg_): it cannot be used; export it with '
                      'Apollo Save Tool on the PS4')
-    offline = signed_out_server(settings)
-    if offline:
-        # A shortcut or Steam has no Play button to ask for the sign-in: online without the chosen server's
-        # account, the game was signed out and said it can't connect to the Bloodborne network (30.10.2026).
-        # This start plays offline, as Play does when the player says No.
-        settings = {**settings, 'online': False}
-        notes.append(f"Online: not signed in to {offline}, so this start plays offline; sign in on the launcher's "
-                     'Online play page to play online')
     if settings.get('auto_backup', True):
         try:
             saves.auto_backup(saves_user_dir(settings), settings['game_dir'], notes=notes)
@@ -6986,298 +5136,6 @@ def play_without_window(settings):
     return code
 
 
-def seamless_signed_in(settings):
-    """Seamless co-op's sign-in: the SuperMedo account of the Online page (Launcher.play_seamless asks the same)."""
-    return bool(str(settings.get('supermedo_npid') or '').strip() and settings.get('supermedo_pass'))
-
-
-def play_seamless_without_window(settings):
-    """--play --seamless (Seamless co-op's desktop shortcut and Steam entry): Seamless co-op as its page's Play starts
-    it (Launcher.play_seamless, seamless_start), without the window: the game view, the co-op event files, the
-    server's addresses and the mods view, then this port's game with the seamless engine. The output goes to the
-    console when there is one and to seamless\\user\\log\\console.txt, as from the page. Returns the game's exit code,
-    or the text of what stopped the preparation."""
-    attach_stdio()
-    if game_underway():
-        front_game_window()
-        print('Play: a game is being prepared or runs already; its window was brought to the front')
-        return 0
-
-    def say(line):
-        try:
-            print(line)
-        except (OSError, ValueError):
-            pass
-    say(f'BBSC: Yharnam Together {bbport_yharnam.VERSION} · {bbport_yharnam.SERVER}')
-    graphics = load_ini(settings)[0]
-    try:
-        bbport_yharnam.learn_from_log(PORT_DIR)  # the last run's first-use key, before its log is rotated
-        game_dir = settings['game_dir']
-        if bbport_yharnam.needs_prepare(PORT_DIR, game_dir):
-            root, note = bbport_yharnam.prepare(PORT_DIR, game_dir, lambda folder: (game_info(folder) or (None, None))[1],
-                                                say=say)
-        else:
-            root, note = bbport_yharnam.view_root(PORT_DIR), ''
-            bbport_yharnam.copy_events(PORT_DIR, root)
-        ip = bbport_yharnam.server_ip(settings)  # the relay's with the Russia route on
-        bbport_yharnam.write_host_overrides(PORT_DIR, ip, bbport_yharnam.ports(settings)[2])
-        view, config, hud_note = bbport_yharnam.mods_view(
-            PORT_DIR, Path(root) / bbport_yharnam.TITLE, settings['mods_dir'] or str(DATA_DIR / 'mods'),
-            DATA_DIR / 'mods.json', settings['mods_enabled'])
-        bbport_yharnam.rotate_logs(PORT_DIR)
-    except (RuntimeError, OSError, ValueError) as error:
-        say(str(error))
-        return str(error) or _('Seamless co-op could not start.')
-    env = bbport_yharnam.environment(PORT_DIR, root, settings, ip, bbport_yharnam.link_key(PORT_DIR),
-                                     game_environment({**settings, 'online': False}, graphics), (view, config))
-    log = bbport_yharnam.user_dir(PORT_DIR) / 'log' / 'console.txt'
-    log.parent.mkdir(parents=True, exist_ok=True)
-    with open(log, 'w', encoding='utf-8', errors='replace', buffering=1) as out:
-        for line in filter(None, (note, hud_note)):
-            out.write(line + '\n')
-        process = subprocess.Popen(run_command(), cwd=PORT_DIR, env=env, stdin=subprocess.DEVNULL,
-                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=NO_WINDOW)
-        for raw in iter(process.stdout.readline, b''):
-            text = raw.decode('utf-8', errors='replace')
-            out.write(text.replace('\r\n', '\n'))
-            try:
-                sys.stdout.write(text)
-            except (OSError, ValueError):
-                pass
-        code = process.wait()
-    try:
-        bbport_yharnam.learn_from_log(PORT_DIR)
-    except Exception:  # only the first-use key of a new server: never the start's outcome
-        pass
-    return code
-
-
-def version_tuple(text):
-    return tuple(int(number) for number in re.findall(r'\d+', text or ''))
-
-
-def latest_release():
-    """(version, zip URL, page URL) of the newest GitHub release."""
-    request = urllib.request.Request(RELEASES_API, headers={'Accept': 'application/vnd.github+json',
-                                                            'User-Agent': 'bbport-launcher'})
-    with bbport_tls.urlopen(request, timeout=15) as response:
-        release = json.load(response)
-    version = '.'.join(re.findall(r'\d+', release['tag_name']))
-    return version, game_zip(release), release.get('html_url') or RELEASES_PAGE
-
-
-def newer_beta():
-    """(label, zip URL, page URL) of the newest published beta after this one: a later beta of this
-    version or a beta of a later one. None for a release build, and when there is none."""
-    if not BETA:
-        return None
-    request = urllib.request.Request(BETAS_API, headers={'Accept': 'application/vnd.github+json',
-                                                         'User-Agent': 'bbport-launcher'})
-    with bbport_tls.urlopen(request, timeout=15) as response:
-        releases = json.load(response)
-    best = None
-    for release in releases:
-        found = re.fullmatch(r'v(\d+(?:\.\d+)*)-beta\.(\d+)', release.get('tag_name', ''))
-        if release.get('draft') or not found:
-            continue
-        key = (version_tuple(found[1]), int(found[2]))
-        url = game_zip(release)
-        if url and key > (version_tuple(VERSION), BETA) and (best is None or key > best[0]):
-            best = (key, f'{found[1]} beta {found[2]}', url, release.get('html_url') or BETA_PAGE)
-    return best[1:] if best else None
-
-
-def update_to_offer():
-    """(version, zip URL, page URL) the launcher offers, or None. A newer release; for a beta also its
-    own version's release (the beta's goal), else the next beta, so testers move from beta to beta
-    and on to the release without downloading by hand. Raises the first error when no check answered (any
-    kind: a broken reply from a proxy is no OSError, and a beta still asks for the next beta then)."""
-    failure = None
-    try:
-        version, url, page = latest_release()
-        newer = version_tuple(version) > version_tuple(VERSION)
-        if newer or (BETA and version_tuple(version) == version_tuple(VERSION)):
-            return version, url, page
-    except Exception as error:
-        failure = error
-    if BETA:
-        try:
-            return newer_beta()
-        except Exception as error:
-            failure = failure or error
-    if failure:
-        raise failure
-    return None
-
-
-def game_zip(release):
-    """The download URL of a release's game package: Bloodborne-Windows.zip, else its one .zip that
-    is not a source archive. None when it cannot tell (the release page opens instead). Up to 1.9.5
-    beta 2 the launcher took the first .zip: with the FSR 4 source archive uploaded first, an update
-    downloaded that and stopped ("Bloodborne.exe is missing from the download")."""
-    zips = [asset for asset in release.get('assets', []) if asset.get('name', '').lower().endswith('.zip')]
-    named = [asset for asset in zips if asset['name'].lower() == 'bloodborne-windows.zip']
-    games = named or [asset for asset in zips
-                      if not re.search(r'(^|[-_.])(src|source|sources)([-_.]|$)', asset['name'].lower())]
-    if len(games) != 1:
-        return None
-    if games[0].get('digest'):  # GitHub lists "sha256:…" for its assets: install_version checks the download
-        ASSET_DIGESTS[games[0]['browser_download_url']] = games[0]['digest']
-    return games[0]['browser_download_url']
-
-
-def installable_releases():
-    """[(version, zip URL, page URL)] of the published releases from OLDEST_INSTALLABLE on, newest
-    first (drafts, pre-releases and releases without a zip left out)."""
-    request = urllib.request.Request(RELEASES_LIST_API, headers={'Accept': 'application/vnd.github+json',
-                                                                 'User-Agent': 'bbport-launcher'})
-    with bbport_tls.urlopen(request, timeout=15) as response:
-        releases = json.load(response)
-    found = {}
-    for release in releases:
-        tag = release.get('tag_name', '')
-        if release.get('draft') or release.get('prerelease') or not tag.startswith('windows-v'):
-            continue
-        version = '.'.join(re.findall(r'\d+', tag))
-        if not version or version_tuple(version) < version_tuple(OLDEST_INSTALLABLE):
-            continue
-        url = game_zip(release)
-        if url and version not in found:
-            found[version] = (version, url, release.get('html_url') or RELEASES_PAGE)
-    return sorted(found.values(), key=lambda item: version_tuple(item[0]), reverse=True)
-
-
-def update_installer(folder):
-    """The program that puts a downloaded version in place: a copy of this launcher in the update's folder, for every
-    version. Not the new version's own launcher: one built without bbport_update (an older release, or one from a
-    branch without it) copies itself over the installation file by file and never takes the update mutex, so this
-    launcher would wait for it in vain."""
-    internal = Path(getattr(sys, '_MEIPASS', PORT_DIR / '_internal'))  # the frozen Python beside Bloodborne.exe
-    own = folder / 'installer'
-    shutil.copytree(internal, own / internal.name)
-    shutil.copy2(sys.executable, own / 'Bloodborne.exe')
-    return own / 'Bloodborne.exe'
-
-
-def progress_window(heading, work, icon=None):
-    """Runs work(say) on a helper thread under a small window: the heading and the line say(text) sets. It cannot be
-    closed (that would stop a swap halfway), and a start during the work brings it to the front (updater.to_front).
-    Returns (what work returned, None) or (None, what it raised, whatever it was); where Tk cannot show the window
-    the work runs all the same, without it."""
-    outcome, lines, fronts = [], queue.Queue(), queue.Queue()
-
-    def run():
-        try:
-            outcome.append((work(lines.put), None))
-        except BaseException as failure:  # the window closes and the installer says it
-            outcome.append((None, failure))
-
-    def without_window():
-        run()
-        return outcome[0]
-    try:
-        import tkinter as tk
-        root = tk.Tk()
-    except Exception:
-        return without_window()
-    try:
-        root.title('Bloodborne')
-        root.configure(bg=BG)
-        root.resizable(False, False)
-        root.protocol('WM_DELETE_WINDOW', lambda: None)
-        try:
-            root.iconbitmap(default=str(icon or PORT_DIR / 'launcher' / 'bloodborne.ico'))
-        except tk.TclError:
-            pass
-        tk.Label(root, text=heading, bg=BG, fg=GOLD, font=(theme.BODY_SEMI, 12)).pack(anchor='w', padx=28,
-                                                                                       pady=(22, 6))
-        line = tk.Label(root, text='', bg=BG, fg=MUTED, font=(theme.BODY, 10), width=52, anchor='w', justify='left',
-                        wraplength=440)
-        line.pack(anchor='w', padx=28, pady=(0, 24))
-        root.update_idletasks()
-        root.geometry(f'+{(root.winfo_screenwidth() - root.winfo_reqwidth()) // 2}'
-                      f'+{(root.winfo_screenheight() - root.winfo_reqheight()) // 3}')
-        root.lift()
-    except Exception:  # a window Tk cannot draw: the update goes on without it
-        try:
-            root.destroy()
-        except Exception:
-            pass
-        return without_window()
-    event = bring_to_front_on_request(lambda: fronts.put(True), updater.UPDATE_FRONT)  # noqa: F841 (kept open)
-    worker = threading.Thread(target=run, daemon=True)
-    worker.start()
-
-    def front():
-        root.deiconify()
-        root.lift()
-        root.attributes('-topmost', True)
-        root.after(500, lambda: root.attributes('-topmost', False))
-        root.focus_force()
-
-    def poll():
-        try:
-            while not lines.empty():
-                line.configure(text=lines.get_nowait())
-            while not fronts.empty():
-                fronts.get_nowait()
-                front()
-        except Exception:  # only the window shows less: the work goes on
-            pass
-        if outcome:
-            root.destroy()
-        else:
-            root.after(100, poll)
-    root.after(100, poll)
-    root.mainloop()
-    worker.join()
-    return outcome[0] if outcome else (None, None)
-
-
-def install_update(target, wait_pid):
-    """--install-update TARGET PID: run by a copy of the launcher in the update's folder in %TEMP% (BB_UPDATE_FROM
-    names the new files, BB_UPDATE_FILES what they must be; 1.9.6 and older start the new version itself, without
-    them). Holds the update mutex, waits in a small window for the old launcher and every program started from
-    TARGET, puts the new version in place by renaming (bbport_update.install), then starts TARGET's launcher: the new
-    one, or the old one again when the update was undone. What happened goes into that start's log
-    (BB_UPDATE_RESULT)."""
-    target = Path(target)
-    source = Path(os.environ.get('BB_UPDATE_FROM') or PORT_DIR)
-    version = os.environ.get('BB_UPDATE_VERSION') or VERSION_TEXT
-    listed = updater.read_listed(os.environ.get('BB_UPDATE_FILES'))
-    launcher = updater.open_process(wait_pid)  # before the mutex: the old launcher waits for it, so it is still there
-    if not updater.hold_mutex():
-        updater.to_front()  # the installer that runs already shows its window
-        return 1
-    try:
-        ctypes.windll.shcore.SetProcessDpiAwareness(1)
-    except (AttributeError, OSError):
-        pass
-    notes, failure = progress_window(_('Installing version {}…').format(version), lambda say: updater.install(
-        source, target, launcher, int(wait_pid), say, USER_FILES, listed=listed),
-        icon=source / 'launcher' / 'bloodborne.ico')
-    updater.release_mutex()  # the launcher started next clears what is left
-    lines = list(notes or [])
-    if isinstance(failure, updater.RollbackFailed):
-        # Not started: its files may be half swapped. The next start puts them right (bbport_update.finish).
-        updater.notice(_('Version {0} could not be installed, and the installed version could not be put back '
-                         'completely ({1}).\n\nDownload the port again from the releases page, which opens now. '
-                         'Saves, settings and mods are not affected.').format(version, failure), error=True)
-        webbrowser.open(RELEASES_PAGE)
-        return 1
-    if failure:
-        reason = str(failure) or type(failure).__name__
-        lines.append(f'Update: version {version} was not installed, the installed version was kept ({reason})')
-        updater.notice(_('Version {0} could not be installed: {1}.\n\nThe installed version was kept and works as '
-                         'before.').format(version, reason), error=True)
-    else:
-        lines.append(f'Update: version {version} installed')
-    env = {key: value for key, value in os.environ.items() if not key.upper().startswith('BB_UPDATE_')}
-    env['BB_UPDATE_RESULT'] = '\n'.join(lines)
-    subprocess.Popen([str(target / 'Bloodborne.exe')], cwd=str(target), env=env)
-    return 1 if failure else 0
-
-
 class _ThisModule:
     """bbport_setup's view of this module: its globals when used (the tests load this file under
     another name, and they and the preview tools change PORT_DIR and others after the import)."""
@@ -7292,13 +5150,9 @@ class _ThisModule:
 character.TRANSLATE = _
 bbport_setup.bind(_ThisModule())
 bbport_news.bind(_ThisModule())
-bbport_seamless.bind(_ThisModule())
-bbport_signin.bind(_ThisModule())
 bbport_help.bind(_ThisModule())
 bbport_search.bind(_ThisModule())
 bbport_pad.bind(_ThisModule())
-bbport_tls.bind(_ThisModule())
-updater.bind(_ThisModule())
 
 
 def restore_benchmark_backup(user):
@@ -7344,49 +5198,18 @@ def main():
     if args[:1] == ['--after'] and len(args) >= 2:
         wait_for_exit(args[1])
         args = args[2:]
-    saved = load_settings()
+    saved = {key: value for key, value in load_settings().items() if not legacy_key(key)}
     settings = {**APP_DEFAULTS, **saved}
-    settings.update(settled_online(settings, saved))  # also for --play: Steam and shortcuts skip the window
     LANG = settings.get('ui_language') or windows_language()
     saves.WORDS.update({key: _(text) for key, text in saves.REASONS.items()})  # backup file names
-    if args[:1] == ['--install-update'] and len(args) == 3:
-        sys.exit(install_update(args[1], args[2]))
-    # An update is being installed: its files are being swapped, and a launcher or a game started from them would
-    # hold them (the installer would wait for it, or undo the swap). The installer's window comes to the front and
-    # this start exits at once; without that window, a note that closes by itself. The launcher opens by itself.
-    if updater.underway():
-        if not updater.to_front():
-            updater.notice(_('An update is being installed. The launcher opens by itself when it is done.'), seconds=4)
-        sys.exit(0)
     restore_benchmark_backup(Path(settings.get('user_dir') or DATA_DIR / 'user'))
     # Without a usable game folder there is nothing to play yet: open the launcher instead.
     page, failed, problem = 'play', None, None
-    if '--play' in args and '--seamless' in args:
-        # Seamless co-op's shortcut and Steam entry: what it needs and the start cannot ask for opens the launcher
-        # on the Seamless co-op page (its Play asks), what failed is said there.
-        system = bbport_help.system_problem(settings.get('game_dir'))
-        if system:
-            page, problem = 'game', (system, 'game')
-        elif not (Path(settings['game_dir'] or '.') / 'eboot.bin').is_file() or not CONFIG_FILE.exists():
-            page = 'game'
-        elif not bbport_yharnam.available(PORT_DIR) or not seamless_signed_in(settings):
-            page = 'seamless'
-        else:
-            result = play_seamless_without_window(settings)
-            if result == 0:
-                sys.exit(0)
-            # Ended with an error: the launcher opens on its page, as after its own Play (seamless_ended; the
-            # normal game's Help reads the normal game's log, not seamless\user\log\console.txt).
-            page = 'seamless'
-            if isinstance(result, str):
-                problem = (result, 'seamless')
-    elif '--play' in args and (Path(settings['game_dir'] or '.') / 'eboot.bin').is_file() and CONFIG_FILE.exists():
+    if '--play' in args and (Path(settings['game_dir'] or '.') / 'eboot.bin').is_file() and CONFIG_FILE.exists():
         # What cannot be repaired is said before the start, in the launcher's window (there is none otherwise).
         problem = start_problem(settings)
         if problem:
             page = problem[1]
-        elif needs_sign_in(settings):
-            page = 'sign in'  # its Play asks: sign in now, or play offline this time
         elif saves_in_temporary_folder(settings):
             pass  # the launcher opens and warns (temporary_warning); its Play starts the game anyway
         else:
@@ -7402,21 +5225,13 @@ def main():
         pass
     if not one_launcher():
         sys.exit(0)  # the open launcher comes to the front
-    # What finished or failed updates left behind, only now: before, a second start deleted the files an update was
-    # still copying from. clear_leftovers keeps them while an installer holds the update mutex, and finishes or
-    # undoes a swap that stopped halfway. It and the installer's outcome go into the next game's log.
-    if FROZEN:
-        textfile.REPAIRS.extend(updater.clear_leftovers(PORT_DIR, UPDATE_DIR) or [])
-    textfile.REPAIRS.extend(line for line in os.environ.pop('BB_UPDATE_RESULT', '').splitlines() if line.strip())
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
     root = tk.Tk()
     launcher = Launcher(root, tk, ttk, filedialog, messagebox)
     root.report_callback_exception = launcher.callback_error  # never invisible (a test keeps its own)
     bring_to_front_on_request(lambda: launcher.ui_calls.put(launcher.bring_back))
-    if page == 'sign in':
-        root.after(500, launcher.play)
-    elif page != 'play':
+    if page != 'play':
         launcher.show(page)
     if failed:
         root.after(500, lambda: launcher.after_exit(failed, always=True))

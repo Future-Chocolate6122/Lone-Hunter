@@ -5,7 +5,6 @@ import sys
 from tkinter import TclError
 
 import bbport_fsr41 as model
-import bbport_fsr411
 import bbport_fsr412
 import bbport_fsr41_details as details
 import bbport_theme as theme
@@ -241,11 +240,9 @@ def open_settings(app, translate):
         badge.bind('<Button-1>', lambda e, i=index: select(app, i))
     footer = tk.Frame(body, bg=theme.BG)
     footer.pack(fill='x', pady=(px(5), 0))
-    download = ttk.Button(footer, text=translate('Download fsr4vk'), command=app.download_fsr411)
-    download.pack(side='left')
     window.details_button = ttk.Button(footer, text=translate('Details'),
         command=lambda: open_details(app, translate))
-    window.details_button.pack(side='left', padx=px(8))
+    window.details_button.pack(side='left')
     close = ttk.Button(footer, text=translate('Close'), command=window.destroy, style='Accent.TButton')
     close.pack(side='right')
 
@@ -264,8 +261,6 @@ def open_settings(app, translate):
             radio.configure(style='Fsr41Selected.TRadiobutton' if chosen == i else 'Fsr41.TRadiobutton')
             radio.state(['!disabled' if states[i]['supported'] else 'disabled'])
             badge.configure(text=translate(model.STATUS_KEYS[status]), fg=model.COLORS[status], bg=bg)
-        download.state(['!disabled' if bbport_fsr411.can_download(states[3],
-            getattr(app, 'fsr411_support', None)) and not getattr(app, 'fsr411_downloading', False) else 'disabled'])
     watch(app, window, refresh, [app.var('upscaler', 'ini'), app.var('fsr411_backend', 'ini')])
     window.cards = cards
     window.hints = hints

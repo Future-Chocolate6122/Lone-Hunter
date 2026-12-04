@@ -58,15 +58,10 @@ def check_tcl(interpreter, bundle=None):
 
 
 def check(against=None):
-    import ssl
     import tkinter
     import tkinter.font
     from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageStat, ImageTk
-    import bbport_tls
 
-    verified = bbport_tls.tls_context(stores=[])
-    require(verified.check_hostname and verified.verify_mode == ssl.CERT_REQUIRED,
-            'TLS context does not require hostname and certificate checking')
     image = Image.new('RGB', (2, 2))
     ImageDraw.Draw(image).point((0, 0), fill='white')
     image = ImageEnhance.Contrast(image).enhance(1).filter(ImageFilter.BLUR)

@@ -3,7 +3,7 @@
 (the clean 1.09 eboot.bin, a complete unpack, the right folder), Windows (the page file, an
 antivirus, synced folders) and the graphics card. The launcher checks what it can on its own,
 reads the log after a failed start for the known messages, and shows each fix step by step on
-its Help page; the same steps the FAQ of the community Discord gives.
+its Help page.
 
 Logic first (no Tk, tested in tests/test_launcher_help.py), the Help page after it (HelpMixin).
 The launcher module binds itself (bind()) for its helpers and texts.
@@ -13,16 +13,12 @@ import hashlib
 import os
 import re
 import threading
-import webbrowser
 from pathlib import Path
 
 import bbport_theme as theme
 import bbport_lang_motion as motion_text
 
 L = None  # bbport_launcher_win, set by bind()
-DISCORD = 'https://discord.gg/WtYT4fXhEN'  # the community Discord (bbport.de); the old invite expired
-# Help & Support on the community forum: help is asked there since 28 October 2026, not in the Discord any more.
-FORUM_HELP = 'https://forum.bbport.de/t/help-support'
 EBOOT_SIZE = 93_825_704  # the clean 1.09 eboot.bin as the update PKG unpacks it
 EBOOT_ELF_SIZE = 93_667_640  # the same file as a plain ELF, as some dumpers write it (US CUSA00900 seen so)
 # The 1.09 image with Lance McDonald's 60 fps patch built in (run.py LANCE_60FPS_IMAGE).
@@ -192,8 +188,17 @@ TOPICS = {
         'The Microsoft Visual C++ Redistributable is missing',
         "AMD's FSR 4 and frame generation files for DirectX 12 need it. Without it Windows cannot load them, and "
         'the launcher offers them as unavailable.',
-        ['Download it from Microsoft (the button below), run it and let it install.',
+        ['Install the Microsoft Visual C++ Redistributable 2015-2022 for x64 (VC_redist.x64.exe, made by '
+         'Microsoft). Lone Hunter does not download it.',
          'Then close the launcher and start it again.']),
+    'package_files': (
+        'Files of Lone Hunter are missing',
+        'The package brings everything the game needs, the FSR 4 files among them. One is missing or was '
+        'changed: the zip was not unpacked completely, or an antivirus moved a file away.',
+        ['Unpack the Lone Hunter zip again into a new, empty folder.',
+         'Move your user folder (your saves) and bbport.ini from the old folder into the new one.',
+         'An antivirus took a file: restore it from its quarantine and add the Lone Hunter folder to its '
+         'exclusions.']),
     'game_location': (
         'The game folder is in a synced folder',
         'OneDrive, Dropbox and Google Drive keep files online only until they are opened, and lock them while '
@@ -209,13 +214,6 @@ TOPICS = {
          'base game.',
          'Or copy only the files the check names from that new unpack into your game folder.',
          'Mods belong on the Mods page, not in the game folder.']),
-    'firewall': (
-        'Windows Firewall blocks the game',
-        'Windows asked whether bb-probe.exe may use the network, and the answer was Cancel: it now blocks the '
-        "game's incoming connections, and summons or joining others can fail.",
-        ['Click the button below: Windows Defender Firewall with Advanced Security opens.',
-         'Inbound Rules: delete the rules named bb-probe.exe that have a red sign (right-click > Delete).',
-         'Start the game online, and when Windows asks again, click Allow.']),
     'black_screen': (
         'Only a black screen',
         'The game starts but shows nothing, or the picture breaks after a driver update: its shader cache no longer '
@@ -248,32 +246,6 @@ TOPICS = {
          'Nothing lights up: connect the controller again (a cable is the surest), and close tools that take it '
          'over, like DS4Windows.',
          'Started from Steam: in the game\'s Steam properties, try Steam Input on or off.']),
-    'shadnet_rejected': (
-        'The shadNet server turned this port away',
-        "shadPS4's public shadNet server checks which program connects and doesn't accept this port's version at the "
-        'moment. The game then plays offline. Your account and your settings are fine.',
-        ['Online play: Play with SuperMedo Server, then Sign in with Discord.',
-          'Seamless co-op: choose SuperMedo Seamless co-op under Co-op pool, with the same account.',
-         # The page offers an own server only when Seamless co-op opened the launcher (started_by_bbsc).
-         "A friend's own server: open this launcher from Seamless co-op (OPEN BBPORT LAUNCHER + BBSC), then "
-         'choose Own server and enter the address from the person who runs it under Server address.']),
-    # Playing with others: the account, the party code, and the bells in the game (BBSC's for Seamless co-op).
-    'play_together': (
-        'Playing together online',
-        'Online play needs a free SuperMedo account and the same game version (1.09) for everyone. Friends find '
-        'each other with a party code from this launcher.',
-        ['Online play: tick Play online, choose SuperMedo Server or SuperMedo Seamless co-op (everyone the same), '
-         'and sign in: with Discord, with your Online ID and password, or with a new account.',
-         "Party: one of you makes a party code and sends it, the others join with it. Leave the password in the "
-         "game's network settings empty: the party brings you together.",
-         'SuperMedo Server: in the game, summon and join as on the PS4, with the Beckoning Bell and the Small '
-         'Resonant Bell.',
-         'Seamless co-op: in the game, any of you can host. The host rings the Hunt Bell, the others ring the Kin '
-         "Bell. The host's Seamless co-op settings count for the session.",
-         "A new character in Seamless co-op: ring the bells for the first time in the Hunter's Dream, at the Doll, "
-         'once you have chosen your weapon.',
-         'Nobody shows up: Test connection on the Online play page, and when Windows asks about the firewall, '
-         'click Allow.']),
     'steam_layout': (
         'Steam turns the controller into a mouse and keyboard',
         "With Steam open, its Desktop Layout sends mouse movement and key presses for a controller it manages, on "
@@ -290,8 +262,8 @@ TOPICS = {
 }
 TOPIC_ORDER = ['eboot_modified', 'eboot_truncated', 'eboot_unreadable', 'program_files', 'version', 'update_only',
                'empty_files', 'game_files', 'page_file', 'antivirus', 'location', 'game_location', 'save_lost',
-               'controller', 'black_screen', 'vram', 'gpu_unseen', 'driver', 'vc_runtime', 'shader_cache',
-               'play_together', 'firewall', 'smartscreen']
+               'controller', 'black_screen', 'vram', 'gpu_unseen', 'driver', 'vc_runtime', 'package_files',
+               'shader_cache', 'smartscreen']
 # Buttons under a topic's steps: (text, launcher method). They do the step for the player.
 TOPIC_ACTIONS = {'black_screen': [('Clear the shader cache', 'clear_cache')],
                  'page_file': [('Open the memory settings', 'open_memory_settings')],
@@ -304,12 +276,9 @@ TOPIC_ACTIONS = {'black_screen': [('Clear the shader cache', 'clear_cache')],
                  'update_only': [('Choose the game folder', 'choose_game_page')],
                  'save_lost': [('Open the backups', 'open_backups')],
                  'controller': [('Open the controller test', 'open_controller_test')],
-                 'vc_runtime': [('Download it from Microsoft', 'open_vc_redist')],
                  'game_location': [('Choose the game folder', 'choose_game_page')],
                  'game_files': [('Check the game files', 'check_game_files')],
-                 'firewall': [('Open the firewall settings', 'open_firewall_settings')],
-                 'shadnet_rejected': [('Open Online play', 'open_online_page')],
-                 'play_together': [('Open Online play', 'open_online_page')]}
+                 'package_files': [('Open the port folder', 'open_port_folder')]}
 TOPIC_ORDER += [key for key in TOPICS if key not in TOPIC_ORDER]  # topics added later: at the end
 
 # The game's and run.py's messages that name the cause of a failed start or crash.
@@ -326,7 +295,6 @@ LOG_HINTS = [
     (r'ErrorOutOfDeviceMemory|Texture cache: memory pressure', 'vram'),
     (r'ErrorDeviceLost|device lost', 'driver'),
     (r'Vulkan: the drivers it loads are limited by', 'gpu_unseen'),  # run.py: VK_ICD_FILENAMES and the like
-    (r"Server rejected this client|doesn't accept your shadPS4 build", 'shadnet_rejected'),
     (r"Input: mouse motion from Steam's Desktop Layout", 'steam_layout'),
     (r'Fault: .* at (?:amdvlk|amdxc|nvoglv|nvvk|nvwgf|igvk|igxe|igd)\w*\.dll', 'driver'),
 ]
@@ -334,10 +302,8 @@ LOG_HINTS = [
 
 # Lines of a game that went on but worked differently than the player expects: (text in the line,
 # Help topic). The launcher says it once the game is closed (after_exit), with NOTICE_INTROS.
-GAME_NOTICES = [("doesn't accept your shadPS4 build", 'shadnet_rejected'),
-                ("Input: mouse motion from Steam's Desktop Layout", 'steam_layout')]
-NOTICE_INTROS = {'shadnet_rejected': 'Online play was off this time. Its log names the cause:',
-                 'steam_layout': "The controller's input was doubled this time. Its log names the cause:"}
+GAME_NOTICES = [("Input: mouse motion from Steam's Desktop Layout", 'steam_layout')]
+NOTICE_INTROS = {'steam_layout': "The controller's input was doubled this time. Its log names the cause:"}
 
 
 def ssbo_device_loss(text):
@@ -515,7 +481,6 @@ def synced_game(game_dir):
 # The Microsoft Visual C++ runtime that AMD's DirectX 12 FSR 4 and frame generation files load (their imports; the
 # port's own programs need only Windows' universal C runtime).
 VC_RUNTIME = ('msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll')
-VC_REDIST = 'https://aka.ms/vs/17/release/vc_redist.x64.exe'  # Microsoft's own link to the x64 installer
 
 
 def missing_runtime(port_dir, system=None):
@@ -537,33 +502,6 @@ def runtime_failed(*results):
             stack += item.values()
         elif isinstance(item, (list, tuple)):
             stack += item
-    return False
-
-
-FIREWALL_RULES = r'SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules'
-
-
-def firewall_blocks(program, rules=None):
-    """Whether an active Windows Firewall rule blocks the program's incoming connections (what Cancel at Windows'
-    "allow this app" question leaves). rules: the rule strings, read from the registry (no admin needed) when
-    None; 'v2.10|Action=Block|Active=TRUE|Dir=In|…|App=C:\\…\\bb-probe.exe|…'."""
-    if rules is None:
-        try:
-            import winreg
-            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, FIREWALL_RULES) as key:
-                rules = [str(winreg.EnumValue(key, i)[1]) for i in range(winreg.QueryInfoKey(key)[1])]
-        except (OSError, ImportError):
-            return False
-    wanted = os.path.normcase(os.path.abspath(str(program)))
-    for rule in rules:
-        fields = {}
-        for part in rule.split('|'):
-            name, _sep, value = part.partition('=')
-            fields.setdefault(name.lower(), value)
-        if fields.get('action', '').lower() == 'block' and fields.get('active', '').upper() == 'TRUE' and \
-                fields.get('dir', '').lower() == 'in' and fields.get('app') and \
-                os.path.normcase(os.path.abspath(os.path.expandvars(fields['app']))) == wanted:
-            return True
     return False
 
 
@@ -753,9 +691,6 @@ def run_checks(game_dir, mods_dir, port_dir, output_res, cached=None):
         checks.append(('ok', None, _("The port's files all belong to version {}.").format(version)))
     if location_problem(port_dir):
         checks.append(('warn', 'location', _('The port is in {}.').format(port_dir)))
-    if port_dir and firewall_blocks(Path(port_dir) / 'bin' / 'bb-probe.exe'):
-        checks.append(('warn', 'firewall', _("Windows Firewall blocks the game's incoming connections: co-op can "
-                                             'fail.')))
     return checks, eboot
 
 
@@ -840,8 +775,8 @@ class HelpMixin:
         last.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we', pady=(px(4), 0))
         self.piracy_notice(last, theme.CARD, wrap=700).pack(fill='x', pady=(0, px(12)))
         self.wrap_within(tk.Label(last, text=_(
-            'Ask in Help & Support on forum.bbport.de: start a new topic. Save a report and attach it: it has the log, '
-            "your settings and this PC's details (no passwords), so a helper sees the cause at once."), bg=theme.CARD,
+            "Save a report: a zip with the log, your settings and this PC's details (no passwords). Give it to "
+            'whoever helps you, so they see the cause at once.'), bg=theme.CARD,
             fg=theme.TEXT, font=(theme.BODY, 10), justify='left', anchor='w'), 720).pack(fill='x')
         row = tk.Frame(last, bg=theme.CARD)
         row.pack(anchor='w', pady=(px(10), 0))
@@ -852,20 +787,12 @@ class HelpMixin:
         button = ttk.Button(row, text=_('Copy a summary'), style='Card.TButton', command=self.copy_diagnostics)
         button.pack(side='left', padx=(px(8), 0))
         self.index_entry(button, _('Copy a summary'), key='button:copy_summary')
-        # Where the report goes, beside it; the Discord (the community, no longer its help) in the row below.
-        forum = ttk.Button(row, text=_('Open the forum'), style='Card.TButton', command=self.open_forum)
-        forum.pack(side='left', padx=(px(8), 0))
-        self.index_entry(forum, _('Open the forum'), key='button:forum')
         more = tk.Frame(last, bg=theme.CARD)
         more.pack(anchor='w', pady=(px(8), 0))
         button = ttk.Button(more, text=_('Show the log'), style='Card.TButton', command=lambda: self.show('log'))
         button.pack(side='left')
         self.index_entry(button, _('Show the log'), key='button:show_log')  # the Log page is an expert one
         # Repeat the setup is the link above (it was here a second time).
-        discord = ttk.Button(more, text=_('Open the Discord'), style='Card.TButton',
-                             command=lambda: webbrowser.open(DISCORD))
-        discord.pack(side='left', padx=(px(8), 0))
-        self.index_entry(discord, _('Open the Discord'), key='button:discord')
         self.report_note = tk.Label(last, text='', bg=theme.CARD, fg=theme.MUTED, font=(theme.BODY, 9),
                                     justify='left', anchor='w')
         self.wrap_within(self.report_note, 720).pack(fill='x', pady=(px(6), 0))
@@ -919,9 +846,6 @@ class HelpMixin:
             widget.bind('<Button-1>', toggle)
         card.toggle = toggle
         return card
-
-    def open_online_page(self):
-        self.show('online')
 
     def open_topic(self, key):
         """The Help page with that problem's steps open, scrolled to it."""
@@ -992,10 +916,7 @@ class HelpMixin:
 
     # the topics' buttons
     def open_vc_redist(self):
-        webbrowser.open(VC_REDIST)
-
-    def open_firewall_settings(self):
-        os.startfile('wf.msc')  # Windows Defender Firewall with Advanced Security
+        self.open_topic('vc_runtime')
 
     def check_game_files(self):
         """Help's button: every game file against the clean 1.09's checksums (scripts/game_files.py), in the
@@ -1056,9 +977,9 @@ class HelpMixin:
 
     def open_windows_security(self):
         try:
-            os.startfile('windowsdefender://threatsettings/')
+            os.startfile('windowsdefender://threatsettings/')  # a local Windows page, not a web address
         except OSError:
-            webbrowser.open('https://support.microsoft.com/windows/add-an-exclusion-to-windows-security')
+            pass
 
     def open_port_folder(self):
         self.open_path(L.PORT_DIR)
@@ -1241,14 +1162,9 @@ class HelpMixin:
                                     '\n\n' + _('Show the fix?')):
             self.open_topic(topics[0])
 
-    def open_forum(self):
-        """Help & Support on the community forum, where a report goes in a new topic."""
-        webbrowser.open(FORUM_HELP)
-
     def save_report(self, button=None, note=None):
         """The BB Report Tool's zip, the one the helpers ask for: run without its window into
-        <bbport>/reports, then shown selected in Explorer with its summary in the clipboard for a new topic in
-        the forum's Help & Support. Without the tool (a build from the sources): the launcher's own zip on the
+        <bbport>/reports, then shown selected in Explorer with its summary in the clipboard. Without the tool (a build from the sources): the launcher's own zip on the
         desktop. `button` and `note`: where it was asked for (Help's, or the Report button beside Play and the
         status line). The tool gets this port folder and the log this launcher wrote (<saves folder>/last_run.log):
         on its own it took the newest log of any installation it found."""
@@ -1305,8 +1221,7 @@ class HelpMixin:
                 summary = z.read('report.txt').decode('utf-8-sig', errors='replace').strip()
             self.root.clipboard_clear()
             self.root.clipboard_append(summary)
-            text += '\n' + _('Its summary is in the clipboard: post it in a new topic in Help & Support on '
-                             'forum.bbport.de (Help > "Open the forum"), then attach the zip.')
+            text += '\n' + _('Its summary is in the clipboard, to paste with the zip.')
         except (OSError, KeyError, zipfile.BadZipFile):
             pass
         note.configure(text=text, fg=theme.GOLD_LIGHT)
