@@ -16,8 +16,8 @@ Rama: `claude/laughing-knuth-6n32m0`. Parte de bbport 1.9.8.6 (rama `windows`).
 
 ## Comprobado aquí (Linux, en la nube)
 
-- **Paquete de Windows completo, compilado en Linux** (`bash packaging/windows/cross/package.sh`):
-  `dist/lonehunter-windows.zip` (193 MB). `verify_package.py` lo acepta: todos los archivos de terceros coinciden con
+- **Paquete de Windows completo, con DLSS, compilado en Linux**
+  (`LH_ACCEPT_MSVC_LICENSE=1 bash packaging/windows/cross/package.sh`): `dist/lonehunter-windows.zip` (227 MB). `verify_package.py` lo acepta: todos los archivos de terceros coinciden con
   el manifiesto y ningún programa ni DLL importa librerías de red, salvo las de Python y Tcl, con su motivo
   documentado.
 - **Motor sin Winsock:** los cuatro `.exe` (bb-probe, bb-play y las dos utilidades de capacidades) no importan
@@ -32,13 +32,20 @@ Rama: `claude/laughing-knuth-6n32m0`. Parte de bbport 1.9.8.6 (rama `windows`).
   `tests/test_no_network.py`: 15 tests.
 - Motor en Linux: compila y pasan sus tests de C (runtime, pad, semáforos, contenido, rebirth, temporizador).
 - `fsr4vk`: dos compilaciones en carpetas distintas dan el mismo SHA-256 (`c14c3120…`).
+- **DLSS:** el puente `bbport_dlss.dll` se compila aquí con clang-cl contra el CRT y el SDK de Microsoft (xwin,
+  licencia aceptada por ti) y la librería estática de NVIDIA del commit fijado. Es reproducible (`776ca194…`),
+  importa solo `KERNEL32`, `ADVAPI32` y `USER32` y no contiene direcciones web. Las DLL de NVIDIA coinciden con el
+  manifiesto.
 
 ## Pendiente
 
-1. **DLSS**: el puente `bbport_dlss.dll` enlaza la librería estática de NVIDIA, que necesita las librerías de MSVC y
-   del Windows SDK. Se pueden obtener aquí con `xwin`, pero eso exige **aceptar la licencia de Microsoft**, y esa
-   decisión es tuya. Sin el puente, el paquete no lleva DLSS; todo lo demás funciona igual.
-2. **Prueba real en Windows**: arrancar el launcher y una partida con TCPView, el Monitor de recursos o las reglas
-   de firewall de `README-Windows.txt`, y confirmar que no hay ninguna conexión.
-3. La compilación nativa en Windows (MSYS2) sigue usando el FFmpeg de MSYS2, que `verify_package.py` rechaza; la de
-   referencia es la de Linux.
+1. **Prueba real en Windows** (más adelante): arrancar el launcher y una partida con TCPView, el Monitor de recursos
+   o las reglas de firewall de `README-Windows.txt`, y confirmar que no hay ninguna conexión; probar también DLSS en
+   una GeForce RTX.
+
+## Decisiones
+
+- **La compilación de Lone Hunter es la de Linux** (`packaging/windows/cross`): todas sus entradas están firmadas o
+  fijadas por hash, FFmpeg se compila sin red, fsr4vk y el puente DLSS son reproducibles, y `verify_package.py`
+  comprueba el resultado. Los scripts de Windows del port original (MSYS2 y Visual Studio) se conservan como
+  referencia, pero su paquete no pasa la verificación (FFmpeg de MSYS2 con red).
