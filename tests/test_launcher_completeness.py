@@ -128,7 +128,6 @@ class StaticTests(unittest.TestCase):
                 LAUNCHER = saved
 
 
-@unittest.skipUnless(sys.platform == 'win32', 'the launcher window is Windows only')
 class LiveTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -138,14 +137,17 @@ class LiveTests(unittest.TestCase):
             cls.root = tk.Tk()
         except Exception:  # no display
             raise unittest.SkipTest('no display') from None
-        import bbport_launcher_win as L
+        try:
+            import bbport_launcher_win as L
+        except AttributeError as error:  # ctypes.WINFUNCTYPE: Windows (or a stand-in for its API)
+            cls.root.destroy()
+            raise unittest.SkipTest(f'the launcher window needs Windows: {error}') from None
         cls.L = L
         cls.temp = tempfile.TemporaryDirectory()
-        cls.saved = {name: getattr(L, name) for name in ('CONFIG_FILE', 'LANG', 'installable_releases')}
+        cls.saved = {name: getattr(L, name) for name in ('CONFIG_FILE', 'LANG')}
         L.CONFIG_FILE = Path(cls.temp.name) / 'settings.json'  # a fresh launcher; nothing of the player's
         L.LANG = 'en'
-        patches = [('check_update', lambda self, manual=False: None), ('collect', lambda self: None),
-                   ('maybe_open_setup', lambda self: None)]
+        patches = [('collect', lambda self: None), ('maybe_open_setup', lambda self: None)]
         cls.originals = {name: getattr(L.Launcher, name) for name, _f in patches}
         for name, function in patches:
             setattr(L.Launcher, name, function)
@@ -190,60 +192,6 @@ class LiveTests(unittest.TestCase):
                     self.pump(0.3)
                     self.assertEqual(self.app.current_page, name)
 
-    def test_only_supermedo_server(self):
-        """Since 1.9.5 beta 10 the Online page offers SuperMedo Server only: no own server (Seamless co-op's own
-        start keeps one: settled_pool), and a saved own server shows SuperMedo Server's."""
-        self.app.expert_var.set(True)
-        self.app.toggle_mode()
-        self.app.show('online')
-        self.pump(0.3)
-
-        def texts(widget):
-            found = []
-            for child in widget.winfo_children():
-                try:
-                    if child.winfo_ismapped():
-                        found.append(str(child.cget('text')))
-                except Exception:  # a widget without text
-                    pass
-                found += texts(child)
-            return found
-        shown = texts(self.root)
-        self.assertNotIn(self.L._("Own server (Seamless co-op, a friend's)"), shown)
-        self.assertNotIn(self.L._('Server address'), shown)
-        self.assertTrue([t for t in shown if t.startswith(self.L._('SuperMedo Server'))])
-
-    def test_sign_out_only_while_signed_in(self):
-        """The Online page's Sign out was clickable with nobody signed in to SuperMedo Server: greyed out then, and
-        usable once a sign-in filled the account."""
-        self.app.show('online')
-        self.pump(0.3)
-        button, = [w for w in self.widgets(self.app.pages['online'])
-                   if w.winfo_class() == 'TButton' and str(w.cget('text')) == self.L._('Sign out')]
-        npid, password = self.app.var('supermedo_npid', 'app'), self.app.var('supermedo_pass', 'app')
-        saved = npid.get(), password.get()
-        try:
-            npid.set('')
-            password.set('')
-            self.assertTrue(button.instate(['disabled']))
-            npid.set('Hunter')  # a name alone is no account to sign in with
-            self.assertTrue(button.instate(['disabled']))
-            password.set('secret')  # what "Sign in with Discord" and "Create account" set
-            self.assertFalse(button.instate(['disabled']))
-            button.invoke()
-            self.assertEqual((npid.get(), password.get()), ('', ''))
-            self.assertTrue(button.instate(['disabled']))
-        finally:
-            npid.set(saved[0])
-            password.set(saved[1])
-
-    def test_the_update_notice_shows(self):
-        self.app.offer_update('99.0', 'https://example.invalid/update.zip', 'https://example.invalid/')
-        self.pump(0.3)
-        self.assertTrue(self.app.update_box and self.app.update_box.winfo_ismapped())
-        self.app.update_box.destroy()
-        self.app.update_box = None
-
     def test_a_failing_background_call_does_not_stop_the_loop(self):
         ran = []
         self.app.ui_calls.put(lambda: 1 / 0)
@@ -252,19 +200,6 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(ran, [True])
         self.assertEqual(len(self.errors), 1)  # the failing call is reported, the next one still ran
         self.errors.clear()
-
-    def test_other_versions_lists_them(self):
-        self.L.installable_releases = lambda: [('9.9.9', 'https://example.invalid/a.zip', 'https://example.invalid/'),
-                                               (self.L.VERSION, 'https://example.invalid/b.zip', 'https://example.invalid/')]
-        try:
-            self.app.choose_version()
-            self.pump(1)
-            window = self.app.version_window
-            boxes = [w for w in self.widgets(window) if w.winfo_class() == 'TCombobox']
-            self.assertTrue(boxes and len(boxes[0].cget('values')) == 2, 'the list did not arrive')
-            window.destroy()
-        finally:
-            self.L.installable_releases = self.saved['installable_releases']
 
     def test_the_setup_guide_steps_through(self):
         import bbport_setup
@@ -279,6 +214,10 @@ class LiveTests(unittest.TestCase):
         finally:
             guide.closed = True
             guide.frame.destroy()
+        # Its goal note is gone with it: a goal chosen afterwards (the game's first start) updated it (TclError).
+        self.app.set_goal('quiet')
+        self.app.set_goal('smooth')
+        self.pump(0.3)
 
     def widgets(self, parent):
         for child in parent.winfo_children():

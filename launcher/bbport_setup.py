@@ -225,10 +225,10 @@ class SetupMixin:
         available = hardware.outputs(*self.display_size())
         if res != '720p' and res not in available:
             res = hardware.goal_class(self.rating, available, goal)  # the goal's resolution
-        # 720p (the goal "Quiet"): rated as 1080p, the lowest row of the rating.
+        # 720p (the goal "Quiet"): rated as 1080p, the lowest row of the rating, and returned as that class.
         output = hardware.QUIET_OUTPUT if res == '720p' else available.get(res, '1920x1080')
-        entries = hardware.profile(self.rating, '1080p' if res == '720p' else res, output, self.current_settings(),
-                                   goal)
+        res = '1080p' if res == '720p' else res
+        entries = hardware.profile(self.rating, res, output, self.current_settings(), goal)
         if ('ini', 'upscaler', 'fsr4') in [entry[:3] for entry in entries]:
             capabilities = getattr(self, 'fsr411_support', None)
             states = L.bbport_fsr41.method_statuses(L.PORT_DIR, L.DATA_DIR, capabilities,
@@ -2254,7 +2254,7 @@ class SetupGuide:
         self.frame_gen = tk.BooleanVar(value=False)
         self.frame_gen_set = False  # ticked or cleared by the player: the goal no longer changes it
         self.fullscreen_offered = False  # the picture step turns fullscreen on once (its default)
-        app.app.pop('setup_resume', None)  # after the launcher's language changed (relaunch)
+        resume = app.app.pop('setup_resume', None) or {}  # after the launcher's language changed (relaunch)
         self.mode = tk.StringVar(value=app.app.get('ui_mode') or 'simple')  # the launcher's view (step V)
         # Repeated from Help: the player's own choices (fullscreen, key bindings) are only
         # changed when they say so; the first setup sets the defaults.

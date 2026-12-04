@@ -457,6 +457,23 @@ class SetupGuideTests(unittest.TestCase):
         self.guide.apply_graphics()
         self.assertIn(('ini', 'frame_gen', 'dlss', ''), self.app.apply_profile.call_args[0][0])
 
+    def test_each_goal_has_its_resolution(self):
+        """Quiet 720p (rated as 1080p), Smooth one step below the recommended resolution, Balanced that one."""
+        import bbport_hardware as hardware
+        app = self.app
+        app.rating = hardware.assess(hardware.GPU_BY_ID['nvidia-rtx-5060-ti-8-gb'],
+                                     hardware.cpu_from_name('AMD Ryzen 7 7700X 8-Core Processor'), 32)
+        app.display_size = lambda: (2560, 1440)
+        app.current_settings, app.app = lambda: {}, {}
+        for goal, expected in (('quiet', ('1080p', '1280x720')), ('smooth', ('1080p', '1920x1080')),
+                               ('balanced', ('1440p', '2560x1440'))):
+            with self.subTest(goal=goal):
+                app.var('goal', 'app').set(goal)
+                res, output, entries = app.recommended()
+                self.assertEqual((res, output), expected)
+                self.assertIn(('ini', 'output_res', output), [entry[:3] for entry in entries])
+        self.assertEqual(app.recommended('720p')[:2], ('1080p', '1280x720'))  # the guide's 720p card
+
     def test_a_closed_guide_leaves_no_goal_note_behind(self):
         """The guide's goal note is gone once it closes: a later goal change updated it and failed (TclError)."""
         import tkinter
