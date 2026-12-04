@@ -55,7 +55,7 @@ class DriverProviderTests(unittest.TestCase):
         self.assertEqual(env['BB_USER_DIR'],'old-saves')
         self.assertEqual(env['BB_GPU_USER_DIR'],'old-cache')
         self.assertNotIn('BB_TEST_AMD_VK_RUNTIME',env)
-        self.assertEqual(launcher.CONFIG_FILE,Path(os.environ.get('APPDATA',Path.home()))/'bbport-launcher/settings.json')
+        self.assertEqual(launcher.CONFIG_FILE,Path(os.environ.get('APPDATA',Path.home()))/'lonehunter-launcher/settings.json')
         self.assertNotIn('check_updates', launcher.APP_DEFAULTS)
         with patch.dict(os.environ,{'BB_CONFIG':'chosen.ini'}):
             self.assertEqual(launcher.ini_path(),Path('chosen.ini'))

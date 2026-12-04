@@ -20,9 +20,8 @@ class RuntimeCheckTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.own, self.other = [Path(temporary.name) / name for name in ('own', 'other')]
-        self.files = ['_ssl.pyd', f'python{sys.version_info.major}{sys.version_info.minor}.dll',
-                      'libssl-3.dll', 'libcrypto-3.dll', '_tkinter.pyd', 'PIL/_imaging.pyd',
-                      'PIL/_imagingft.pyd', '_tcl_data/init.tcl', '_tk_data/tk.tcl']
+        self.files = [f'python{sys.version_info.major}{sys.version_info.minor}.dll', '_tkinter.pyd',
+                      'PIL/_imaging.pyd', 'PIL/_imagingft.pyd', '_tcl_data/init.tcl', '_tk_data/tk.tcl']
         for folder in (self.own, self.other):
             for name in self.files:
                 path = folder / name
@@ -47,15 +46,21 @@ class RuntimeCheckTests(unittest.TestCase):
                     C.compare_bundles(self.own, self.other)
                 target.write_bytes(data)
 
-    def test_each_tls_component_is_required(self):
-        for name in self.files[:4]:
+    def test_the_python_dll_is_required(self):
+        target = self.own / self.files[0]
+        target.unlink()
+        with self.assertRaisesRegex(RuntimeError, 'missing'):
+            C.bundle_files(self.own)
+
+    def test_a_network_module_is_refused(self):
+        """Lone Hunter freezes the launcher without Python's network modules (package.sh --exclude-module)."""
+        for name in ('_ssl.pyd', '_socket.pyd', 'select.pyd', 'libssl-3.dll', 'libcrypto-3.dll'):
             with self.subTest(file=name):
                 target = self.own / name
-                data = target.read_bytes()
-                target.unlink()
-                with self.assertRaisesRegex(RuntimeError, 'missing'):
+                target.write_bytes(b'network')
+                with self.assertRaisesRegex(RuntimeError, 'network module'):
                     C.bundle_files(self.own)
-                target.write_bytes(data)
+                target.unlink()
 
     def test_missing_bundle_is_rejected(self):
         with self.assertRaisesRegex(RuntimeError, 'missing'):

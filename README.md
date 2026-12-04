@@ -1,199 +1,135 @@
-# Bloodborne for Windows
-<a href="https://trendshift.io/repositories/306163?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-306163" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/306163/daily?language=C%2B%2B" alt="Supermedo%2Funcharted_pc | Trendshift" width="250" height="55"/></a>
+# Lone Hunter: Bloodborne for Windows, offline
 
-**Bloodborne running natively on Windows 10 and 11, by [Supermedo](https://github.com/Supermedo) Mohammed Albarghouthi.**
+**Lone Hunter is the Bloodborne PC port made to run fully offline.** It is a modified version of
+[Bloodborne for Windows](https://github.com/Supermedo/bloodborne_pc) by Supermedo (bbport 1.9.8.6):
+the same game, graphics and launcher, without any network connection. Neither the launcher nor the
+game ever connects to the internet: there is no online play, no account, no update check and no
+download. Everything the game needs is in the package, and every third-party file in it was
+reviewed before it was included ([docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md)).
 
-The original PlayStation 4 game runs directly on your PC: its own x86-64 code runs natively,
-and the graphics are translated to Vulkan. No emulator window, no setup scripts: unpack the zip,
-start `Bloodborne.exe`, pick your game folder and press **PLAY**.
-
-**[Download the latest version](https://github.com/Supermedo/bloodborne_pc/releases/latest)** · **[Join the Discord](https://discord.gg/HXBaehzTBx)**  **[Join X,com](https://x.com/SuperMedoPorts)**
-Check my other ports 
-https://nativeretro.com/
+The original PlayStation 4 game runs directly on your PC: its own x86-64 code runs natively, and
+the graphics are translated to Vulkan.
 
 > **No game files are included.** You need your own decrypted dump of Bloodborne, any retail
-> edition (US CUSA00900, EU CUSA00207, the Game of the Year editions such as CUSA03173, ...),
-> as SELF or plain ELF files. Version 1.09 is needed for the community patches (60/90/unlocked
-> FPS, resolution, effects); other versions run at 30 FPS.
+> edition (US CUSA00900, EU CUSA00207, the Game of the Year editions such as CUSA03173, ...), as
+> SELF or plain ELF files. Version 1.09 is needed for the community patches (60/90/unlocked FPS,
+> resolution, effects); other versions run at 30 FPS.
 > This project is not affiliated with Sony Interactive Entertainment or FromSoftware.
+
+## What is different from the original port
+
+| | Original port | Lone Hunter |
+|---|---|---|
+| Online play, Seamless co-op, accounts, sign-in, party codes | yes | **removed** (from the launcher and the game) |
+| Launcher updates, other versions, beta channel | yes | **removed** |
+| Downloads at run time (FSR 4 files, fsr4vk) | yes | **none**: all in the package |
+| Discord status, Discord/forum/website buttons and links | yes | **removed** |
+| fsr4vk (FSR 4.1.1 on Vulkan) | binary from a community release | **built from source**, reproducibly, and pinned in the engine |
+| Third-party DLLs | pinned by hash | pinned by hash, **reviewed** (signature, imports, embedded addresses), checked at packaging |
+
+The game's own network calls always get the console's "no connection" answer, as when the PS4's
+cable is unplugged. Everything else (graphics, upscalers, frame generation, mods, patches, saves,
+backups, controls, the in-game menu, trophies) works as in bbport 1.9.8.6.
 
 ## Features
 
-- **Online play (beta):** messages, bloodstains and wandering ghosts from other hunters through
-  [SuperMedo Server](https://bbport.de/server/), and bells and summons through a shadNet
-  server (SupermMedos's public one by default).
-- **Launcher with every setting in one window**, in 13 languages: English, Arabic, Russian,
-  Spanish, Portuguese, French, German, Italian, Polish, Turkish, Chinese, Japanese, Korean.
-- **Guided first start:** five steps check your game files (a clean 1.09 `eboot.bin`, a complete
-  folder) and your PC before the first start, set the picture for your hardware and your goal,
-  set up keyboard or controller, bring your character along and sign you in for online play.
-- **Simple or expert view:** the simple view shows the pages a player needs and sets everything
-  technical by itself; the expert view adds every option. A switch at the bottom of the side bar.
-- **Your goal instead of graphics jargon:** Smooth (up to 120 FPS), Balanced (60 FPS, the best
-  picture) or Quiet (60 FPS, less work for the card); the settings for it come from your
-  hardware, rated like the hardware check on [bbport.de](https://bbport.de/install/), each with
-  its reason, and "Measure on this PC" checks them in the game.
-- **Search** (Ctrl+F): settings and help by your own words ("stutters", "black screen",
-  "controller").
-- **Saves from other versions:** characters from shadPS4, Awaken's port or a PS4 export
-  are found and imported (your own saves are backed up first).
-- **Help page:** checks your installation (a clean 1.09 `eboot.bin`, a complete game folder, the
-  page file, the port's location) and shows the fix for each problem step by step; after a
-  crash the launcher names the cause from the log. "Save a report" makes a zip for the Discord.
-- **Game tests:** the launcher plays a fixed scene by itself and measures it, to find the best
-  settings for 60, 90 or 120 FPS, to compare one setting with screenshots side by side, or to
-  test a beta for crashes over hours; the report has every chart and the logs.
-- **Updates from the launcher:** when a new version is out it tells you, and **Update**
-  installs it. Your saves, settings and mods are kept.
-- **NVIDIA DLSS** on GeForce RTX cards (RTX 20 series and newer).
-- **AMD FSR 3.1 and FSR 4** upscaling, plus native-resolution TAA.
-- **Windows AMD ML-FG 4.0.1** on supported RX 9000 GPUs, alongside FSR 3.1 frame
-  generation. [Requirements, implementation and measurements](docs/ML_FRAME_GENERATION_WINDOWS.md).
-- **Unlocked frame rate** with a frame cap (up to 120 by default), or 30/60/90 FPS.
-- **Output resolutions** from 720p to 4K, presets from Native AA to Ultra Performance.
-- **Cheats page:** never die, stealth, silent footsteps, Rally that never fades, enemy control,
-  and gameplay tweaks (camera distance, no camera auto-rotation, easier running, ragdoll
-  physics, the Japanese/Asian button layout with Circle to confirm and Cross to dodge).
-- **Game effects** on and off: chromatic aberration, depth of field, motion blur, SSAO, the
-  game's own AA, dynamic light shadows, screen-space reflections, model detail.
-- **Field of view** from 30 to 90 degrees (the game has 43), for every camera of the game.
-- **Mute in the background:** optionally silent while the game window is not in focus; the
-  mouse is released then too.
-- **Mods and third-party patches**, loaded without changing your game files.
-- **DLC** from your own dump (The Old Hunters on base-game dumps), with a DLC folder setting.
-- **Add to Steam** puts the game in your Steam library in one click.
-- **`Play Bloodborne.exe`** starts the game straight away with your saved settings (good for a
-  desktop shortcut).
-- **Controller and keyboard**, an in-game settings menu (Insert or L3+R3), name entry on
-  screen, a desktop shortcut, and a button to clear the shader cache.
-- **Keyboard and mouse:** remap keys and buttons on the Controls page (up to three per action), key combinations such as
-  Shift + left click, a Dark Souls III layout, mouse look, and a direct 1:1 mouse camera
-  ([docs/INPUT.md](docs/INPUT.md)).
-- **Text and voice language** chosen separately, Brazilian Portuguese text included.
-- **Achievements page** in the launcher with the trophies you have earned, updated live.
+- **Launcher with every setting in one window**, in 13 languages, with a simple and an expert view.
+- **Guided first start:** checks your game files (a clean 1.09 `eboot.bin`, a complete folder) and
+  your PC, sets the picture for your hardware and your goal, sets up keyboard or controller and
+  brings your characters along.
+- **Your goal instead of graphics jargon:** Smooth (up to 120 FPS), Balanced or Quiet.
+- **Saves from other versions:** characters from shadPS4, Awaken's port or a PS4 export are found
+  and imported (your own saves are backed up first). The original port's launcher settings are
+  taken over once, without its online settings or password.
+- **Help page:** checks your installation and shows the fix for each problem step by step;
+  "Save a report" makes a zip for whoever helps you, and sends nothing anywhere.
+- **NVIDIA DLSS** on GeForce RTX cards, **AMD FSR 3.1, FSR 4 and FSR 4.1.1**, native TAA.
+- **AMD ML-FG 4.0.1** on supported RX 9000 GPUs, alongside FSR 3.1 and DLSS frame generation.
+- **Unlocked frame rate** with a frame cap, or 30/60/90 FPS; output from 720p to 4K.
+- **Cheats page**, game effects on and off, field of view from 30 to 90 degrees.
+- **Mods and third-party patches**, loaded without changing your game files; **DLC** from your dump.
+- **Controller and keyboard and mouse**, remappable ([docs/INPUT.md](docs/INPUT.md)).
 
 ## Requirements
 
 - Windows 10 (1903 or later) or Windows 11, 64-bit
-- An Intel Core 4th generation (Haswell, 2013) or newer, or an AMD Ryzen: the game uses
-  instructions of the PS4's processor (AVX, BMI1, MOVBE, LZCNT). Intel 2nd and 3rd generation
-  (Sandy and Ivy Bridge) run with translated instructions, best effort; processors without AVX
-  (many Pentium and Celeron models) cannot run it
+- An Intel Core 4th generation (Haswell, 2013) or newer, or an AMD Ryzen (AVX, BMI1, MOVBE,
+  LZCNT); Intel 2nd and 3rd generation run with translated instructions, best effort
 - A graphics card with Vulkan 1.3 and a current driver
 - About 6 GB of free memory (RAM + page file), 10 GB for 1440p or 4K output
-- DLSS: NVIDIA GeForce RTX 20 series or newer
-
-Nothing else to install: everything the game needs is in the zip.
 
 ## How to play
 
-1. Download the zip from [Releases](https://github.com/Supermedo/bloodborne_pc/releases/latest)
-   and unpack it anywhere.
-2. Start `Bloodborne.exe`. The first time, a short guide checks your game folder (the one
-   with `eboot.bin`) and your PC, and sets the picture for your hardware.
+1. Unpack `lonehunter-windows.zip` anywhere.
+2. Start `Bloodborne.exe`. The first time, a short guide checks your game folder (the one with
+   `eboot.bin`) and your PC, and sets the picture for your hardware.
 3. Press **PLAY**.
 
-**DLC.** The Game of the Year editions (CUSA03179 US, CUSA03173 EU, CUSA03014 JP, CUSA03023
-Asia) already have The Old Hunters. With a base-game dump (US CUSA00900, EU CUSA00207, ...),
-also dump your add-ons: each is a folder named like `SPEXPANSIONDLC03` with only
-`sce_sys` inside, since their data ships with the 1.09 update. Put them in one folder and choose
-it as **DLC folder** on **Game files** (expert view), or copy them to `user\addcont\<title id>\` (the
-layout shadPS4 and bbport use).
+In the game, **Insert** (or **L3+R3** on a controller) opens the settings menu. The package's
+[README-Windows.txt](packaging/windows/README-Windows.txt) has the details (DLC, keyboard, data
+folders, upscalers).
 
-In the game, **Insert** (or **L3+R3** on a controller) opens the settings menu. The game's own
-**System** menu also has **PC Graphics**, **PC Effects** and **PC Options**: the main settings on
-the game's settings screen (bbport.ini `pc_menu=0` removes them).
-Keyboard: WASD move, arrows camera, Space Cross, Left Shift Circle, E Square, V Triangle,
-1/3 L1/R1, R/F L2/R2, Z L3, Q/C R3 (lock-on), I/K/J/L d-pad, Enter Options, Tab / Backspace
-left / right touchpad half. Xbox controllers: Back + d-pad left / right clicks the left / right
-touchpad half (gestures / key items), Back alone the left half.
-The keyboard now works together with a connected controller instead of only without one.
-All of this is configurable in `input.ini` (shadPS4's input config syntax: a Bloodborne file
-made for shadPS4 can be copied over it), including mouse look: see [docs/INPUT.md](docs/INPUT.md).
+## Offline, and how to check it
 
-## Playing online (beta)
-
-1. Register a shadNet account at [shadnet.shadps4.net](https://shadnet.shadps4.net).
-2. In the launcher, open **Online play**, tick **Play online** and enter your account name
-   (not your email) and password.
-3. Press **Test connection**: all three lines should say "reachable". Then press **PLAY** and
-   choose online at the title screen.
-
-Everyone you want to play with needs game version 1.09 and the same co-op server. A private
-shadNet server (from the [shadp2p](https://github.com/Wozzardman/shadp2p) project) works too:
-put its address in **Server address**.
-
-For help with online play, use our [Discord server](https://discord.gg/WtYT4fXhEN).
-
-## Known issues
-
-- Some AMD graphics cards may still crash when the game world loads; please send
-  `user\last_run.log` if yours does.
-- Online play is new. Messages, bloodstains, ghosts and summons with the bells work on the
-  default server; please report how it goes on Discord.
-- Keep the frame cap at 120 or lower. The sprint that stayed at half speed above 90 FPS is
-  fixed, but the game's own timing above 120 FPS has not been checked everywhere.
-- Intel 2nd and 3rd generation processors run with translated instructions (best effort):
-  a few rarely used ones are not translated yet.
-
-## Problems and feedback
-
-Ask in [Help & Support](https://forum.bbport.de/t/help-support) on the community forum or on the
-[Discord server](https://discord.gg/WtYT4fXhEN), or open an [issue](https://github.com/Supermedo/bloodborne_pc/issues) and attach
-`user\last_run.log` from the game folder, with your graphics card and what happened.
-If the game shows only a black screen, try **Advanced → Clear shader cache** first.
-Crashes on AMD RDNA2 cards, slow FSR 4 and online errors are collected in
-[docs/WINDOWS_TROUBLESHOOTING.md](docs/WINDOWS_TROUBLESHOOTING.md).
+- **The code:** the online, update and download code is gone, not switched off. The engine has no
+  socket, HTTP or TLS code and links no network library; the launcher imports no network module and
+  is frozen without Python's. `tests/test_no_network.py` checks all of it (and fails on the original
+  port).
+- **The package:** `packaging/windows/verify_package.py` refuses to make a zip whose third-party files
+  differ from [third_party/MANIFEST.json](third_party/MANIFEST.json), or in which any program or
+  library imports a network library without a documented reason.
+- **On your PC:** block `Bloodborne.exe` and `bin\bb-probe.exe` in Windows Defender Firewall (the
+  commands are in README-Windows.txt); the game plays the same. Resource Monitor or TCPView shows
+  that neither ever opens a connection.
 
 ## Building from source
 
-See [packaging/windows/README.md](packaging/windows/README.md): MSYS2 CLANG64, `bash build.sh`,
-then `bash packaging/windows/package.sh`. DLSS is built separately with
-`packaging/windows/build_dlss.sh` (needs Visual Studio 2022).
+1. **fsr4vk** (FSR 4.1.1 on Vulkan), on Linux or WSL with Ubuntu 24.04:
+   `bash packaging/windows/build_fsr4vk.sh`. It builds the provider from its pinned source and
+   stops unless the result is the pinned, reproducible file. Copy `out/fsr4vk` and
+   `out/fsr4vk-build` to the Windows checkout.
+2. **The game and the package**, in MSYS2 CLANG64 on Windows: `bash build.sh`, then
+   `bash packaging/windows/package.sh` ([packaging/windows/README.md](packaging/windows/README.md)).
+   It fetches the reviewed third-party files by hash and verifies the package before zipping it.
+3. **DLSS** (optional) needs Visual Studio 2022: `packaging/windows/build_dlss.sh`.
 
 ## Credits
 
-Built on [bbport](https://github.com/deadinside28/bloodborne_pc), the native Linux port of
-Bloodborne by deadinside28, and on the [shadPS4](https://github.com/shadps4-emu/shadPS4)
-renderer. The original README is in [docs/original-readme](docs/original-readme/README.md).
+Lone Hunter is built on the work of others; only the offline changes are its own.
 
-Online play uses the network, NP and shadNet code of [shadPS4](https://github.com/shadps4-emu/shadPS4)
-0.20 and the shadNet server of the [shadPS4](https://shadps4.net) team, put together for this port
-by **Awaken** ([BloodBorneButPc](https://github.com/Awakenchan/BloodBorneButPc)), whose online code
-bbport now uses (see [gpu/bbnet/SHADNET-PORT.md](gpu/bbnet/SHADNET-PORT.md)). Thanks to Wozzardman's
-[shadp2p](https://github.com/Wozzardman/shadp2p), which bbport's first online version was built on.
+The Windows port by [Supermedo](https://github.com/Supermedo) (Mohammed Albarghouthi) is built on
+[bbport](https://github.com/deadinside28/bloodborne_pc), the native Linux port of Bloodborne by
+deadinside28, and on the [shadPS4](https://github.com/shadps4-emu/shadPS4) renderer. The original
+README is in [docs/original-readme](docs/original-readme/README.md).
 
-Seamless co-op is **BBSC: Yharnam Together** by **CLSAMG22** ([CLSAMG22/BBSC](https://github.com/CLSAMG22/BBSC),
-GPL-2.0): this port runs BBSC's game files, co-op event patcher and HUD with its own engine
-(`bin\bb-probe-seamless.exe`) and launcher. This port's change to BBSC's files is listed in the
-package's `seamless\bbport-seamless.txt`.
+The original port's online play (removed here) used the network, NP and shadNet code of shadPS4
+0.20, put together by **Awaken** ([BloodBorneButPc](https://github.com/Awakenchan/BloodBorneButPc)),
+and Seamless co-op was **BBSC: Yharnam Together** by **CLSAMG22**. Lone Hunter keeps BBSC's item
+names (`scripts/bbsc_items.py`) so that characters brought from Seamless co-op load with the game's
+own bells.
 
-The low-VRAM profile for 4 GB graphics cards comes from the 4 GB mod by **fixdag** and
-**bashiku**.
+The low-VRAM profile for 4 GB graphics cards comes from the 4 GB mod by **fixdag** and **bashiku**.
 
-Also used: [FSR-Vulkan](https://github.com/FireBurn/FSR-Vulkan) and the AMD FidelityFX SDK
-(FSR), FSR 4 assets from [FireBurn/Q2RTX](https://github.com/FireBurn/Q2RTX), the DLSS bridge
-adapted from [IFreemz/shadPS4-Bloodborne-DLSS-FSR](https://github.com/IFreemz/shadPS4-Bloodborne-DLSS-FSR),
+Also used: [FSR-Vulkan](https://github.com/FireBurn/FSR-Vulkan) and the AMD FidelityFX SDK (FSR), FSR 4
+assets from [FireBurn/Q2RTX](https://github.com/FireBurn/Q2RTX), [fsr4vk](https://github.com/dvj5411/fsr4vk),
+the DLSS bridge adapted from [IFreemz/shadPS4-Bloodborne-DLSS-FSR](https://github.com/IFreemz/shadPS4-Bloodborne-DLSS-FSR),
 the [NVIDIA DLSS SDK](https://github.com/NVIDIA/DLSS) (`nvngx_dlss.dll` under NVIDIA's license),
 [LibAtrac9](https://github.com/Thealexbarney/LibAtrac9), [SDL3](https://github.com/libsdl-org/SDL),
 [FFmpeg](https://ffmpeg.org), [Dear ImGui](https://github.com/ocornut/imgui),
 [sirit](https://github.com/shadps4-emu/sirit), [magic_enum](https://github.com/Neargye/magic_enum),
 [miniz](https://github.com/richgel999/miniz), [xbyak](https://github.com/herumi/xbyak),
-[wepoll](https://github.com/piscisaureus/wepoll), [cpp-httplib](https://github.com/yhirose/cpp-httplib),
-[Protocol Buffers](https://protobuf.dev), [OpenSSL](https://www.openssl.org),
-[miniupnpc](https://miniupnp.tuxfamily.org), [JSON for Modern C++](https://github.com/nlohmann/json),
 [Vulkan Memory Allocator](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator),
 [MSYS2](https://www.msys2.org) / [LLVM](https://llvm.org), [PyInstaller](https://pyinstaller.org)
 and [Pillow](https://python-pillow.org). Game patches by Kyo, Lance McDonald, auser1337,
 illusion, emoose and the Bloodborne community.
 
-NVIDIA, GeForce RTX and DLSS are trademarks of NVIDIA Corporation. The icon is original
-artwork.
+NVIDIA, GeForce RTX and DLSS are trademarks of NVIDIA Corporation.
 
 ## License
 
 The port's own code is GNU GPL v2 or later ([LICENSE](LICENSE)). Some parts are GPL v3 or later:
 the FSR 4.1 launcher files (`launcher/bbport_fsr41*.py`, `launcher/bbport_fsr412.py`,
-`launcher/bbport_driver_runtime.py`). The program built from them together is therefore distributed
-under the GNU GPL v3 or later (`licenses\GPL-3.0.txt` in the download). Third-party components keep their own
-licenses (see `licenses\` in the download).
+`launcher/bbport_driver_runtime.py`) and fsr4vk. The program built from them together is therefore
+distributed under the GNU GPL v3 or later (`licenses\GPL-3.0.txt` in the download). Third-party
+components keep their own licenses (see `licenses\` in the download). Lone Hunter is a modified
+version of Supermedo's port: the changes are listed above and in the repository's history.

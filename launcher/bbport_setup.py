@@ -2075,7 +2075,7 @@ class SetupMixin:
     def diagnostics(self):
         """A plain summary for asking for help, in English."""
         import platform
-        lines = [f'Bloodborne PC port launcher v{L.VERSION} - system check']
+        lines = [f'Lone Hunter v{L.VERSION} (offline, based on bbport 1.9.8.6) - system check']
         gpu, manual, _name = self.detected_gpu()
         lines.append(f'GPU: {self.gpu_line or "not detected"}'
                      + (f' -> {gpu.label} ({gpu.vram} GB, score {gpu.score})' if gpu else '')

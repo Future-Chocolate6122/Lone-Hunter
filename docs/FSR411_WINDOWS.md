@@ -1,5 +1,11 @@
 # FSR 4.1.1 on Windows
 
+> **Lone Hunter:** nothing is downloaded. fsr4vk is built from its source
+> (`packaging/windows/build_fsr4vk.sh`, reproducible), pinned in `scripts/fetch_fsr4vk.py` and in the
+> engine (`gpu/shim/bbport_fsr4vk_manifest.h`), and included in the package. The launcher has no
+> download button: a missing or changed file asks for the package to be unpacked again. The history
+> below describes the original port's downloads, which Lone Hunter removed.
+
 The current combined FSR 4.1 integration is documented in
 [FSR 4.1 on Windows](FSR41_WINDOWS.md), including 4.1.2, the compact method dialog,
 live switching, ranked defaults and exact support checks. The sections below
@@ -22,7 +28,7 @@ shared selection, including changes saved by the overlay while the launcher is o
 | Method | Provider | Installation |
 |---|---|---|
 | AMD DX12 | AMD's original FSR 4.1.1 runtime through a Vulkan/DX12 shared-texture bridge (buffer fallback) | Included in the Windows package |
-| Vulkan (fsr4vk) | fsr4vk's INT8 FSR 4.1.1 implementation/model | Included in the Windows package; **Download fsr4vk** in Graphics repairs missing or changed files |
+| Vulkan (fsr4vk) | fsr4vk's INT8 FSR 4.1.1 implementation/model | Included in the Windows package, built from source (a missing or changed file: unpack the package again) |
 
 The launcher remembers the method independently of the upscaler. When another
 upscaler is selected, both method controls show a disabled dash; returning to
@@ -47,12 +53,8 @@ as the renderer. These capability checks run in an isolated helper process;
 context creation is still checked by the renderer at the actual render size.
 
 The fsr4vk DLL and bundled license files are verified separately. Missing or
-changed files show **Vulkan (fsr4vk – download required)**. On a supported
-adapter, selecting it asks **Download Vulkan files for FSR 4.1.1. now?** Both selectors use the
-Graphics download function. Success verifies the files and selects Vulkan;
-declining or a download failure retains the previous method. The existing
-Graphics download button installs the files and retains the method preference.
-An unsupported adapter keeps the Vulkan entry disabled. Captions expand
+changed files show **Files missing** with a reinstall instruction; the previous
+method is retained. An unsupported adapter keeps the Vulkan entry disabled. Captions expand
 to fit their translation in both Graphics and Play quick settings.
 Logs retain the affected file names.
 A missing DX12 DLL produces a Windows-package reinstall instruction. Driver
@@ -117,26 +119,24 @@ cp out/fsr411-dx12/amd_fidelityfx_upscaler_dx12.dll out/
 
 ## Vulkan: packaging and repair
 
-The provider is included in the Windows package under `fsr4vk/`. The launcher
-download repairs missing or changed files in `<data>/fsr4vk` (the port folder by
-default). `run.py` passes this folder as `BB_FSR4VK_DIR`. Both the launcher
-updater and package refresh preserve it. Downloading and replacement are
-disabled while the game runs.
+The provider is included in the Windows package under `fsr4vk/` (`<data>/fsr4vk`, the port folder by
+default). `run.py` passes this folder as `BB_FSR4VK_DIR`.
 
-The pinned download is **fsr4vk v0.4.3 with the AMD Windows fix**, published by
-[0xCydral](https://github.com/0xCydral/bloodborne_pc/releases/tag/windows-v1.7.0-beta.2).
+Lone Hunter builds **fsr4vk v0.4.3 with the AMD Windows fix** from source: upstream commit `7c04e51` plus
+`packaging/windows/fsr4vk/fsr4vk-descriptor-heaps.patch`, the fix first published by
+[0xCydral](https://github.com/0xCydral/bloodborne_pc/releases/tag/windows-v1.7.0-beta.2) (his source archive
+was checked to be upstream plus this patch; docs/SECURITY_REVIEW.md).
 Unpatched v0.4.3 fails on the tested RX 9070 with
 `descriptor binding exceeds queried layout size`; the fix removes variable
 descriptor count flags from three fixed-size descriptor heaps. See
 [upstream issue #1](https://github.com/dvj5411/fsr4vk/issues/1).
 
-`scripts/fetch_fsr4vk.py` verifies the archive and every installed DLL/license,
-supports interrupted downloads, and replaces files atomically:
+`scripts/fetch_fsr4vk.py` verifies the installed DLL and licenses (it downloads nothing):
 
-- Archive SHA-256: `049e81577dd0836fd6fb24a2d7fb07d1276951987519d11251905b9e60456ebb`
-- DLL SHA-256: `60a90b24f6789cd52c467471d5a66a0fa6d04e1b8af41095242f50367904f8b2`
+- DLL SHA-256 (Lone Hunter's reproducible build): `c14c3120f3c11893211ebc489b4eb2ab328a5004b42c9217d652cc3b8e57b77e`
 
-The download includes provider licenses and a source/patch provenance note.
+The package includes the provider licenses, the patch and a source note, and its exact source is
+published beside the zip.
 fsr4vk is GPLv3, its AMD-derived data MIT licensed, and zstd BSD licensed.
 `packaging/windows/prepare_fsr4vk.py` prepares the same verified provider and
 licenses in `out/fsr4vk/provider/`. It also fetches and verifies the exact patched
@@ -188,8 +188,8 @@ for the retirement-only change. Both Vulkan variants in the post-shader comparis
 use this retirement behavior.
 
 ```bash
-python scripts/fetch_fsr4vk.py
-python scripts/fetch_fsr4vk.py --check
+bash packaging/windows/build_fsr4vk.sh      # Linux or WSL: build and verify
+python scripts/fetch_fsr4vk.py --check      # verify a folder
 ```
 
 `BB_FSR4VK_DIR` overrides the directory; `BB_FSR4VK=0` disables this provider.

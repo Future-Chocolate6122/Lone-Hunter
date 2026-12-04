@@ -1,4 +1,4 @@
-# Windows troubleshooting: AMD RDNA2 and online play
+# Windows troubleshooting: AMD RDNA2
 
 Notes from getting version 1.6 to run on one Windows 11 PC: AMD Radeon RX 6900 XT (RDNA2,
 16 GB), 32 hardware threads, Xbox 360 controller, 4K display, game 1.09. Each entry gives the
@@ -47,31 +47,9 @@ Object motion vectors: off
   writes `Thermal: GPU 87 C, 60 W: the driver is slowing the card down to cool it` to the log
   when an NVIDIA card is throttled for heat (checked every 20 seconds with `nvidia-smi`).
 
-## Online play
-
-- `HandleLoginReply: Login rejected error code 8`: shadNet error 8 is `LoginInvalidPassword`
-  (7 would be an unknown account name). Re-enter the password under **Online co-op**.
-- `cpp-httplib failed for GET https://<game server>:20443/bb-eu/ss.info: error=10
-  (SSL server verification failed)`, shown in the game as a failure to get server
-  information. The server's certificate is valid (Let's Encrypt `YE2` → `Root YE` →
-  `ISRG Root X2` → `ISRG Root X1`). cpp-httplib checks it twice on Windows: with OpenSSL
-  against the Windows `ROOT` and `CA` stores, then with `CertGetCertificateChain` on the leaf
-  alone. On this PC the user's intermediate store (`certmgr.msc` → Intermediate Certification
-  Authorities) held an expired `ISRG Root X2` cross-certificate (valid until 2025-09-16,
-  thumbprint `151682F5218C0A511C28F4060A73B9CA78CE9A53`), and building the chain from the
-  leaf alone first failed with `NotTimeValid`. Outside the game both checks pass once Windows
-  has cached the current intermediates. The same happened with game.supermedo.com (`YE1`) and
-  the log line `certificate is not trusted by Windows either (error 0x1)`: OpenSSL failed on
-  PCs whose Windows store didn't have the ISRG roots yet, and the port's own fallback also gave
-  Windows the leaf alone (0x1 is `NotTimeValid`); retrying Play Online usually worked. Since
-  1.9.6 the port carries ISRG Root X1, X2, YE and YR itself (`gpu/bbnet/include/windows_trust.h`,
-  checked by `windows-trust-test`), so OpenSSL trusts Let's Encrypt servers without Windows'
-  roots, and the fallback gives Windows the whole chain the server sent. More detail comes with
-  `BB_GPU_LOG=info` in Extra variables.
-
 ## Launcher settings get overwritten
 
-The launcher writes `%APPDATA%\bbport-launcher\settings.json` and `bbport.ini` from its own
+The launcher writes `%APPDATA%\lonehunter-launcher\settings.json` and `bbport.ini` from its own
 state when it starts the game or closes. Edits made to those files while it is open are lost.
 Close the launcher before editing them by hand, or start the game with `Play Bloodborne.exe`.
 

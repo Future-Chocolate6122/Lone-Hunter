@@ -7,7 +7,7 @@ import subprocess
 import sys
 import traceback
 
-PASS = 'PASS: frozen TLS context, Pillow, Tk imports and Tcl initialization'
+PASS = 'PASS: no network module, Pillow, Tk imports and Tcl initialization'
 
 
 def require(condition, message):
@@ -21,12 +21,12 @@ def bundle_files(folder):
     require(folder.is_dir(), f'Runtime bundle is missing: {folder}')
     native = [p for p in folder.rglob('*') if p.is_file() and p.suffix.lower() in ('.pyd', '.dll')]
     names = {p.name.lower() for p in native}
-    require('_ssl.pyd' in names, 'SSL extension missing from the check bundle')
+    # Lone Hunter's launcher is frozen without Python's network modules (package.sh, --exclude-module).
+    for name in names:
+        require(not name.startswith(('_ssl', '_socket', 'select', 'libssl', 'libcrypto')),
+                f'network module in the check bundle: {name}')
     require(f'python{sys.version_info.major}{sys.version_info.minor}.dll' in names,
             'Python DLL missing from the check bundle')
-    for prefix in ('libssl', 'libcrypto'):
-        require(any(name.startswith(prefix) and name.endswith('.dll') for name in names),
-                f'{prefix} DLL missing from the check bundle')
     data = [p for name in ('_tcl_data', '_tk_data') for p in (folder / name).rglob('*') if p.is_file()]
     return sorted({p.relative_to(folder) for p in native + data})
 
@@ -62,6 +62,12 @@ def check(against=None):
     import tkinter.font
     from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageStat, ImageTk
 
+    for module in ('socket', 'ssl', 'http.client', 'urllib.request', 'webbrowser'):
+        try:
+            __import__(module)
+        except ImportError:
+            continue
+        require(False, f'the frozen launcher can import {module}: it must be excluded (package.sh)')
     image = Image.new('RGB', (2, 2))
     ImageDraw.Draw(image).point((0, 0), fill='white')
     image = ImageEnhance.Contrast(image).enhance(1).filter(ImageFilter.BLUR)

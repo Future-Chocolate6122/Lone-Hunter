@@ -56,6 +56,40 @@ class PythonTests(unittest.TestCase):
                     found.append(f'{path.name}:{node.lineno} {node.value[:70]!r}')
         self.assertEqual(found, [])
 
+    def test_everything_imports_without_the_network_modules(self):
+        """package.sh freezes the launcher without Python's network modules: what runs inside it (the launcher,
+        run.py, the scripts) must import without them. Run in a process of its own."""
+        import subprocess
+        import textwrap
+        code = textwrap.dedent('''
+            import importlib, sys
+            from pathlib import Path
+            for name in ('socket', '_socket', 'ssl', '_ssl', 'http', 'http.client', 'urllib.request',
+                         'urllib.error', 'asyncio', 'webbrowser', 'xmlrpc', 'ftplib', 'smtplib', 'socketserver'):
+                sys.modules[name] = None
+            root = Path(sys.argv[1])
+            sys.path[:0] = [str(root / 'launcher'), str(root / 'scripts'), str(root)]
+            skip = set(sys.argv[2].split(','))
+            failed = []
+            for path in sorted((root / 'launcher').glob('bbport_*.py')) + sorted((root / 'scripts').glob('*.py')) + [root / 'run.py']:
+                if path.name in skip:
+                    continue
+                try:
+                    importlib.import_module(path.stem)
+                except SystemExit:
+                    pass
+                except Exception as error:
+                    failed.append(f'{path.name}: {type(error).__name__}: {error}')
+            print('\\n'.join(failed))
+            sys.exit(1 if failed else 0)
+        ''')
+        skip = LINUX_ONLY | {'linux_start.py'}
+        result = subprocess.run([sys.executable, '-c', code, str(ROOT), ','.join(sorted(skip))],
+                                capture_output=True, text=True, cwd=ROOT)
+        if 'WINFUNCTYPE' in result.stdout + result.stderr:
+            self.skipTest('the Windows launcher needs Windows')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_the_removed_modules_stay_removed(self):
         for name in ('bbport_tls', 'bbport_update', 'bbport_signin', 'bbport_seamless', 'bbport_yharnam'):
             self.assertFalse((ROOT / 'launcher' / f'{name}.py').exists(), name)
@@ -87,6 +121,28 @@ class LauncherTests(unittest.TestCase):
         refused.assert_not_called()
         self.assertEqual([k for k in env if k.startswith(ONLINE_VARIABLES)], [])
         self.assertFalse([k for k in L.APP_DEFAULTS if L.legacy_key(k)])
+
+    def test_the_original_settings_come_without_the_online_ones(self):
+        """At the first start Lone Hunter takes the original port's settings.json over, never its account."""
+        import json
+        import tempfile
+        sys.path.insert(0, str(ROOT / 'launcher'))
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        try:
+            import bbport_launcher_win as L
+        except AttributeError as error:
+            self.skipTest(f'the Windows launcher needs Windows: {error}')
+        with tempfile.TemporaryDirectory() as folder:
+            original = Path(folder) / 'bbport-launcher' / 'settings.json'
+            original.parent.mkdir()
+            original.write_text(json.dumps({'game_dir': 'D:/Games/CUSA03173', 'fullscreen': True, 'online': True,
+                                            'supermedo_npid': 'hunter', 'supermedo_pass': 'secret',
+                                            'party_key': 'abc', 'bbsc_difficulty': 'hard'}), encoding='utf-8')
+            with mock.patch.object(L, 'CONFIG_FILE', Path(folder) / 'lonehunter-launcher' / 'settings.json'), \
+                    mock.patch.object(L, 'ORIGINAL_CONFIG_FILE', original):
+                settings = L.load_settings()
+            self.assertEqual(settings, {'game_dir': 'D:/Games/CUSA03173', 'fullscreen': True})
+            self.assertIn('secret', original.read_text(encoding='utf-8'))  # the original's file is left as it is
 
 
 class EngineTests(unittest.TestCase):

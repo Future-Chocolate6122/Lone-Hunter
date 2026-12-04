@@ -22,7 +22,7 @@ The 4.1.2 paths query available SDK providers for the selected device, then
 verify the exact provider ID and version after context creation.
 DX12 also requires matching Vulkan/DXGI adapter
 LUID and shared memory/fences. fsr4vk checks device features separately from its
-pinned DLL/license hashes. Its download button repairs missing or changed files.
+pinned DLL/license hashes (Lone Hunter: built from source and included; nothing is downloaded).
 No FSR 4.1 method is enabled solely from a GPU name or a driver version string.
 
 Green means supported by preflight. Orange names missing driver functionality,

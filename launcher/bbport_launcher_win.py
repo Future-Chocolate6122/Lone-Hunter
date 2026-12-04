@@ -5,7 +5,7 @@
 Every setting of the port in one window: the game folder and saves, bbport.ini (upscaler,
 preset, output, effects), start-up options passed to run.py as environment variables
 (frame rate, presentation, HDR, ...), mods, third-party patches and the FSR 4 assets.
-Launcher options live in %APPDATA%/bbport-launcher/settings.json.
+Launcher options live in %APPDATA%/lonehunter-launcher/settings.json (taken over once from bbport-launcher).
 
 Frozen with PyInstaller (packaging/windows/package.sh) the same Bloodborne.exe also runs the
 game without the window (`--play`), run.py (`--run`) and the preparation scripts (`--script`),
@@ -30,14 +30,19 @@ PORT_DIR = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).r
 sys.path.insert(0, str(PORT_DIR / 'scripts'))
 import fetch_fsr4vk
 DATA_DIR = Path(os.environ.get('BB_DATA_DIR', PORT_DIR))
-CONFIG_DIR = Path(os.environ.get('APPDATA', Path.home())) / 'bbport-launcher'
+# Lone Hunter's own settings, apart from the original port's: a PC with both keeps them apart. At the first start
+# the original port's settings are taken over once, without its online ones (load_settings, legacy_key).
+CONFIG_DIR = Path(os.environ.get('APPDATA', Path.home())) / 'lonehunter-launcher'
 CONFIG_FILE = CONFIG_DIR / 'settings.json'
+ORIGINAL_CONFIG_FILE = Path(os.environ.get('APPDATA', Path.home())) / 'bbport-launcher' / 'settings.json'
 PATCH_VERSION = '01.09'
 MAX_LOG_LINES = 6000
 NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
 # This build: Lone Hunter 1.0.0 (based on bbport 1.9.8.6). package.sh reads the next line.
 VERSION = '1.0.0'
 VERSION_TEXT = VERSION
+# The bbport version Lone Hunter is based on: the BB Report Tool's hints compare with bbport's versions.
+BASE_VERSION = '1.9.8.6'
 
 
 def saves_user_dir(s):
@@ -111,8 +116,8 @@ def run_role(argv):
 
 # One launcher window at a time (one_launcher): every installation shares its settings, and two windows would
 # overwrite each other's and could start two games. A second start brings the open window to the front.
-ONE_LAUNCHER = 'Local\\bbport-launcher'
-TO_FRONT = 'Local\\bbport-launcher-front'
+ONE_LAUNCHER = 'Local\\lonehunter-launcher'
+TO_FRONT = 'Local\\lonehunter-launcher-front'
 
 
 def one_launcher(name=ONE_LAUNCHER, front=TO_FRONT):
@@ -531,7 +536,7 @@ UI_LANGUAGES = bbport_lang.LANGUAGE_NAMES
 
 
 def fsr4_files():
-    """The FSR 4 v07 asset set of tools/fetch_fsr4_assets.sh (1080 and 2160 tiers)."""
+    """The FSR 4 v07 asset set the package carries (packaging/windows/fsr4-v07.json; 1080 and 2160 tiers)."""
     files = ['LICENSE-FSR4-v07.txt', 'rcas.spv', 'spd_auto_exposure.spv']
     for model in ('native', 'quality', 'balanced', 'performance', 'ultraperf', 'drs'):
         files += [f'fsr4_model_v07_i8_{model}_initializers.bin', f'fsr4_model_v07_i8_{model}_pre_weights.bin',
@@ -565,7 +570,7 @@ def load_settings():
         if not isinstance(settings, dict):
             raise ValueError('not a JSON object')
     except FileNotFoundError:
-        return {}
+        return original_settings()
     except (OSError, ValueError) as error:
         broken = textfile.keep_bad(CONFIG_FILE) if isinstance(error, ValueError) else None
         try:
@@ -590,6 +595,21 @@ def load_settings():
     except OSError:
         pass
     return settings
+
+
+def original_settings():
+    """The original port's settings.json, read once when Lone Hunter has none yet: its game folder, saves folder,
+    graphics and controls carry over; its online play, accounts, party code, Discord status and updates do not
+    (legacy_key). Nothing is written to the original's file. {} without one."""
+    try:
+        settings = json.loads(textfile.read(ORIGINAL_CONFIG_FILE)[0])
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(settings, dict):
+        return {}
+    kept = {key: value for key, value in settings.items() if not legacy_key(key)}
+    textfile.REPAIRS.append(f'Settings: taken over from {ORIGINAL_CONFIG_FILE} (without its online settings)')
+    return kept
 
 
 def placed(text, width=400):
@@ -1152,7 +1172,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         self.tracker = trophies.Tracker(self.trophy_dir())
         self.init_hardware()
         self.trophies_loaded, self.toasts = False, []
-        root.title('Bloodborne — bbport')
+        root.title('Lone Hunter — Bloodborne')
         root.configure(bg=BG)
         self.dpi = root.winfo_fpixels('1i') / 96.0
         # Never taller or wider than the screen (a 1080p laptop at 150 % has about 1280 × 670 points).
@@ -1706,9 +1726,10 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             tk.Label(brand, image=self.brand_mark, bg=BG, bd=0).pack(side='left', padx=(0, px(10)))
         words = tk.Frame(brand, bg=BG)
         words.pack(side='left', fill='x')
-        tk.Label(words, text='BLOODBORNE', bg=BG, fg=theme.TEXT_STRONG, font=(theme.HEAD_BOLD, 14)).pack(anchor='w')
-        tk.Label(words, text='PC PORT', bg=BG, fg=GOLD, font=(theme.HEAD, 8)).pack(anchor='w')
-        self.byline = tk.Label(side, text=_('by Super Medo') + f'  ·  v{VERSION_TEXT}',
+        tk.Label(words, text='LONE HUNTER', bg=BG, fg=theme.TEXT_STRONG, font=(theme.HEAD_BOLD, 14)).pack(anchor='w')
+        tk.Label(words, text='BLOODBORNE · OFFLINE', bg=BG, fg=GOLD, font=(theme.HEAD, 8)).pack(anchor='w')
+        # The original port's name and author stay named (GPL: a modified version, marked as such).
+        self.byline = tk.Label(side, text=f'v{VERSION_TEXT}  ·  bbport 1.9.8.6 · Super Medo',
                                bg=BG, fg=MUTED, justify='left', font=(theme.BODY, 9))
         self.byline_pads = ((px(2), px(8)), (0, px(4)))  # its gaps under the full head and the narrower ones
         self.byline.pack(anchor='w', padx=px(22), pady=self.byline_pads[0])

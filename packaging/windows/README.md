@@ -1,4 +1,4 @@
-# bbport on Windows
+# Lone Hunter on Windows (building)
 
 The port builds and runs natively on 64-bit Windows 10 (1903+) / 11 with the same sources as
 on Linux. Players: see `README-Windows.txt` (it ships in the package).
@@ -14,8 +14,7 @@ pacman -S --needed git patch \
   mingw-w64-clang-x86_64-{toolchain,cmake,ninja,pkgconf,python} \
   mingw-w64-clang-x86_64-{vulkan-headers,vulkan-loader,vulkan-memory-allocator,glslang} \
   mingw-w64-clang-x86_64-{sdl3,fmt,boost,robin-map,xxhash,ffmpeg,zydis} \
-  mingw-w64-clang-x86_64-{spirv-tools,spirv-headers,spirv-cross} \
-  mingw-w64-clang-x86_64-{protobuf,openssl,zlib,miniupnpc,nlohmann-json}
+  mingw-w64-clang-x86_64-{spirv-tools,spirv-headers,spirv-cross}
 ```
 
 magic_enum, miniz and xbyak (not packaged by MSYS2) are submodules under `gpu/third_party/`.
@@ -26,14 +25,23 @@ git submodule update --init --recursive
 bash build.sh                      # out/bb-probe.exe, out/bb-gpu-capabilities.exe
 BB_GAME_DIR=F:/path/to/CUSA03173 python run.py
 python launcher/bbport_launcher_win.py
-bash packaging/windows/package.sh  # dist/bbport-windows/ and .zip: Bloodborne.exe + DLLs
+bash packaging/windows/package.sh  # dist/lonehunter-windows/ and .zip: Bloodborne.exe + DLLs
 ```
+
+Before `package.sh`, build fsr4vk (FSR 4.1.1 on Vulkan) from source on Linux or WSL with Ubuntu 24.04
+(`apt-get install g++-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64 zstd git python3`):
+`bash packaging/windows/build_fsr4vk.sh`. The build is reproducible and stops unless the DLL is the
+pinned one (`scripts/fetch_fsr4vk.py`, `gpu/shim/bbport_fsr4vk_manifest.h`). Copy `out/fsr4vk` and
+`out/fsr4vk-build` into this checkout's `out/`.
 
 For build/CI checks, `bash packaging/windows/package.sh --zip-only` creates the
 ZIP from fresh staging files and leaves an existing playable
-`dist/bbport-windows/` copy untouched.
-Both modes also write `dist/fsr4vk-v0.4.3-amdfix-src.zip`. Publish this
-corresponding-source archive alongside `dist/bbport-windows.zip`.
+`dist/lonehunter-windows/` copy untouched.
+Both modes also write `dist/fsr4vk-v0.4.3-amdfix-src.zip` (the exact source fsr4vk was built from).
+Publish this corresponding-source archive alongside `dist/lonehunter-windows.zip`.
+`package.sh` ends with `verify_package.py`: the package must hold exactly the reviewed third-party files
+(`third_party/MANIFEST.json`), the pinned FSR 4 files and fsr4vk, and no program or library in it may
+import a network library without a documented reason. Otherwise no zip is made.
 
 `run.py` is the Windows `run.sh` (same variables; works from a plain Windows Python too).
 The FSR 4.1 integration initializes installed-driver discovery for the GUI,
@@ -47,21 +55,15 @@ game directly with the saved settings.
 `patches.py` applies the 1.09 patches only to a 1.09 game (`BB_FORCE_PATCHES=1` overrides);
 `run.py` then runs other versions at 30 FPS with live resolution changes.
 From a source tree it adds `C:\msys64\clang64\bin` (or `$MSYS2_ROOT`) to `PATH` for the DLLs.
-`bash tools/fetch_fsr4_assets.sh` works in the CLANG64 shell as on Linux.
+`bash tools/fetch_fsr4_assets.sh` puts the FSR 4 files into a source tree, each checked by its hash.
 
 FSR 4.1.1 (experimental): choose **AMD DX12** or **Vulkan (fsr4vk)** in Graphics
 or Play's quick settings. `package.sh` prepares AMD's original 4.1.1 runtime from
 the pinned official SDK archive (about 127 MB on the first build), verifies its
 hash, and includes the DLL with AMD's license/notices. The cached runtime is in
-`out/fsr411-dx12/`. The fsr4vk provider with the AMD Windows fix is also included,
-with its licenses and patch/source notice. `prepare_fsr4vk.py` verifies and caches
-the provider and corresponding source under `out/fsr4vk/`; the first build
-downloads about 14 MB of runtime files and 61 MB of source. Later builds reuse
-the verified cache. Graphics -> **Download fsr4vk** repairs missing or changed
-files, and the updater preserves the provider folder. Both use
-the normal PLAY path. See [FSR411_WINDOWS.md](../../docs/FSR411_WINDOWS.md) for
-source setup, requirements, synchronization and the uncapped Hunter's Dream
-comparison. The package also ships that document under `docs/`.
+`out/fsr411-dx12/`. The fsr4vk provider is the one built from source above, staged by
+`prepare_fsr4vk.py` after its files are checked. Nothing is downloaded on the player's PC.
+See [FSR411_WINDOWS.md](../../docs/FSR411_WINDOWS.md) for requirements and synchronization.
 
 DLSS (optional): `DLSS_SDK_ROOT=<checkout of github.com/NVIDIA/DLSS> bash
 packaging/windows/build_dlss.sh` builds `bbport_dlss.dll` (`gpu/dlss_bridge`, the only code that

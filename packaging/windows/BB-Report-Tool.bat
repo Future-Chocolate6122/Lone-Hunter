@@ -55,8 +55,8 @@ function GB($bytes) { '{0:N0} GB' -f ($bytes / 1GB) }
 function Val($value) { if ("$value" -ne '') { "$value" } else { 'default' } }
 
 Write-Host ''
-Write-Host "  BB Report Tool $ToolVersion - Bloodborne PC Port" -ForegroundColor Yellow
-Write-Host '  Collecting info for your post in Help & Support on forum.bbport.de. Nothing is sent anywhere.'
+Write-Host "  BB Report Tool $ToolVersion - Lone Hunter (Bloodborne PC port, offline)" -ForegroundColor Yellow
+Write-Host '  Collecting info for a report. Nothing is sent anywhere: the report stays on this PC.'
 Write-Host ''
 
 # --- Port folder --------------------------------------------------------------------------
@@ -149,7 +149,7 @@ $portOk = $port -and (Test-Path (Join-Path $port 'Bloodborne.exe'))
 
 # --- Launcher settings (secrets are never copied, only used to hide them) -----------------
 $settings = $null
-$settingsFile = if ($env:BBTOOL_SETTINGS) { $env:BBTOOL_SETTINGS } else { Join-Path $env:APPDATA 'bbport-launcher\settings.json' }
+$settingsFile = if ($env:BBTOOL_SETTINGS) { $env:BBTOOL_SETTINGS } else { Join-Path $env:APPDATA 'lonehunter-launcher\settings.json' }
 if (Test-Path $settingsFile) { $settings = Get-Content $settingsFile -Raw -Encoding UTF8 | ConvertFrom-Json }
 if ($settings) {
     # Every account the launcher keeps or kept: the SuperMedo one and an older version's sign-in as well (only
@@ -179,7 +179,8 @@ if ($firstLog -and -not $env:BBTOOL_LOG) {
 
 # --- Port version -------------------------------------------------------------------------
 function Get-PortVersion([string]$dir) {
-    # The launcher runs a small script inside itself (--script); its own VERSION is then readable.
+    # The launcher runs a small script inside itself (--script); its own VERSION is then readable. Lone Hunter
+    # names the bbport version it is based on (BASE_VERSION): the hints below compare with bbport's versions.
     # Only builds with scripts\ and run.py have that mode, older ones would open the launcher window.
     if (-not (Test-Path -LiteralPath (Join-Path $dir 'scripts')) -or -not (Test-Path -LiteralPath (Join-Path $dir 'run.py'))) { return $null }
     $tmp = Join-Path $env:TEMP ('bbtool-' + [guid]::NewGuid().ToString('N'))
@@ -191,7 +192,7 @@ function Get-PortVersion([string]$dir) {
         'while f is not None:',
         '    g = f.f_globals',
         "    if 'VERSION' in g and 'PATCH_VERSION' in g:",
-        "        open(sys.argv[1], 'w').write(str(g['VERSION']))",
+        "        open(sys.argv[1], 'w').write(str(g.get('BASE_VERSION', g['VERSION'])))",
         '        break',
         '    f = f.f_back'
     ) | Set-Content -LiteralPath $py -Encoding ASCII
@@ -321,10 +322,9 @@ $iniFile = if ($portOk) { Join-Path $port 'bbport.ini' }
 if ($iniFile -and (Test-Path $iniFile)) {
     foreach ($line in Get-Content $iniFile) { if ($line -match '^\s*([^#;=]+?)\s*=\s*(.*)$') { $ini[$Matches[1]] = $Matches[2] } }
 }
-$settingsLine = 'upscaler {0} preset {1}, output {2}, fps {3} cap {4}, two-stage {5}, readbacks {6}, fullscreen {7}, online {8} ({9})' -f `
+$settingsLine = 'upscaler {0} preset {1}, output {2}, fps {3} cap {4}, two-stage {5}, readbacks {6}, fullscreen {7}' -f `
     (Val $ini['upscaler']), (Val $ini['preset']), (Val $ini['output_res']), (Val (Setting 'fps_mode')),
-    (Val (Setting 'frame_cap')), (Val (Setting 'draw_pipe')), (Val (Setting 'readbacks')), (Val (Setting 'fullscreen')),
-    (Val (Setting 'online')), (Val (Setting 'online_pool'))
+    (Val (Setting 'frame_cap')), (Val (Setting 'draw_pipe')), (Val (Setting 'readbacks')), (Val (Setting 'fullscreen'))
 if (Setting 'extra_env') { $settingsLine += ", extra: $(Setting 'extra_env')" }
 
 # --- Mods ---------------------------------------------------------------------------------
@@ -480,9 +480,6 @@ $hints = New-Object System.Collections.ArrayList
 function Hint([string]$text, [int]$rank = 3) { [void]$hints.Add([pscustomobject]@{ Rank = $rank; Order = $hints.Count; Text = $text }) }
 if ($logOtherPort) { Hint "last_run.log was written by another port folder ($(Hide-Private $logOtherPort)), which shares this one's saves folder: start the game from this launcher once, then make the report again." 2 }
 function LogHas([string]$pattern) { [bool]($logText -and $logText -match $pattern) }
-$newest = '1.9.1'  # newest port version; BB Helper fills in the current one when it hands out the tool
-try { if ($portVersion -match '^\d' -and [version]$portNumber -lt [version]$newest) {
-    Hint "Port $portVersion is older than ${newest}: update first (launcher > Update, bottom left) - newer versions fix many crashes and online problems." 1 } } catch { }
 # Fixed in 1.7.3: SRT walker crash, WinError 32 at PLAY, online SSL check (release notes windows-v1.7.3).
 $before173 = $false
 try { $before173 = $portVersion -match '^\d' -and [version]$portNumber -lt [version]'1.7.3' } catch { }
@@ -579,44 +576,6 @@ if ($portOk -and (Test-Path (Join-Path $port 'scripts'))) {
     if ($missingScripts) {
         Hint "Port files are missing (scripts\$($missingScripts -join ', scripts\')): the install is incomplete or mixed with an older version. Extract the newest release into a new, empty folder, copy your user folder over, and check that your antivirus doesn't remove files." 1 }
 }
-$clientRejected = LogHas 'Server rejected this client'
-if ($clientRejected) {
-    Hint "Online: the shadNet server refuses this port build ('Server rejected this client ... doesn't accept your shadPS4 build'), so every login there fails with code 5 - your account is fine. Play online on SuperMedo Server instead: on the launcher's Online play page sign in with Discord or make a free account." 1 }
-if (-not $clientRejected -and $logText -and $logText -match 'Login rejected error code (\d+)') {
-    $code = $Matches[1]
-    $current = $false
-    try { $current = $portVersion -match '^\d' -and [version]$portNumber -ge [version]'1.7.1' } catch { }
-    $what = switch ($code) {
-        '5' { if ($current) { "the shadNet server refused the login. Since 14 Oct 2026 it refuses the port in general, whatever the account: play online on SuperMedo Server (on the launcher's Online play page sign in with Discord or make a free account)" }
-              else { "update the port (older versions are signed out by shadNet), and play online on SuperMedo Server: the shadNet server currently refuses the port anyway" } }
-        '6' { 'already signed in, often right after a disconnect: close the game completely, wait a few minutes, then try again' }
-        '7' { 'unknown account: enter the shadNet account name, not the email' }
-        '8' { 'wrong password: enter it again under Online co-op' }
-        default { 'check the account under Online co-op' } }
-    Hint "Online login error code ${code}: $what." 1 }
-# Online on, but the launcher has no account for the chosen server (since 1.9.5: SuperMedo Server's own account).
-# The game is then signed out and says it can't connect to the Bloodborne
-# network; in the log its online check (sceNpPollAsync) is never followed by the sign-in (NpAuth). 30.10.2026.
-$pool195 = $false
-try { $pool195 = $portVersion -match '^\d' -and [version]$portNumber -ge [version]'1.9.5' } catch { }
-if ((Setting 'online') -eq $true -and $pool195) {
-    $signedIn = "$(Setting 'supermedo_npid')" -and "$(Setting 'supermedo_pass')"
-    if (-not $signedIn) {
-        $server = 'SuperMedo Server'
-        $seen = if ((LogHas 'sceNpPollAsync') -and -not (LogHas 'GetAuthorizationCode')) { ' The log shows it: the game never signed in.' } else { '' }
-        Hint "Online is on, but the launcher is not signed in to ${server}, so the game can't play online: it says it can't connect to the Bloodborne network (1.9.7 and newer start it offline instead).$seen On the launcher's Online play page sign in (Sign in with Discord, or New SuperMedo account), then start the game again." 1 }
-}
-# The server closing the co-op connection (SuperMedo Server, 29.10.2026): the port reconnects at once, but a summon
-# in between fails. Only real drops count: the server closing (recv 0), a reset (10054) or a timeout (10060). Error
-# 10038 is the port closing its own socket, e.g. after a refused login (code 6), never the server (R92, 1.11.2026).
-$drops = if ($logText) { ([regex]::Matches($logText, 'Reader header recv failed \((recv 0, error 0|recv -1, error (10054|10060))\)')).Count } else { 0 }
-if ($drops -ge 3) {
-    Hint "Online: the server closed the co-op connection $drops times during this game (the port reconnected each time). Summons that fail now and then come from that: it is on the server's side, not this PC - nothing to change here." 2 }
-if (LogHas '(cpp-httplib failed.*error=10\b|SSL server verification failed)') {
-    if ($before173) {
-        Hint "Online: the SSL check of the server failed ('failed to get server information'). Update to 1.7.3 (launcher > Advanced > Check for updates): it fixes this, no certmgr changes needed. Never install certificate files someone sends you." 1 }
-    else {
-        Hint "Online: the SSL check of the server failed ('failed to get server information'), although 1.7.3 should fix it: report it with this zip. No certmgr changes needed; never install certificate files someone sends you." 1 } }
 # Freeze: only Windows can tell. Every run logs a few '== Stall during rendering' lines and a normal quit
 # can come right after one, so a log that ends with one is no freeze by itself (up to 1.7.6 the tool said
 # so, and players switched the two-stage pipeline off for nothing). A hang event of the game ('stopped
@@ -631,7 +590,7 @@ if ($hang -and $logText -and -not $endsWithError) {
     $lastLine = $logText -split "`r?`n" | Where-Object { $_.Trim() -and $_ -notmatch $quiet } | Select-Object -Last 1
     $text = "Windows recorded the game as not responding at the end of this log ($($hang.TimeCreated.ToString('yyyy-MM-dd HH:mm'))): a freeze, not a crash"
     if ($lastLine -match 'Stall during rendering') { $text += '; it was waiting on the GPU' }
-    $text += '. Close RivaTuner/Afterburner and other overlays and try once with online play off.'
+    $text += '. Close RivaTuner/Afterburner and other overlays and try again.'
     # One test, never a standing setting: the two-stage pipeline makes the game about 18 % faster.
     if ("$(Setting 'draw_pipe')" -eq '0') {
         $text += ' Advanced > Two-stage GPU pipeline is Off here: if that did not stop the freezes, set it back to Auto (it adds about 18 % FPS).' }
@@ -765,8 +724,7 @@ if ($settings) {
     # Only known, harmless keys: new launcher settings (e.g. accounts) are left out by default.
     $safeKeys = 'ui_language', 'game_dir', 'user_dir', 'dlc_dir', 'mods_dir', 'mods_enabled', 'patches_dir', 'language',
         'voice_language', 'fullscreen', 'hdr', 'present_mode', 'fps_mode', 'frame_cap', 'draw_pipe', 'readbacks',
-        'frames_ahead', 'frame_stats', 'gpu_profile', 'vk_validation', 'extra_env', 'close_on_play', 'check_updates',
-        'online', 'online_server', 'online_upnp', 'online_community', 'online_pool'
+        'frames_ahead', 'frame_stats', 'gpu_profile', 'vk_validation', 'extra_env', 'close_on_play'
     $safe = [ordered]@{}
     foreach ($k in $safeKeys) { if ($settings.PSObject.Properties.Name -contains $k) { $safe[$k] = $settings.$k } }
     Set-Content (Join-Path $stage 'launcher-settings.json') (Hide-Private ($safe | ConvertTo-Json)) -Encoding UTF8
@@ -788,6 +746,6 @@ if ($logNote -like 'log is from a later start*') {
     Write-Host '  The crash info from Windows is in the report. Best: make it crash again, then run this tool right away.' -ForegroundColor Yellow
 }
 Write-Host '  Done!' -ForegroundColor Green
-Write-Host '  1. The summary is in your clipboard: paste it into a new topic in Help & Support on forum.bbport.de (Ctrl+V).'
-Write-Host "  2. Attach this file to the post: $zip"
+Write-Host '  1. The summary is in your clipboard (Ctrl+V pastes it where you ask for help).'
+Write-Host "  2. The report itself, to give with it: $zip"
 if (-not $env:BBTOOL_OUT) { Start-Process explorer.exe "/select,`"$zip`"" }

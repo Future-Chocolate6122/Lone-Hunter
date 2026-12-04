@@ -434,7 +434,7 @@ def backup_dir(user_dir):
 
 
 # R86: the saves and their backups live in the port folder, so a port extracted into a new folder (or a folder
-# deleted for a reinstall) started without them. Every backup is also kept in OUTSIDE (%APPDATA%\bbport-launcher\
+# deleted for a reinstall) started without them. Every backup is also kept in OUTSIDE (%APPDATA%\lonehunter-launcher\
 # save_backups, beside the launcher's settings), under the same file name, and backups() lists those with the port
 # folder's own: the new folder restores from them. A backup written, renamed or removed in the port folder is
 # written, renamed or removed there too. The launcher and run.py set OUTSIDE (outside_dir()); None (tests) keeps
@@ -444,7 +444,7 @@ OUTSIDE = None
 
 def outside_dir():
     appdata = os.environ.get('APPDATA')
-    return Path(appdata) / 'bbport-launcher' / BACKUP_DIR if appdata else None
+    return Path(appdata) / 'lonehunter-launcher' / BACKUP_DIR if appdata else None
 
 
 def _same(a, b):
