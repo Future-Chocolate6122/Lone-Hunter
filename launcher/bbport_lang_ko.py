@@ -93,7 +93,6 @@ KO_OVERRIDES = {
     'Loose-file mods, each in its own folder (with dvdroot_ps4, or chr\\, parts\\ … directly).': '파일 모드를 넣는 곳입니다. 모드마다 폴더를 따로 만들고 그 안에 dvdroot_ps4를 두거나 chr\\, parts\\ 등을 바로 넣으세요.',
     'Empty: {}': '비워 두면: {}',
     'shadPS4/GoldHEN XML patch files for version 1.09. Empty: {}': '1.09용 shadPS4/GoldHEN XML 패치 파일. 비워 두면: {}',
-    'Where the game shows the PSN name; empty: the default.': '게임에서 PSN 이름이 표시되는 자리에 쓰입니다. 비워 두면 기본값을 씁니다.',
     'Graphics card {0}: Vulkan {1} and everything else the port needs.': '그래픽 카드 {0}: Vulkan {1} 포함, 포트에 필요한 기능을 모두 지원합니다.',
     'The problems any installation can run into, checked for this PC, and how to fix each of them.': '설치 과정에서 흔히 생기는 문제를 이 PC에서 점검한 결과와 해결 방법입니다.',
     'Check this installation': '설치 상태 확인',

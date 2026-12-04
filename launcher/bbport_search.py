@@ -68,7 +68,6 @@ WORDS = {
     'effect_game_aa': 'kantenglattung anti aliasing aa treppen',
     'language': 'textsprache sprache language deutsch englisch untertitel text subtitles',
     'voice_language': 'japanisch japanese englisch english deutsch voices sprachausgabe stimmen voice sprache synchro audio',
-    'player_name': 'player psn-name name psn spielername',
     'game_dir': 'game dump spielordner eboot cusa03173 ordner pfad folder spiel',
     'dlc_dir': 'dlc old hunters erweiterung',
     'cache_dir': 'cache shader shaders logs temp ordner folder onedrive cloud lokal local zwei pcs two pcs',

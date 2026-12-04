@@ -360,7 +360,7 @@ APP_DEFAULTS = {'ui_language': '', 'game_dir': str(PORT_DIR.parent / 'CUSA03173'
                 'dlc_dir': '',
                 'mods_dir': '', 'mods_enabled': True, 'patches_dir': '', 'language': '1',
                 'voice_language': 'auto',
-                'player_name': '', 'fullscreen': False, 'exclusive_fullscreen': False,
+                'fullscreen': False, 'exclusive_fullscreen': False,
                 'borderless_fullscreen': False,  # a window without a frame over the monitor (bbport_display)
                 'hdr': False, 'present_mode': 'Mailbox',
                 'fps_mode': 'uncap', 'frame_cap': '', 'draw_pipe': '', 'readbacks': '', 'low_vram': '', 'vram_warning': True,
@@ -417,7 +417,8 @@ def legacy_key(key):
 LEGACY_KEYS = {'online', 'online_server', 'online_webapi', 'online_npid', 'online_password', 'online_upnp',
                'online_relay', 'online_custom_servers', 'online_community', 'online_pool', 'supermedo_npid',
                'supermedo_pass', 'supermedo_user', 'supermedo_password', 'party_key', 'thd_online_id', 'thd_token',
-               'bridge_live_map', 'discord_status', 'discord_stats', 'check_updates', 'beta_channel'}
+               'bridge_live_map', 'discord_status', 'discord_stats', 'check_updates', 'beta_channel',
+               'player_name'}  # the PSN name: no PSN offline (the game says "Hunter")
 LEGACY_PREFIXES = ('bbsc_', 'yt_', 'online_', 'seamless_')
 
 UPSCALERS = [('dlss', ('DLSS (NVIDIA GeForce RTX)',)),
@@ -1011,8 +1012,6 @@ def game_environment(s, graphics=None):
     env['BB_MENU_PAD'] = str(s.get('menu_pad') or 'l3+r3')
     env['BB_EXIT_BACKUP'] = '1' if s.get('exit_backup', False) else '0'
     env['BB_VOICE_LANGUAGE'] = s['voice_language']
-    if str(s['player_name']).strip():
-        env['BB_USER_NAME'] = str(s['player_name']).strip()
     env['BB_FULLSCREEN'] = '1' if s['fullscreen'] else '0'
     if s['fullscreen'] and s.get('exclusive_fullscreen'):
         env['BB_WINDOW_MODE'] = 'fullscreen'  # gpu/shim/window.cpp: the display mode is the game's
@@ -2738,8 +2737,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         self.row(f, _('Text language', 'Язык текста'), self.choice(f, 'language', 'app', LANGUAGES))
         self.row(f, _('Voice language', 'Язык озвучки'), self.choice(f, 'voice_language', 'app', VOICE_LANGUAGES),
                  _('As in the game uses the original voice setting; other choices use available tracks.'))
-        self.row(f, _('Player name', 'Имя игрока'), self.ttk.Entry(f, textvariable=self.var('player_name', 'app'), width=30),
-                 _('Where the game shows the PSN name; empty: the default.', 'Где игра показывает имя PSN; пусто — по умолчанию.'))
         self.section(f, _('Starting the game and sound'))
         self.check(f, 'skip_intro', 'ini', _(*dict((k, t) for k, t, _o in EXTRAS)['skip_intro']))
         self.check(f, 'mute_unfocused', 'ini', _('Mute when the game is in the background',

@@ -32,7 +32,7 @@ QUERIES = [
     ('schärfe', {'sharpen', 'sharpness'}), ('schatten', {'effect_dynamic_shadows'}), ('lod', {'model_lod'}),
     ('hud', {'hud_position'}), ('preset', {'preset'}), ('textsprache', {'language'}),
     ('sprachausgabe', {'voice_language'}), ('japanisch', {'voice_language', 'language'}),
-    ('launcher sprache', {'ui_language'}), ('spielername', {'player_name'}), ('intro', {'skip_intro'}),
+    ('launcher sprache', {'ui_language'}), ('intro', {'skip_intro'}),
     ('stumm', {'mute_unfocused'}), ('verknüpfung', {'button:shortcut'}), ('steam', {'button:steam'}),
     ('dlc', {'dlc_dir'}), ('spielordner', {'game_dir'}), ('game folder', {'game_dir'}),
     ('spielstandordner', {'user_dir'}), ('backup', {'auto_backup', 'button:backup'}),
