@@ -141,11 +141,11 @@ herramienta `xwin`). Hacen falta unos 10 GB libres y, la primera vez, entre 30 y
 **2. El código, con sus submódulos:**
 
 ```bash
-git clone --recursive https://github.com/Future-Chocolate6122/lone-hunter.git
+git clone --recursive https://github.com/Future-Chocolate6122/Lone-Hunter.git
 ```
 
 ```bash
-cd lone-hunter
+cd Lone-Hunter
 ```
 
 **3. El paquete:**
