@@ -44,7 +44,6 @@ KO_OVERRIDES = {
     'An account with this email address exists already.': '이 이메일 주소로 만든 계정이 이미 있습니다.',
     'Sign-up is closed.': '현재 가입을 받지 않습니다.',
     'the sign-in failed': '로그인에 실패했습니다',
-    'the sign-in took too long; start it again': '로그인 시간이 초과되었습니다. 다시 시도하세요',
     'Level': '레벨',
     'Play Time': '플레이 시간',
     'Blood Echoes': '피의 유지',

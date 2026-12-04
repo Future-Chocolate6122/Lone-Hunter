@@ -871,12 +871,6 @@ def dlc_status(game_dir, dlc_dir, user_dir):
     return 'none', _('The Old Hunters: not found. Only needed if you own it; without it its areas stay closed.')
 
 
-SIGN_IN_TOO_LONG = 'the sign-in took too long; start it again'  # Korean only, kept out of _('...') for the translation test
-SHADNET_ERRORS = {3: 'The name or the email address is not valid.', 4: 'Too soon: try again in a minute.',
-                  11: 'This name is taken.', 12: 'This email provider is not allowed.',
-                  13: 'An account with this email address exists already.', 23: 'Sign-up is closed.'}
-
-
 def vulkan_verdict(env):
     """scripts/vulkan_check.py's answer for this PC: what the game's renderer needs, asked of the graphics
     driver, in a process of its own (a broken driver ends that one, not the launcher). A process the driver
