@@ -12,7 +12,7 @@ Rama: `claude/laughing-knuth-6n32m0`. Parte de bbport 1.9.8.6 (rama `windows`).
 | 4. Arranque | `run.py` sin servidores, sin `BB_ONLINE` y sin Seamless |
 | 5-6. Launcher e interfaz | Fuera las páginas Online y Seamless co-op, el inicio de sesión, la party, el relé, las actualizaciones, "Otras versiones", las descargas de FSR 4 y fsr4vk, los ajustes de Discord, los botones de Discord, foro y web, y la comprobación del reloj por HTTP. El asistente explica que todo es offline. La ayuda ya no tiene temas online y añade uno para archivos del paquete que falten. Los textos nuevos están en los 13 idiomas y se han quitado 479 traducciones huérfanas |
 | 7. Empaquetado e identidad | `package.sh` genera `lonehunter-windows.zip`: congela el launcher sin los módulos de red de Python, incluye siempre FSR 4 y fsr4vk verificados, y **`verify_package.py` se niega a crear el zip** si algún archivo de terceros no coincide con el manifiesto o si algún programa o librería importa red sin una justificación documentada. Nombre y versión de Lone Hunter, carpeta de ajustes propia (importa una vez la del original, sin los datos online), README y documentación |
-| 8. Verificación | `tests/test_no_network.py` (10 tests: pasan aquí y fallan con el original) y la batería completa de Python sin fallos nuevos respecto al original |
+| 8. Verificación | `tests/test_no_network.py` (15 tests; los 10 iniciales fallan con el original) y la batería completa de Python sin fallos nuevos respecto al original |
 
 ## Comprobado aquí (Linux, en la nube)
 
