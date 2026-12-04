@@ -97,16 +97,13 @@ def shape(rng):
     return rough.point(lambda v: 255 if v > 128 else 0).filter(ImageFilter.GaussianBlur(SCALE * 0.5))
 
 
-def gradient(colors, mask, rng, streak=0.35):
-    """A metal or liquid fill: dark at the edges, light along the strokes' upper left, with grain."""
+def gradient(colors, mask, rng):
+    """A metal or liquid fill: dark at the edges, light along the strokes' upper left, a fine grain."""
     size = mask.size
     inner = mask.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(SCALE * 5))
     sheen = Image.linear_gradient('L').rotate(-35, expand=False).resize(size)
     grain = Image.effect_noise(size, 40).filter(ImageFilter.GaussianBlur(1))
-    # dry-brush streaks: noise stretched along the stem
-    streaks = Image.effect_noise((size[0] // 10, size[1] // 240), 60).resize(size, Image.BICUBIC)
-    tone = ImageChops.add(ImageChops.multiply(inner, sheen), grain, 2, -20)
-    tone = Image.blend(tone, ImageChops.add(tone, streaks, 1, -128), streak)
+    tone = ImageChops.add(ImageChops.multiply(inner, sheen), grain, 2, -20)  # smooth: no brush streaks
     lut = []
     for v in range(256):
         p = v / 255 * (len(colors) - 1)
@@ -125,7 +122,7 @@ def make(out_dir, icons=False):
     rim = ImageChops.subtract(mask, mask.filter(ImageFilter.MinFilter(7 * SCALE // 2 * 2 + 1)))
     inner = ImageChops.subtract(mask, rim)
     bone = gradient(GOLD, mask, rng)
-    blood = gradient(BLOOD, inner, rng, streak=0.1)
+    blood = gradient(BLOOD, inner, rng)
     gold_rim = gradient(RIM_GOLD, rim, rng)
     finished = blood.copy()
     finished.alpha_composite(gold_rim)
@@ -137,7 +134,7 @@ def make(out_dir, icons=False):
     # Small sizes (the side bar, icons): the strokes thickened, else they vanish under 100 px.
     bold = mask.filter(ImageFilter.MaxFilter(13 * SCALE // 2 * 2 + 1))
     bold_rim = ImageChops.subtract(bold, bold.filter(ImageFilter.MinFilter(13 * SCALE // 2 * 2 + 1)))
-    compact = gradient(BLOOD, ImageChops.subtract(bold, bold_rim), rng, streak=0.1)
+    compact = gradient(BLOOD, ImageChops.subtract(bold, bold_rim), rng)
     compact.alpha_composite(gradient(RIM_GOLD, bold_rim, rng))
     small(compact).save(out_dir / 'emblem-small.png', optimize=True)
     if icons:
