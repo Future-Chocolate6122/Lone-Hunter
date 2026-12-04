@@ -35,7 +35,8 @@ Steps 3 to 5 are done by [`tools/security/review_binaries.py`](../tools/security
 | FSR 4 v07 model assets | FireBurn/Q2RTX, pinned commit | (data) | (data) | ✅ |
 | NVIDIA DLSS 310.9.16 runtime | NVIDIA/DLSS, tag v310.9.16 | NVIDIA, valid | none | ✅ |
 | DLSS bridge `bbport_dlss.dll` | Our source (`gpu/dlss_bridge`) | — | — | ⏳ needs MSVC |
-| MSYS2 CLANG64 libraries (SDL3, FFmpeg, libc++, …) | repo.msys2.org, **every package's signature checked** | MSYS2 packagers (certified by MSYS2's master keys) | checked per package build | ✅ |
+| MSYS2 CLANG64 libraries (SDL3, libc++, Zydis, xxHash, …) | repo.msys2.org, **every package's signature checked** | MSYS2 packagers (certified by MSYS2's master keys) | none | ✅ |
+| FFmpeg 9.1 (video and sound decoding) | **Built here** from FFmpeg's release tarball: MSYS2's signed source package, SHA-256 pinned, FFmpeg's release signature checked | (own build) | none: built **without network**, protocol `file` only | ✅ |
 | Windows Python 3.14.10 (the frozen launcher's runtime) | python.org, SHA-256 pinned | Python Software Foundation | the launcher is frozen **without** Python's network modules | ✅ |
 | PyInstaller, Pillow, pefile | PyPI wheels | — | build tools, plus Pillow's DLLs in the launcher | ✅ |
 
@@ -83,9 +84,33 @@ Windows, but each package is accepted only when its detached signature verifies 
 `pacman` checks it (`msys2_fetch.py`): the five master keys in `msys2-trusted` are the roots, a packager's key is
 valid when they certified it, and keys in `msys2-revoked` are refused. The compiler is LLVM 22 from nixpkgs (MSYS2's
 libc++ needs clang 21 or newer). The launcher is frozen by PyInstaller running in Wine with python.org's Windows
-Python, pinned by SHA-256, whose binaries are signed by the Python Software Foundation. `libcrypto` stays in the
-frozen launcher because `hashlib` uses it for SHA-256; `libssl`, `_ssl`, `_socket` and `select` do not.
-`verify_package.py` then checks every DLL that ends up in the package, the MSYS2 ones included.
+Python, pinned by SHA-256, whose binaries are signed by the Python Software Foundation. The launcher is frozen
+without `_socket`, `select`, `_ssl` and `_hashlib`, so it carries neither OpenSSL's `libssl` nor its `libcrypto`
+(`hashlib` uses Python's own SHA-256, SHA-1 and BLAKE2). Tk needs Tcl, whose DLL has a `socket` command of its own;
+the launcher hides that command when it starts (`hide_tcl_socket`). `verify_package.py` then checks every DLL that
+ends up in the package, the MSYS2 ones included: only Python's and Tcl's DLLs may import Winsock, for the reasons
+above, and the package is refused if any other file does.
+
+### FFmpeg: built without network
+
+MSYS2's FFmpeg is built with nearly every option: its network protocols and some forty external libraries. Shipped
+as it was, it brought about a hundred DLLs into the package, several of them network libraries that import Winsock
+(curl, GnuTLS, OpenSSL, libssh, libssh2, SRT, RTMP, GLib/GIO). The game only decodes its own local videos and sounds
+(H.264, HEVC, AAC), so Lone Hunter builds FFmpeg itself (`packaging/windows/cross/build_ffmpeg.sh`):
+
+- **Source checked twice** (`ffmpeg_source.py`): MSYS2's source package for the same FFmpeg, its signature checked
+  like the binary packages; inside it FFmpeg's unmodified release tarball, its SHA-256 pinned
+  (`1a4d394a…`, the same as in MSYS2's signed PKGBUILD) and its signature checked against FFmpeg's release
+  signing key (`FCF986EA15E6E293A5644F10B4322F04D67658D8`, in the repository and named in that PKGBUILD).
+- **Options:** `--disable-network`, no protocol but `file`, `--disable-autodetect` (no external library at all),
+  no encoder, muxer, device, filter or hardware acceleration. Every decoder, demuxer and parser built into FFmpeg
+  itself stays. LGPL 2.1 or later (`licenses/FFmpeg`: licence and exact options); the source tarball is published
+  beside the package.
+- **Result:** five DLLs (`avcodec`, `avformat`, `avutil`, `swresample`, `swscale`) that import only `KERNEL32`,
+  `bcrypt` (random numbers) and the C runtime. The package's DLLs from MSYS2 went from 109 to 11, and none of them
+  imports a network library.
+
+The video player still opens media with `protocol_whitelist=file` (`avplayer_source.cpp`): two independent layers.
 
 ### DLSS
 

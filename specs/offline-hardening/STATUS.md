@@ -16,14 +16,29 @@ Rama: `claude/laughing-knuth-6n32m0`. Parte de bbport 1.9.8.6 (rama `windows`).
 
 ## Comprobado aquí (Linux, en la nube)
 
-- Tests de Python: 884 aprobados. Los fallos restantes también fallan con el original en Linux (piden Windows), y además `test_probe`, que falla igual con el motor original en Linux.
-- Motor: compila en Linux y pasan sus tests de C (runtime, pad, semáforos, contenido, rebirth).
+- **Paquete de Windows completo, compilado en Linux** (`bash packaging/windows/cross/package.sh`):
+  `dist/lonehunter-windows.zip` (193 MB). `verify_package.py` lo acepta: todos los archivos de terceros coinciden con
+  el manifiesto y ningún programa ni DLL importa librerías de red, salvo las de Python y Tcl, con su motivo
+  documentado.
+- **Motor sin Winsock:** los cuatro `.exe` (bb-probe, bb-play y las dos utilidades de capacidades) no importan
+  ninguna librería de red. Boost.Asio (temporizadores del kernel) se ha sustituido por `steady_timer.h`, con test.
+- **FFmpeg propio sin red:** 5 DLL que solo importan `KERNEL32`, `bcrypt` y el runtime de C. Las DLL de MSYS2 en el
+  paquete pasan de 109 a 11 (SDL3, libc++, Zydis, xxHash, ...), sin curl, GnuTLS, OpenSSL, libssh, SRT ni RTMP.
+- **Launcher congelado** con el Python oficial de Windows bajo Wine: sin `_socket`, `select`, `_ssl` ni `_hashlib`
+  (sin OpenSSL), con el comando `socket` de Tcl oculto; pasan "no network module" y "actual windowed launcher
+  runtime".
+- Tests de Python: sin fallos nuevos respecto al original. Los que fallan también fallan con el original en Linux
+  (piden Windows), y `test_probe` agota su tiempo en este entorno igual que con el motor original.
+  `tests/test_no_network.py`: 15 tests.
+- Motor en Linux: compila y pasan sus tests de C (runtime, pad, semáforos, contenido, rebirth, temporizador).
 - `fsr4vk`: dos compilaciones en carpetas distintas dan el mismo SHA-256 (`c14c3120…`).
-- `verify_package.py`: acepta un paquete montado con los componentes reales y rechaza uno con una DLL que importa `ws2_32` o con restos de Seamless.
 
-## Pendiente (no se puede hacer en este entorno)
+## Pendiente
 
-1. **Compilar el paquete de Windows** (`build.sh` y `package.sh` en MSYS2 CLANG64). Hace falta Windows con MSYS2, o permitir en este entorno los repositorios de MSYS2 (`repo.msys2.org`, `mirror.msys2.org`) para intentar una compilación cruzada desde Linux.
-2. **Revisar las DLL de MSYS2** (SDL3, FFmpeg y dependencias) y el Python congelado: `verify_package.py` lo hace automáticamente al empaquetar. FFmpeg de MSYS2 lleva protocolos de red compilados; está permitido con justificación (el reproductor solo acepta `file`). Mejora recomendada: un FFmpeg propio sin red.
-3. **DLSS**: el puente `bbport_dlss.dll` solo compila con Visual Studio (MSVC). Sin él, el paquete no incluye DLSS; el resto funciona igual.
-4. **Prueba real en Windows**: arrancar el launcher y una partida con TCPView, Monitor de recursos o las reglas de firewall de `README-Windows.txt`, y confirmar que no hay ninguna conexión.
+1. **DLSS**: el puente `bbport_dlss.dll` enlaza la librería estática de NVIDIA, que necesita las librerías de MSVC y
+   del Windows SDK. Se pueden obtener aquí con `xwin`, pero eso exige **aceptar la licencia de Microsoft**, y esa
+   decisión es tuya. Sin el puente, el paquete no lleva DLSS; todo lo demás funciona igual.
+2. **Prueba real en Windows**: arrancar el launcher y una partida con TCPView, el Monitor de recursos o las reglas
+   de firewall de `README-Windows.txt`, y confirmar que no hay ninguna conexión.
+3. La compilación nativa en Windows (MSYS2) sigue usando el FFmpeg de MSYS2, que `verify_package.py` rechaza; la de
+   referencia es la de Linux.
