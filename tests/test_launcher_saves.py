@@ -617,7 +617,7 @@ class ImportWindowTests(unittest.TestCase):
 
 
 class LoadSaveTests(unittest.TestCase):
-    """The setup guide's saves step: saves of another version found, "Do you want to load them?", Load them
+    """The setup guide's saves step: saves of another version found, "Do you want to import them?", Import
     (bbport_setup.SetupMixin.load_save): no further dialog, this port's own backed up first."""
 
     def setUp(self):

@@ -435,7 +435,7 @@ class SetupGuideTests(unittest.TestCase):
         self.body = tkinter.Frame(root)
 
     def test_found_saves_are_one_question_and_one_button(self):
-        """No "Where do you come from?": the saves step says what it found and asks once; Load them loads it."""
+        """No "Where do you come from?": the saves step says what it found and asks once; Import imports it."""
         import inspect
         import bbport_setup
         found = types.SimpleNamespace(source='shadPS4', when=lambda: 'yesterday')
@@ -446,10 +446,10 @@ class SetupGuideTests(unittest.TestCase):
         self.app.load_save = mock.Mock(return_value=('ok', 'Saves imported.'))
         self.guide.step_carry(self.body)
         shown = ' '.join(texts(self.body))
-        self.assertIn('were found on this PC: shadPS4 (Hunter, last played yesterday). Do you want to load them?',
+        self.assertIn('were found on this PC: shadPS4 (Hunter, last played yesterday). Do you want to import them?',
                       shown)
         button, = [w for w in widgets(self.body) if w.winfo_class() == 'TButton']
-        self.assertEqual(str(button.cget('text')), 'Load them')
+        self.assertEqual(str(button.cget('text')), 'Import')
         button.invoke()
         self.app.load_save.assert_called_once_with(found)
         self.assertIn('Saves imported.', ' '.join(texts(self.body)))

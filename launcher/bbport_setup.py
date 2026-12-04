@@ -2814,12 +2814,12 @@ class SetupGuide:
             self.heading(found, _('Saves found'))
             here = app.save_target()
             question = _('Saves from another version were found on this PC: {} ({}, last played {}). Do you want '
-                         'to load them?').format(save.source, app.describe_save(save), save.when())
+                         'to import them?').format(save.source, app.describe_save(save), save.when())
             if saves.is_save_folder(here):
                 question += ' ' + _('Your current saves are backed up first.')
             tk.Label(found, text=question, bg=theme.CARD, fg=theme.TEXT_SOFT, font=(theme.BODY, 10),
                      justify='left', wraplength=px(660)).pack(anchor='w')
-            button = ttk.Button(found, text=_('Load them'), style='Card.TButton')
+            button = ttk.Button(found, text=_('Import'), style='Card.TButton')
 
             def load():
                 state, text = app.load_save(save)

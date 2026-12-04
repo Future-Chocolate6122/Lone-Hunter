@@ -1144,9 +1144,18 @@ void FpsCounter() {
         ImGui::PopStyleColor();
         ImGui::SameLine(0.0f, model_gap);
         const int out = s.output_res;
-        ImGui::TextDisabled("|  %ux%u", output_width ? output_width : u32(BbSettings::OutputWidths[out]),
-                            output_height ? output_height : u32(BbSettings::OutputHeights[out]));
+        const u32 out_w = output_width ? output_width : u32(BbSettings::OutputWidths[out]);
+        const u32 out_h = output_height ? output_height : u32(BbSettings::OutputHeights[out]);
         const int active_upscaler = s.ActiveUpscaler();
+        // The scene's render resolution (what the upscaler gets) and the output: "1708x960 -> 2560x1440". Only the
+        // output resolution was shown, which read as the resolution the game renders at.
+        const int render_w = s.active_render_width.load(), render_h = s.active_render_height.load();
+        if (UpscalerLabel(active_upscaler)[0] != '\0' && render_w > 0 && render_h > 0 &&
+            (u32(render_w) != out_w || u32(render_h) != out_h)) {
+            ImGui::TextDisabled("|  %dx%d -> %ux%u", render_w, render_h, out_w, out_h);
+        } else {
+            ImGui::TextDisabled("|  %ux%u", out_w, out_h);
+        }
         if (UpscalerLabel(active_upscaler)[0] != '\0') {
             ImGui::SameLine(0.0f, 6.0f * base_scale);
             ImGui::TextColored(PlainCounter() ? PlainValue : UpscalerColor(active_upscaler), "%s",

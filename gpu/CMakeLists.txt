@@ -318,6 +318,10 @@ if (WIN32)
     add_executable(bb-play WIN32 ../packaging/windows/play.c ../packaging/windows/play.rc)
     target_compile_options(bb-play PRIVATE -municode)
     target_link_options(bb-play PRIVATE -municode)
+    # The icon is compiled into the programs: a changed bloodborne.ico rebuilds them (the .rc's ICON line is not a
+    # dependency CMake sees, so an incremental build kept the old icon).
+    set_source_files_properties(../packaging/windows/bb-probe.rc ../packaging/windows/bb-gpu-capabilities.rc
+        ../packaging/windows/play.rc PROPERTIES OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/../launcher/bloodborne.ico")
 endif()
 
 # Explicit test targets; neither launches the game nor needs a Vulkan device.

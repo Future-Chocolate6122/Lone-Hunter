@@ -375,9 +375,8 @@ GUIDE_KEYS = [
     'Goal "Quiet": no frame generation, the graphics card rests.',
     'based on bbport',
     'Saves found',
-    'Saves from another version were found on this PC: {} ({}, last played {}). Do you want to load them?',
+    'Saves from another version were found on this PC: {} ({}, last played {}). Do you want to import them?',
     'Your current saves are backed up first.',
-    'Load them',
 ]
 GUIDE_TEXTS = {
     'ru': [
@@ -396,9 +395,8 @@ GUIDE_TEXTS = {
         'Цель «Тишина»: без генерации кадров, видеокарта отдыхает.',
         'на основе bbport',
         'Найдены сохранения',
-        'На этом ПК найдены сохранения другой версии: {} ({}, последняя игра {}). Загрузить их?',
+        'На этом ПК найдены сохранения другой версии: {} ({}, последняя игра {}). Импортировать их?',
         'Текущие сохранения сначала будут скопированы в резервную копию.',
-        'Загрузить',
     ],
     'ar': [
         '720p عند 60 FPS بأقل قدر من التفاصيل: تعمل بطاقة الرسوميات بأقل جهد ممكن، فتبقى أبرد وأهدأ (الحواسيب المحمولة).',
@@ -416,9 +414,8 @@ GUIDE_TEXTS = {
         'هدف "هادئ": بلا توليد إطارات، تستريح بطاقة الرسوميات.',
         'مبني على bbport',
         'عُثر على حفظ',
-        'عُثر على حفظ من إصدار آخر على هذا الحاسوب: {} ({}، آخر لعب {}). هل تريد تحميله؟',
+        'عُثر على حفظ من إصدار آخر على هذا الحاسوب: {} ({}، آخر لعب {}). هل تريد استيراده؟',
         'يُنسخ حفظك الحالي احتياطيًا أولًا.',
-        'تحميله',
     ],
     'es': [
         '720p a 60 FPS con el mínimo detalle: la tarjeta gráfica trabaja lo menos posible, se calienta menos y hace menos ruido (portátiles).',
@@ -436,9 +433,8 @@ GUIDE_TEXTS = {
         'Objetivo «Silencioso»: sin generación de fotogramas, la tarjeta gráfica descansa.',
         'basado en bbport',
         'Partidas encontradas',
-        'Se han detectado partidas guardadas de otra versión en este PC: {} ({}, jugadas por última vez {}). ¿Quieres cargarlas?',
+        'Se han detectado partidas guardadas de otra versión en este PC: {} ({}, jugadas por última vez {}). ¿Quieres importarlas?',
         'Antes se hace una copia de seguridad de tus partidas actuales.',
-        'Cargarlas',
     ],
     'pt': [
         '720p a 60 FPS com o mínimo de detalhes: a placa de vídeo trabalha o menos possível, esquenta menos e faz menos ruído (notebooks).',
@@ -456,9 +452,8 @@ GUIDE_TEXTS = {
         'Objetivo "Silencioso": sem geração de quadros, a placa de vídeo descansa.',
         'baseado no bbport',
         'Saves encontrados',
-        'Foram detectados saves de outra versão neste PC: {} ({}, jogados pela última vez {}). Quer carregá-los?',
+        'Foram detectados saves de outra versão neste PC: {} ({}, jogados pela última vez {}). Quer importá-los?',
         'Antes é feita uma cópia de segurança dos seus saves atuais.',
-        'Carregar',
     ],
     'fr': [
         '720p à 60 FPS avec le moins de détails : la carte graphique travaille le moins possible, chauffe moins et fait moins de bruit (portables).',
@@ -476,9 +471,8 @@ GUIDE_TEXTS = {
         'Objectif « Silencieux » : pas de génération d’images, la carte graphique se repose.',
         'basé sur bbport',
         'Sauvegardes trouvées',
-        'Des sauvegardes d’une autre version ont été trouvées sur ce PC : {} ({}, dernière partie {}). Voulez-vous les charger ?',
+        'Des sauvegardes d’une autre version ont été trouvées sur ce PC : {} ({}, dernière partie {}). Voulez-vous les importer ?',
         'Vos sauvegardes actuelles sont d’abord mises de côté.',
-        'Les charger',
     ],
     'de': [
         '720p bei 60 FPS mit den wenigsten Details: Die Grafikkarte arbeitet so wenig wie möglich, bleibt kühler und leiser (Laptops).',
@@ -496,9 +490,8 @@ GUIDE_TEXTS = {
         'Ziel „Leise“: keine Frame Generation, die Grafikkarte ruht sich aus.',
         'basiert auf bbport',
         'Spielstände gefunden',
-        'Auf diesem PC wurden Spielstände einer anderen Version gefunden: {} ({}, zuletzt gespielt {}). Möchtest du sie laden?',
+        'Auf diesem PC wurden Spielstände einer anderen Version gefunden: {} ({}, zuletzt gespielt {}). Möchtest du sie importieren?',
         'Deine aktuellen Spielstände werden vorher gesichert.',
-        'Laden',
     ],
     'it': [
         '720p a 60 FPS con il minimo dettaglio: la scheda grafica lavora il meno possibile, scalda meno e fa meno rumore (portatili).',
@@ -516,9 +509,8 @@ GUIDE_TEXTS = {
         'Obiettivo «Silenzioso»: niente generazione di fotogrammi, la scheda grafica riposa.',
         'basato su bbport',
         'Salvataggi trovati',
-        'Su questo PC sono stati trovati salvataggi di un’altra versione: {} ({}, ultima partita {}). Vuoi caricarli?',
+        'Su questo PC sono stati trovati salvataggi di un’altra versione: {} ({}, ultima partita {}). Vuoi importarli?',
         'Prima viene fatto un backup dei salvataggi attuali.',
-        'Caricali',
     ],
     'pl': [
         '720p przy 60 FPS z najmniejszą liczbą szczegółów: karta graficzna pracuje jak najmniej, jest chłodniejsza i cichsza (laptopy).',
@@ -536,9 +528,8 @@ GUIDE_TEXTS = {
         'Cel „Cichy”: bez generowania klatek, karta graficzna odpoczywa.',
         'oparty na bbport',
         'Znaleziono zapisy',
-        'Na tym PC znaleziono zapisy z innej wersji: {} ({}, ostatnio grane {}). Wczytać je?',
+        'Na tym PC znaleziono zapisy z innej wersji: {} ({}, ostatnio grane {}). Zaimportować je?',
         'Twoje obecne zapisy najpierw trafią do kopii zapasowej.',
-        'Wczytaj',
     ],
     'tr': [
         'En az ayrıntıyla 60 FPS’de 720p: ekran kartı olabildiğince az çalışır, daha serin ve sessiz kalır (dizüstüler).',
@@ -556,9 +547,8 @@ GUIDE_TEXTS = {
         'Hedef "Sessiz": kare oluşturma yok, ekran kartı dinlenir.',
         'bbport tabanlı',
         'Kayıtlar bulundu',
-        'Bu bilgisayarda başka bir sürümün kayıtları bulundu: {} ({}, son oynanma {}). Yüklemek ister misiniz?',
+        'Bu bilgisayarda başka bir sürümün kayıtları bulundu: {} ({}, son oynanma {}). İçe aktarmak ister misiniz?',
         'Mevcut kayıtlarınız önce yedeklenir.',
-        'Yükle',
     ],
     'zh': [
         '720p、60 FPS、最低细节：显卡尽量少工作，更凉爽、更安静（笔记本）。',
@@ -576,9 +566,8 @@ GUIDE_TEXTS = {
         '目标“安静”：不使用帧生成，让显卡休息。',
         '基于 bbport',
         '找到存档',
-        '在此电脑上找到了其他版本的存档：{}（{}，上次游玩 {}）。要加载它们吗？',
+        '在此电脑上找到了其他版本的存档：{}（{}，上次游玩 {}）。要导入它们吗？',
         '当前存档会先备份。',
-        '加载',
     ],
     'ja': [
         '720p・60 FPS・最小限のディテール：グラフィックカードの負荷を最小にし、温度と騒音を抑えます（ノート PC）。',
@@ -596,9 +585,8 @@ GUIDE_TEXTS = {
         '目標「静音」：フレーム生成なし、グラフィックカードを休ませます。',
         'bbport ベース',
         'セーブデータが見つかりました',
-        'この PC で別バージョンのセーブデータが見つかりました：{}（{}、最終プレイ {}）。読み込みますか？',
+        'この PC で別バージョンのセーブデータが見つかりました：{}（{}、最終プレイ {}）。インポートしますか？',
         '現在のセーブデータは先にバックアップされます。',
-        '読み込む',
     ],
     'ko': [
         '720p 60 FPS, 최소 디테일: 그래픽 카드가 최대한 적게 일해 더 시원하고 조용합니다(노트북).',
@@ -616,9 +604,8 @@ GUIDE_TEXTS = {
         '목표 "저소음": 프레임 생성 없음, 그래픽 카드가 쉽니다.',
         'bbport 기반',
         '세이브를 찾았습니다',
-        '이 PC에서 다른 버전의 세이브를 찾았습니다: {} ({}, 마지막 플레이 {}). 불러올까요?',
+        '이 PC에서 다른 버전의 세이브를 찾았습니다: {} ({}, 마지막 플레이 {}). 가져올까요?',
         '현재 세이브는 먼저 백업됩니다.',
-        '불러오기',
     ],
 }
 
