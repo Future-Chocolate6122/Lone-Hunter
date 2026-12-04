@@ -806,10 +806,17 @@ def profile(rating, res, output, current=None, goal='smooth'):
     else:
         add('ini', 'object_motion', picture >= 4 and not four_gb,
             'Object motion vectors cost about 5–10% FPS: on from "Recommended".')
+    # Frame generation: the goal sets it, as the setup guide does. Smooth and Balanced: on where the card has room
+    # for it (rating.frame_gen: DLSS on an RTX 40/50, else FSR 3.1), at most 120 FPS on screen with it (the engine's
+    # cap); a Radeon's ML frame generation chosen by hand stays. Quiet: off.
     frame_gen_ok = level >= 4 and (g.frame_gen or g.vram >= 12)
     if goal == 'quiet':
         add('ini', 'frame_gen', 'off', 'Goal "Quiet": no frame generation, the graphics card rests.')
-    elif current.get('frame_gen', 'off') != 'off' and not frame_gen_ok:
+    elif frame_gen_ok and rating.frame_gen:
+        kept = current.get('frame_gen') in ('fsr401', 'fsr402') and g.vendor == 'amd'
+        add('ini', 'frame_gen', current['frame_gen'] if kept else rating.frame_gen,
+            'Goals "Smooth" and "Balanced": frame generation on, at most 120 FPS on screen.')
+    else:
         add('ini', 'frame_gen', 'off', 'Frame generation needs about 60 base FPS and 12–16 GB of video memory.')
     return out
 

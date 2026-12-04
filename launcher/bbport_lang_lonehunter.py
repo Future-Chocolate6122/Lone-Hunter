@@ -387,6 +387,10 @@ GUIDE_KEYS = [
     'Settings for this graphics card: {} again.',
     'For now the settings of "{}". Every setting can be changed later in the launcher, on Picture & performance.',
     'Show where your copy of the game is: usually the img0 folder, the one with eboot.bin.',
+    'Goals "Smooth" and "Balanced": frame generation on, at most 120 FPS on screen.',
+    'Upscaler, render resolution, output, frame rate, effects and frame generation are on Picture & performance, with fullscreen and HDR.',
+    'FSR 4.1 (experimental)',
+    'Your graphics card is not rated yet: the settings as they are, to change by hand.',
 ]
 GUIDE_TEXTS = {
     'ru': [
@@ -417,6 +421,10 @@ GUIDE_TEXTS = {
         'Настройки для этой видеокарты: снова {}.',
         'Пока настройки цели «{}». Любую настройку можно изменить позже в лаунчере, на странице «Изображение и FPS».',
         'Укажите, где лежит ваша копия игры: обычно это папка img0, в которой находится eboot.bin.',
+        'Цели «Плавность» и «Баланс»: генерация кадров включена, не больше 120 FPS на экране.',
+        'Апскейлер, разрешение рендеринга, вывод, частота кадров, эффекты и генерация кадров — на странице «Изображение и FPS», вместе с полноэкранным режимом и HDR.',
+        'FSR 4.1 (экспериментально)',
+        'Видеокарта ещё не оценена: настройки как есть, их можно изменить вручную.',
     ],
     'ar': [
         '720p عند 60 FPS بأقل قدر من التفاصيل: تعمل بطاقة الرسوميات بأقل جهد ممكن، فتبقى أبرد وأهدأ (الحواسيب المحمولة).',
@@ -446,6 +454,10 @@ GUIDE_TEXTS = {
         'إعدادات بطاقة الرسوميات هذه: {} مجددًا.',
         'حاليًا إعدادات "{}". يمكن تغيير أي إعداد لاحقًا في المشغّل، في صفحة الصورة والأداء.',
         'حدّد مكان نسختك من اللعبة: عادةً مجلد img0، وهو الذي يحتوي على eboot.bin.',
+        'هدفا "سلس" و"متوازن": توليد الإطارات مفعّل، 120 FPS على الشاشة كحد أقصى.',
+        'رافع الدقة ودقة الرسم والإخراج ومعدل الإطارات والمؤثرات وتوليد الإطارات في صفحة الصورة والأداء، مع ملء الشاشة وHDR.',
+        'FSR 4.1 (تجريبي)',
+        'لم تُقيَّم بطاقة الرسوميات بعد: الإعدادات كما هي، لتغييرها يدويًا.',
     ],
     'es': [
         '720p a 60 FPS con el mínimo detalle: la tarjeta gráfica trabaja lo menos posible, se calienta menos y hace menos ruido (portátiles).',
@@ -475,6 +487,10 @@ GUIDE_TEXTS = {
         'Ajustes para esta tarjeta gráfica: de nuevo {}.',
         'Por ahora, los ajustes de «{}». Puedes cambiar cualquier ajuste más adelante en el lanzador, en Imagen y rendimiento.',
         'Indica dónde está tu copia del juego: normalmente la carpeta img0, la que contiene eboot.bin.',
+        'Objetivos «Fluido» y «Equilibrado»: generación de fotogramas activada, como máximo 120 FPS en pantalla.',
+        'El escalador, la resolución de renderizado y de salida, los FPS, los efectos y la generación de fotogramas están en Imagen y rendimiento, junto con la pantalla completa y el HDR.',
+        'FSR 4.1 (experimental)',
+        'Tu tarjeta gráfica aún no está valorada: los ajustes tal como están, para cambiarlos a mano.',
     ],
     'pt': [
         '720p a 60 FPS com o mínimo de detalhes: a placa de vídeo trabalha o menos possível, esquenta menos e faz menos ruído (notebooks).',
@@ -504,6 +520,10 @@ GUIDE_TEXTS = {
         'Ajustes para esta placa de vídeo: {} de novo.',
         'Por enquanto, os ajustes de "{}". Qualquer ajuste pode ser alterado depois no launcher, em Imagem e desempenho.',
         'Indique onde está a sua cópia do jogo: normalmente a pasta img0, a que contém o eboot.bin.',
+        'Objetivos "Fluido" e "Equilibrado": geração de quadros ativada, no máximo 120 FPS na tela.',
+        'Upscaler, resolução de renderização e de saída, FPS, efeitos e geração de quadros estão em Imagem e desempenho, com tela cheia e HDR.',
+        'FSR 4.1 (experimental)',
+        'Sua placa de vídeo ainda não foi avaliada: os ajustes como estão, para alterar à mão.',
     ],
     'fr': [
         '720p à 60 FPS avec le moins de détails : la carte graphique travaille le moins possible, chauffe moins et fait moins de bruit (portables).',
@@ -533,6 +553,10 @@ GUIDE_TEXTS = {
         'Réglages pour cette carte graphique : de nouveau {}.',
         'Pour l’instant, les réglages de « {} ». Chaque réglage peut être modifié plus tard dans le lanceur, dans Image et performances.',
         'Indiquez où se trouve votre copie du jeu : en général le dossier img0, celui qui contient eboot.bin.',
+        'Objectifs « Fluide » et « Équilibré » : génération d’images activée, 120 FPS au plus à l’écran.',
+        'La mise à l’échelle, la définition de rendu et de sortie, les FPS, les effets et la génération d’images sont dans Image et performances, avec le plein écran et le HDR.',
+        'FSR 4.1 (expérimental)',
+        'Votre carte graphique n’est pas encore évaluée : les réglages tels quels, à modifier à la main.',
     ],
     'de': [
         '720p bei 60 FPS mit den wenigsten Details: Die Grafikkarte arbeitet so wenig wie möglich, bleibt kühler und leiser (Laptops).',
@@ -562,6 +586,10 @@ GUIDE_TEXTS = {
         'Einstellungen für diese Grafikkarte: wieder {}.',
         'Vorerst die Einstellungen von „{}“. Jede Einstellung lässt sich später im Launcher unter Bild & Leistung ändern.',
         'Gib an, wo deine Kopie des Spiels liegt: meist der Ordner img0, der mit der eboot.bin.',
+        'Ziele „Flüssig“ und „Ausgewogen“: Frame Generation an, höchstens 120 FPS auf dem Bildschirm.',
+        'Upscaler, Render- und Ausgabeauflösung, Bildrate, Effekte und Frame Generation sind unter Bild & Leistung, mit Vollbild und HDR.',
+        'FSR 4.1 (experimentell)',
+        'Deine Grafikkarte ist noch nicht bewertet: die Einstellungen wie sie sind, von Hand zu ändern.',
     ],
     'it': [
         '720p a 60 FPS con il minimo dettaglio: la scheda grafica lavora il meno possibile, scalda meno e fa meno rumore (portatili).',
@@ -591,6 +619,10 @@ GUIDE_TEXTS = {
         'Impostazioni per questa scheda grafica: di nuovo {}.',
         'Per ora le impostazioni di «{}». Ogni impostazione si può cambiare più avanti nel launcher, in Immagine e prestazioni.',
         'Indica dove si trova la tua copia del gioco: di solito la cartella img0, quella con eboot.bin.',
+        'Obiettivi «Fluido» e «Bilanciato»: generazione di fotogrammi attiva, al massimo 120 FPS sullo schermo.',
+        'Upscaler, risoluzione di rendering e di uscita, FPS, effetti e generazione di fotogrammi sono in Immagine e prestazioni, con schermo intero e HDR.',
+        'FSR 4.1 (sperimentale)',
+        'La tua scheda grafica non è ancora valutata: le impostazioni così come sono, da cambiare a mano.',
     ],
     'pl': [
         '720p przy 60 FPS z najmniejszą liczbą szczegółów: karta graficzna pracuje jak najmniej, jest chłodniejsza i cichsza (laptopy).',
@@ -620,6 +652,10 @@ GUIDE_TEXTS = {
         'Ustawienia dla tej karty graficznej: znów {}.',
         'Na razie ustawienia „{}”. Każde ustawienie można później zmienić w launcherze, w zakładce Obraz i wydajność.',
         'Wskaż, gdzie jest twoja kopia gry: zwykle folder img0, ten z plikiem eboot.bin.',
+        'Cele „Płynny” i „Wyważony”: generowanie klatek włączone, najwyżej 120 FPS na ekranie.',
+        'Skalowanie, rozdzielczość renderowania i wyjściowa, FPS, efekty i generowanie klatek są w zakładce Obraz i wydajność, razem z pełnym ekranem i HDR.',
+        'FSR 4.1 (eksperymentalne)',
+        'Twoja karta graficzna nie jest jeszcze oceniona: ustawienia takie, jakie są, do zmiany ręcznej.',
     ],
     'tr': [
         'En az ayrıntıyla 60 FPS’de 720p: ekran kartı olabildiğince az çalışır, daha serin ve sessiz kalır (dizüstüler).',
@@ -649,6 +685,10 @@ GUIDE_TEXTS = {
         'Bu ekran kartı için ayarlar: yeniden {}.',
         'Şimdilik "{}" ayarları. Her ayar daha sonra başlatıcıda, Görüntü ve performans bölümünde değiştirilebilir.',
         'Oyun kopyanızın nerede olduğunu gösterin: genellikle eboot.bin dosyasının bulunduğu img0 klasörü.',
+        '"Akıcı" ve "Dengeli" hedefleri: kare oluşturma açık, ekranda en fazla 120 FPS.',
+        'Ölçekleyici, işleme ve çıkış çözünürlüğü, FPS, efektler ve kare oluşturma; tam ekran ve HDR ile birlikte Görüntü ve performans bölümünde.',
+        'FSR 4.1 (deneysel)',
+        'Ekran kartınız henüz değerlendirilmedi: ayarlar olduğu gibi, elle değiştirmek için.',
     ],
     'zh': [
         '720p、60 FPS、最低细节：显卡尽量少工作，更凉爽、更安静（笔记本）。',
@@ -678,6 +718,10 @@ GUIDE_TEXTS = {
         '此显卡的设置：重新使用 {}。',
         '暂时使用“{}”的设置。之后可以在启动器的“画面与性能”中更改任何设置。',
         '指定你的游戏副本所在位置：通常是包含 eboot.bin 的 img0 文件夹。',
+        '目标“流畅”和“均衡”：开启帧生成，屏幕上最多 120 FPS。',
+        '超分辨率、渲染与输出分辨率、帧率、效果和帧生成都在“画面与性能”中，全屏和 HDR 也在那里。',
+        'FSR 4.1（实验性）',
+        '尚未评估你的显卡：设置保持原样，可手动更改。',
     ],
     'ja': [
         '720p・60 FPS・最小限のディテール：グラフィックカードの負荷を最小にし、温度と騒音を抑えます（ノート PC）。',
@@ -707,6 +751,10 @@ GUIDE_TEXTS = {
         'このグラフィックカード用の設定：再び {}。',
         'ひとまず「{}」の設定です。どの設定も後でランチャーの「画質とパフォーマンス」で変更できます。',
         'ゲームのコピーの場所を指定してください：通常は eboot.bin がある img0 フォルダーです。',
+        '目標「なめらか」と「バランス」：フレーム生成オン、画面上は最大 120 FPS。',
+        'アップスケーラー、レンダリング解像度と出力解像度、フレームレート、エフェクト、フレーム生成は、フルスクリーンや HDR とともに「画質とパフォーマンス」にあります。',
+        'FSR 4.1（実験的）',
+        'グラフィックカードはまだ評価されていません：現在の設定を手動で変更できます。',
     ],
     'ko': [
         '720p 60 FPS, 최소 디테일: 그래픽 카드가 최대한 적게 일해 더 시원하고 조용합니다(노트북).',
@@ -736,6 +784,10 @@ GUIDE_TEXTS = {
         '이 그래픽 카드용 설정: 다시 {}.',
         '우선 "{}"의 설정을 씁니다. 모든 설정은 나중에 런처의 화질 및 성능에서 바꿀 수 있습니다.',
         '게임 사본이 있는 위치를 지정하세요: 보통 eboot.bin이 들어 있는 img0 폴더입니다.',
+        '목표 "부드러움"과 "균형": 프레임 생성 켬, 화면에 최대 120 FPS.',
+        '업스케일러, 렌더링 및 출력 해상도, 프레임 레이트, 효과, 프레임 생성은 전체 화면 및 HDR과 함께 화질 및 성능에 있습니다.',
+        'FSR 4.1 (실험적)',
+        '그래픽 카드가 아직 평가되지 않았습니다: 현재 설정을 직접 바꿀 수 있습니다.',
     ],
 }
 

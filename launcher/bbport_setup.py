@@ -581,11 +581,18 @@ class SetupMixin:
             for child in body.winfo_children():
                 child.destroy()
             chosen = self.recommended()
-            if not chosen:
-                tk.Label(body, text=_('Checking your PC…'), bg=theme.CARD, fg=theme.MUTED,
-                         font=(theme.BODY, 10)).pack(anchor='w')
-                return
-            res, output, entries = chosen
+            now = self.current_settings()
+            if chosen:
+                res, output, entries = chosen
+            else:  # no rating yet (the card not detected or chosen): the settings to change by hand
+                res, output = '1080p', now.get('output_res') or '1920x1080'
+                entries = [('app' if key in ('fps_mode', 'frame_cap') else 'ini', key, now.get(key), '')
+                           for key in ('output_res', 'upscaler', 'preset', 'fps_mode', 'frame_cap', 'effect_game_aa',
+                                       'effect_ssao', 'effect_dynamic_shadows', 'model_lod', 'object_motion')]
+            # Every setting All graphics no longer has is in the table, recommended or not.
+            listed = {key for _store, key, _value, _why in entries}
+            entries = entries + [('ini', key, now.get(key), '') for key in ('effect_ssr', 'frame_gen')
+                                 if key not in listed]
             diff = {key for key, *_rest in self.differences()}
             head = tk.Frame(body, bg=theme.CARD)
             head.pack(fill='x')
@@ -600,7 +607,9 @@ class SetupMixin:
                                   '{} ({}). Chromatic aberration, depth of field, motion blur and sharpening are '
                                   'taste and stay as you set them; only with FSR 4, which sharpens by itself, '
                                   'sharpening goes off.').format(output.replace('x', ' × '),
-                                                                 _(hardware.LEVELS[self.rating.levels[res]])),
+                                                                 _(hardware.LEVELS[self.rating.levels[res]]))
+                     if chosen else _('Your graphics card is not rated yet: the settings as they are, to change by '
+                                      'hand.'),
                      bg=theme.CARD, fg=theme.MUTED, font=(theme.BODY, 9), justify='left',
                      wraplength=px(700)).pack(anchor='w', pady=(px(4), px(8)))
             grid = tk.Frame(body, bg=theme.CARD)
@@ -629,7 +638,9 @@ class SetupMixin:
                 tk.Label(grid, text=('›  ' if differs else '') + shown, bg=theme.CARD,
                          fg=theme.TEXT_STRONG if differs else theme.TEXT, font=(theme.BODY_SEMI if differs else theme.BODY, 9),
                          anchor='w', justify='left', wraplength=px(230)).grid(row=row + 1, column=2, sticky='w')
-                tk.Label(grid, text=_(why), bg=theme.CARD, fg=theme.MUTED, font=(theme.BODY, 8), anchor='w',
+                note = ' '.join(part for part in (_(why) if why else '',
+                                                  _(*L.LOD_WARNING) if key == 'model_lod' else '') if part)
+                tk.Label(grid, text=note, bg=theme.CARD, fg=theme.MUTED, font=(theme.BODY, 8), anchor='w',
                          justify='left', wraplength=px(680)).grid(row=row + 2, column=0, columnspan=3, sticky='w',
                                                                   pady=(px(1), 0))
             buttons = tk.Frame(body, bg=theme.CARD)
@@ -1992,6 +2003,24 @@ class SetupMixin:
                 self.profile_view.redraw(force=True)
                 details.configure(text=_('Hide the settings'))
         self.reveal_profile = lambda: None if self.profile_view.winfo_manager() else toggle_details()  # "Custom"
+        # Found by the search (they were on All graphics): the table's settings, unfolded by the jump.
+        table, reveal = self.profile_view, self.reveal_profile
+        self.index_entry(table, _('Output resolution'), '', 'output_res', reveal=reveal)
+        self.index_entry(table, _('Upscaler', 'Апскейлер'), '', 'upscaler',
+                         reveal=reveal)
+        self.index_entry(table, _('Render resolution'), '', 'preset', reveal=reveal)
+        self.index_entry(table, _('Frame rate', 'Частота кадров'), '', 'fps_mode',
+                         reveal=reveal)
+        self.index_entry(table, _('Frame cap (unlocked mode)'), '', 'frame_cap',
+                         reveal=reveal)
+        self.index_entry(table, _('Model detail (LOD)'), '', 'model_lod',
+                         reveal=reveal)
+        self.index_entry(table, _('Object motion vectors'), '', 'object_motion',
+                         reveal=reveal)
+        self.index_entry(table, _('Frame generation'), '', 'frame_gen', reveal=reveal)
+        for key, title, _on in L.EFFECTS:
+            if key not in L.TASTE_EFFECTS:
+                self.index_entry(table, _(*title), '', key, reveal=reveal)
         self.index_entry(self.profile_view, _('Adjust them automatically when the hardware changes'),
                          _('Show the settings one by one'), 'auto_graphics', reveal=self.reveal_profile)
         details.configure(command=toggle_details)
@@ -2036,6 +2065,7 @@ class SetupMixin:
                            ('effect_ssao', 'ini'), ('effect_dynamic_shadows', 'ini'), ('object_motion', 'ini')):
             self.var(key, store).trace_add('write', lambda *_a: self.root.after_idle(draw))
 
+        self.frame_generation_section(f)  # both views: here, not on All graphics
         self.section(f, _('Screen'))
         self.check(f, 'fullscreen', 'app', _('Fullscreen', 'Полноэкранный режим'),
                    _('Recommended: the game gets the display to itself (smoother, and 4K downsampling works).'))

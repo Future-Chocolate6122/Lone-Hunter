@@ -345,6 +345,10 @@ READOUTS = [('show_fps', ('FPS',)), ('show_frame_times', ('Frame time',)), ('sho
 COUNTER_COLORS = [('1', ('Colour-coded (green, orange, red)',)), ('0', ('Plain (grey)',))]
 # Effects that are taste, not performance: on Picture & performance (the others on All graphics).
 TASTE_EFFECTS = ('effect_chromatic_aberration', 'effect_dof', 'effect_motion_blur')
+# Beside model detail (the settings table on Picture & performance).
+LOD_WARNING = ('A game patch (game version 1.09). "Highest" can break armor and capes: parts go missing or look wrong.',
+               'Патч игры (версия 1.09). «Максимальная» может ломать броню и плащи: части пропадают или '
+               'выглядят неправильно.')
 INI_FLAGS = {'sharpen', 'object_motion', 'object_motion_cache', 'fsr_compatibility_options', 'show_fps', 'mute_unfocused', 'frame_gen_fit_display',
              'sharp_ui', *(key for key, _t in READOUTS),
              *(k for k, _t, _o in EFFECTS + EXTRAS + CHEATS + TWEAKS)}
@@ -2457,23 +2461,14 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                                _('Every graphics and frame rate setting. Stored in bbport.ini; the in-game menu '
                                  '(Insert or L3+R3) changes the same values.'))
         self.version_warning(f)
-        self.link_row(f, _('Fullscreen, HDR and the taste effects are on Picture & performance.'),
-                      'picture')
+        # Picture & performance (both views) has the upscaler, render and output resolution, frame rate and cap,
+        # effects, model detail, object motion, frame generation, fullscreen and HDR: only the rest is here.
+        self.link_row(f, _('Upscaler, render resolution, output, frame rate, effects and frame generation are on '
+                           'Picture & performance, with fullscreen and HDR.'), 'picture')
         self.section(f, _('Upscaling', 'Апскейлинг'), top=4)
-        self.row(f, _('Upscaler', 'Апскейлер'), self.choice(f, 'upscaler', 'ini', UPSCALERS),
-                 _("Temporal upscaling with the game's own motion vectors. FSR 4 needs its files (below) and "
-                   'a GPU with INT8 dot products; otherwise the game falls back to FSR 3.1 by itself.',
-                   'Временной апскейлинг с векторами движения игры. FSR 4 нужны ассеты (ниже) и GPU с INT8; '
-                   'иначе игра сама переключится на FSR 3.1.'))
         before = set(f.grid_slaves())
-        self.row(f, '', self.fsr411_choice(f))
+        self.row(f, _('FSR 4.1 (experimental)'), self.fsr411_choice(f))
         fsr411_rows = list(set(f.grid_slaves()) - before)
-        self.row(f, _('Quality preset', 'Пресет'), self.choice(f, 'preset', 'ini', PRESETS),
-                 _('Render scale per axis: Quality renders at 1/1.5 of the output size.',
-                   'Масштаб рендера по каждой оси: Quality рисует в 1/1.5 размера вывода.'))
-        self.row(f, _('Output resolution', 'Разрешение вывода'), self.output_choice(f),
-                 _('What the upscaler produces; the HUD is drawn at this size too.',
-                   'Что выдаёт апскейлер; интерфейс рисуется в этом же размере.'))
         self.row(f, _('HUD position (ultrawide)', 'Положение интерфейса (21:9)'),
                  self.choice(f, 'hud_position', 'ini', HUD_POSITIONS),
                  _('21:9 outputs: health, items and Blood Echoes at the screen edges, or in the centred '
@@ -2503,46 +2498,11 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         self.vars['sharpness'].trace_add('write', show)
         show()
         self.row(f, _('Sharpness', 'Сила резкости'), holder)
-        motion = self.check(f, 'object_motion', 'ini', _('Object motion vectors', 'Векторы движения объектов'),
-                            _('Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.',
-                              'Меньше гостинга на персонажах и одежде; стоит около 5–10% FPS.'))
-        # Off on some cards whatever the box says (vk_object_motion.cpp): greyed out, with the reason.
-        reason = self.wrap_within(self.ttk.Label(f, style='Muted.TLabel', justify='left', anchor='w'), 640)
-        reason.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we', padx=(26, 0))
+        # Object motion vectors themselves are on Picture & performance; their cache (experimental) is here.
         cache = self.motion_cache_check(f)
-
-        def refresh_motion():
-            if not motion.winfo_exists():
-                return
-            why = self.motion_unavailable()
-            motion.state(['disabled' if why else '!disabled'])
-            reason.configure(text=why)
-            reason.grid() if why else reason.grid_remove()
-            cache.refresh()
-        self.motion_refreshers.append(refresh_motion)
-        refresh_motion()
-        self.section(f, _('Effects', 'Эффекты'))
-        for key, title, _on in EFFECTS:
-            if key not in TASTE_EFFECTS:
-                self.check(f, key, 'ini', _(*title))
-        self.row(f, _('Model detail (LOD)', 'Детализация моделей'), self.choice(f, 'model_lod', 'ini', LODS),
-                 _('A game patch (game version 1.09). "Highest" can break armor and capes: parts go missing or '
-                   'look wrong.',
-                   'Патч игры (версия 1.09). «Максимальная» может ломать броню и плащи: части пропадают или '
-                   'выглядят неправильно.'))
-        self.note(f, _('Effects are game patches for version 1.09, applied at start.'), top=6)
+        self.motion_refreshers.append(lambda: cache.refresh() if cache.winfo_exists() else None)
+        cache.refresh()
         self.section(f, _('Frame rate', 'Частота кадров'))
-        self.row(f, _('Frame rate', 'Режим'), self.choice(f, 'fps_mode', 'app', FPS_MODES),
-                 _("Community patches for game version 1.09. Unlocked makes the game use the real frame time. "
-                   'Other game versions always run at 30 FPS (the patches would corrupt them).',
-                   'Патчи сообщества для версии 1.09. «Без ограничения» — игра использует реальное время кадра. '
-                   'Другие версии всегда работают в 30 FPS.'))
-        self.row(f, _('Frame cap (unlocked mode)', 'Ограничение FPS (режим без ограничения)'),
-                 self.choice(f, 'frame_cap', 'app', FRAME_CAPS, 46),
-                 _("Above about 120 FPS the game's movement timing breaks (running and rolling get slower, "
-                   'physics and animations can glitch): higher caps are at your own risk.',
-                   'Выше ~120 FPS ломается тайминг движения игры (бег и перекаты замедляются, возможны '
-                   'сбои физики и анимаций): более высокие значения — на ваш риск.'))
         self.row(f, _('Frames ahead of the GPU', 'Кадров впереди GPU'), self.choice(f, 'frames_ahead', 'app', FRAMES_AHEAD),
                  _('1 keeps frame pacing even; more can raise FPS when the graphics card is the limit.',
                    '1 — ровная подача кадров; больше может поднять FPS, если упирается в видеокарту.'))
@@ -2593,34 +2553,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                    'В фоне: новое место не подтормаживает при компиляции шейдеров, зато объекты с ними появляются '
                    'чуть позже. Каждый шейдер компилируется один раз и сохраняется.'))
         self.readouts_section(f)
-        self.section(f, _('Frame generation', 'Генерация кадров'))
-        self.row(f, _('Frame generation', 'Генерация кадров'),
-                 self.fg401_choice(f),
-                 _('Frames made between two of the game\'s: 60 FPS on screen becomes 120. Needs a display with '
-                   'that refresh rate (120 Hz or more at 60 FPS); it pauses when the display cannot show the extra '
-                   'frames. Adds a little input latency. Menus and movies are not generated. DLSS needs a GeForce '
-                   'RTX 40 or newer, otherwise FSR 3.1 is used.',
-                   'Кадры между двумя кадрами игры: 60 FPS на экране становятся 120. Нужен монитор с такой '
-                   'частотой (120 Гц и выше при 60 FPS); иначе генерация приостанавливается. Немного добавляет '
-                   'задержку ввода. Меню и ролики не генерируются. DLSS нужна GeForce RTX 40 или новее, иначе '
-                   'используется FSR 3.1.'))
-        self.fg401_status = self.wrap_within(self.ttk.Label(f, justify='left', anchor='w', style='Muted.TLabel'), 640)
-        self.fg401_status.grid(row=self.next_row(f), column=1, sticky='we', pady=(4, 0))
-        self.fg401_recheck = ttk.Frame(f)
-        self.fg401_recheck.grid(row=self.next_row(f), column=1, sticky='w', pady=(6, 0))
-        ttk.Button(self.fg401_recheck, text=_('Recheck support'), command=self.recheck_fg401).pack(side='left')
-        self.refresh_fg401()
-        self.var('hdr', 'app').trace_add('write', lambda *_a: self.refresh_fg401_status())
-        self.var('frame_gen', 'ini').trace_add('write', lambda *_a: self.refresh_fg401_status())
-        self.row(f, _('Multiplier', 'Множитель'),
-                 self.choice(f, 'frame_gen_multiplier', 'ini', FRAME_GEN_MULTIPLIERS),
-                 _('FSR 3.1 makes one frame (2×); DLSS on a GeForce RTX 50 up to three (4×).',
-                   'FSR 3.1 делает один кадр (2×); DLSS на GeForce RTX 50 — до трёх (4×).'))
-        self.check(f, 'frame_gen_fit_display', 'ini', _('Fit to display refresh', 'Под частоту монитора'),
-                   _('On: no more frames than the display shows (an uncapped game gets fewer generated frames, and '
-                     'the GPU does less). Off: the multiplier as chosen.',
-                     'Вкл.: не больше кадров, чем показывает монитор (при снятом ограничении FPS генерируется меньше, '
-                     'видеокарта меньше нагружена). Выкл.: множитель как выбран.'))
         self.section(f, _('FSR 4 assets', 'Ассеты FSR 4'))
         self.fsr4_label = self.wrap_within(ttk.Label(f, text='', justify='left', anchor='w', style='Muted.TLabel'), 640)
         self.fsr4_label.grid(row=self.next_row(f), column=0, columnspan=2, sticky='we')
@@ -2649,6 +2581,39 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         show_fsr411()
         self.refresh_fsr411()
         self.vars['fsr411_backend'].trace_add('write', lambda *_a: (self.refresh_fsr411(), self.refresh_status()))
+
+    def frame_generation_section(self, f):
+        """Frame generation (both views, on Picture & performance): which one, how many frames, fitted to the
+        display; its support check (ML-FG)."""
+        ttk = self.ttk
+        self.section(f, _('Frame generation', 'Генерация кадров'))
+        self.row(f, _('Frame generation', 'Генерация кадров'),
+                 self.fg401_choice(f),
+                 _('Frames made between two of the game\'s: 60 FPS on screen becomes 120. Needs a display with '
+                   'that refresh rate (120 Hz or more at 60 FPS); it pauses when the display cannot show the extra '
+                   'frames. Adds a little input latency. Menus and movies are not generated. DLSS needs a GeForce '
+                   'RTX 40 or newer, otherwise FSR 3.1 is used.',
+                   'Кадры между двумя кадрами игры: 60 FPS на экране становятся 120. Нужен монитор с такой '
+                   'частотой (120 Гц и выше при 60 FPS); иначе генерация приостанавливается. Немного добавляет '
+                   'задержку ввода. Меню и ролики не генерируются. DLSS нужна GeForce RTX 40 или новее, иначе '
+                   'используется FSR 3.1.'))
+        self.fg401_status = self.wrap_within(self.ttk.Label(f, justify='left', anchor='w', style='Muted.TLabel'), 640)
+        self.fg401_status.grid(row=self.next_row(f), column=1, sticky='we', pady=(4, 0))
+        self.fg401_recheck = ttk.Frame(f)
+        self.fg401_recheck.grid(row=self.next_row(f), column=1, sticky='w', pady=(6, 0))
+        ttk.Button(self.fg401_recheck, text=_('Recheck support'), command=self.recheck_fg401).pack(side='left')
+        self.refresh_fg401()
+        self.var('hdr', 'app').trace_add('write', lambda *_a: self.refresh_fg401_status())
+        self.var('frame_gen', 'ini').trace_add('write', lambda *_a: self.refresh_fg401_status())
+        self.row(f, _('Multiplier', 'Множитель'),
+                 self.choice(f, 'frame_gen_multiplier', 'ini', FRAME_GEN_MULTIPLIERS),
+                 _('FSR 3.1 makes one frame (2×); DLSS on a GeForce RTX 50 up to three (4×).',
+                   'FSR 3.1 делает один кадр (2×); DLSS на GeForce RTX 50 — до трёх (4×).'))
+        self.check(f, 'frame_gen_fit_display', 'ini', _('Fit to display refresh', 'Под частоту монитора'),
+                   _('On: no more frames than the display shows (an uncapped game gets fewer generated frames, and '
+                     'the GPU does less). Off: the multiplier as chosen.',
+                     'Вкл.: не больше кадров, чем показывает монитор (при снятом ограничении FPS генерируется меньше, '
+                     'видеокарта меньше нагружена). Выкл.: множитель как выбран.'))
 
     def link_row(self, parent, text, page, link=None, command=None):
         """A muted line with a link to another page (or to `command`)."""

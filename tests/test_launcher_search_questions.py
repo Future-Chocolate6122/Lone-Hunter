@@ -104,8 +104,8 @@ def calls():
                 if title:
                     found.append((page, title, text(hint) or '', key))
     # the settings a page lists in a loop
-    for key, title, _on in L.EFFECTS:
-        found.append(('picture' if key in L.TASTE_EFFECTS else 'graphics', title[0], '', key))
+    for key, title, _on in L.EFFECTS:  # the taste effects, and the rest in the settings table: Picture & performance
+        found.append(('picture', title[0], '', key))
     for table, page in ((L.TWEAKS, 'gameplay'), (L.CHEATS, 'cheats'), (L.EXTRAS, 'cheats')):
         found += [('gameplay' if key == 'skip_intro' else page, title[0], '', key) for key, title, _on in table]
     found += [('graphics', title[0], '', key) for key, title in L.READOUTS]

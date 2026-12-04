@@ -100,7 +100,6 @@ KO_OVERRIDES = {
     "Menus, HUD and text drawn at the output resolution instead of 1080p stretched up: much sharper at 1440p and 4K. From the next start, with live resolution changes off; not on ultrawide screens yet. An idea from Awaken's Lantern Engine.": '메뉴, HUD, 텍스트를 1080p에서 늘리지 않고 출력 해상도로 그립니다. 1440p와 4K에서 훨씬 선명합니다. 다음 실행부터 적용되며, 실시간 해상도 변경이 꺼져 있어야 합니다. 울트라와이드 화면은 아직 지원하지 않습니다. Awaken의 Lantern Engine에서 가져온 아이디어입니다.',
     'Off: outputs other than 1080p are set by a patch at start (fastest; changing them in the game restarts it). On: change output and preset in the game without a restart, at a cost.': '끔: 1080p 외의 출력 해상도는 시작할 때 패치로 설정합니다(가장 빠름, 게임에서 바꾸면 재시작). 켬: 게임에서 재시작 없이 출력과 프리셋을 바꿀 수 있지만 성능을 조금 더 씁니다.',
     'Off with FSR 4: it sharpens by itself, and sharpening on top of it brings flaws along edges.': 'FSR 4에서는 끄세요. FSR 4가 스스로 선명화하므로 그 위에 선명화를 더하면 가장자리에 결함이 생깁니다.',
-    'Community patches for game version 1.09. Unlocked makes the game use the real frame time. Other game versions always run at 30 FPS (the patches would corrupt them).': '게임 버전 1.09용 커뮤니티 패치입니다. 제한 없음은 게임이 실제 프레임 시간을 쓰게 합니다. 다른 버전은 패치하면 손상되므로 항상 30 FPS로 실행됩니다.',
     '1 keeps frame pacing even; more can raise FPS when the graphics card is the limit.': '1은 프레임 페이싱을 고르게 유지합니다. 그래픽 카드가 병목일 때는 값을 올리면 FPS가 오를 수 있습니다.',
     'A larger texture budget and, at 1080p with an upscaler, a smaller scene from the start (preset changes then need a restart).': '텍스처 예산을 늘리고, 1080p에서 업스케일러를 쓰면 처음부터 더 작은 장면으로 렌더링합니다(이후 프리셋을 바꾸려면 재시작해야 합니다).',
     'Cathedral Ward': '성당 구역',

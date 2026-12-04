@@ -63,8 +63,9 @@ class MonitorTests(unittest.TestCase):
 
     def test_the_output_choice_keeps_any_size(self):
         # the old combobox set every size outside its list to its first entry (1280x720)
-        self.assertNotIn("self.choice(f, 'output_res'", SOURCE)
-        self.assertIn('self.output_choice(f)', SOURCE)
+        setup = (ROOT / 'launcher' / 'bbport_setup.py').read_text(encoding='utf-8')  # Picture & performance
+        self.assertNotIn("self.choice(f, 'output_res'", SOURCE + setup)
+        self.assertIn('self.output_choice(f)', setup)
 
     def test_a_custom_output_survives_and_the_monitor_choice_gives_way(self):
         try:

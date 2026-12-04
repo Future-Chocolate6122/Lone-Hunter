@@ -232,11 +232,17 @@ class ProfileTests(unittest.TestCase):
             self.assertNotIn('sharpen', settings, (card, settings['upscaler']))
         self.assertEqual(hardware.FSR4_FAMILY, ('fsr4', 'fsr411', 'fsr412'))
 
-    def test_frame_generation_off_only_where_it_cannot_work(self):
+    def test_the_goals_set_frame_generation(self):
+        """Smooth and Balanced: on where the card has room for it (DLSS on an RTX 40/50); Quiet: off; off where it
+        cannot work well. A Radeon's ML frame generation chosen by hand stays."""
         weak = rate('nvidia-gtx-1650', 'Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz', 16)
         self.assertEqual(profile(weak, (1920, 1080), {'frame_gen': 'fsr3'})['frame_gen'], 'off')
         strong = rate('nvidia-rtx-4070', 'AMD Ryzen 7 5800X', 32)
-        self.assertNotIn('frame_gen', profile(strong, current={'frame_gen': 'dlss'}))
+        self.assertEqual([profile(strong, current={}, goal=g)['frame_gen'] for g in hardware.GOALS],
+                         ['off', 'dlss', 'dlss'])
+        radeon = rate('amd-rx-9070-xt', 'AMD Ryzen 7 5800X', 32)
+        self.assertEqual(profile(radeon, current={'frame_gen': 'fsr401'}, goal='balanced')['frame_gen'], 'fsr401')
+        self.assertEqual(profile(radeon, current={}, goal='balanced')['frame_gen'], 'fsr3')
 
     def test_a_processor_below_the_minimum_sets_the_frame_rate_not_the_picture(self):
         """A player's GTX 1080 laptop with an i7-7820HK: 21-28 FPS in every test run, from the recommended

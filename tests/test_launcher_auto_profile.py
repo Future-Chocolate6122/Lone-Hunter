@@ -224,7 +224,7 @@ class AutoProfileTests(unittest.TestCase):
         for card in (RADEON, GEFORCE) * 3:
             ui = self.start(card)
             self.assertEqual(ui.automatic, 0, card)
-            expected = {**geforce, 'upscaler': 'fsr4'} if card == RADEON else geforce
+            expected = {**geforce, 'upscaler': 'fsr4', 'frame_gen': 'fsr3'} if card == RADEON else geforce
             self.assertEqual(self.saved(ui), expected, card)
 
     def test_nothing_detected_changes_nothing(self):
