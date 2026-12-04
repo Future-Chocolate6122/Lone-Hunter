@@ -270,6 +270,22 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(hardware.outputs(1920, 1080), {'1080p': '1920x1080'})
 
 
+class CompatibleGraphicsTests(unittest.TestCase):
+    """Settings brought from another PC, or a new card: the upscaler and frame generation follow the card."""
+
+    def test_an_amd_card_never_keeps_dlss(self):
+        rx9070, rx6600 = hardware.GPU_BY_ID['amd-rx-9070-xt'], hardware.GPU_BY_ID['amd-rx-6600']
+        self.assertEqual(hardware.compatible_graphics(rx9070, 'dlss', 'dlss'), ('fsr4', 'fsr3'))
+        self.assertEqual(hardware.compatible_graphics(rx6600, 'dlss', 'dlss'), ('fsr3', 'fsr3'))
+        self.assertEqual(hardware.compatible_graphics(rx9070, 'fsr4', 'fsr401'), ('fsr4', 'fsr401'))
+
+    def test_an_nvidia_card_never_keeps_amds_ml_frame_generation(self):
+        rtx5060, rtx3070 = hardware.GPU_BY_ID['nvidia-rtx-5060-ti-8-gb'], hardware.GPU_BY_ID['nvidia-rtx-3070-ti']
+        self.assertEqual(hardware.compatible_graphics(rtx5060, 'dlss', 'fsr401'), ('dlss', 'dlss'))
+        self.assertEqual(hardware.compatible_graphics(rtx3070, 'dlss', 'dlss'), ('dlss', 'fsr3'))
+        self.assertEqual(hardware.compatible_graphics(rtx5060, 'fsr4', 'off'), ('fsr4', 'off'))  # fsr4vk runs there
+
+
 class GoalTests(unittest.TestCase):
     """The player's goal (Play page): quiet (720p, 60 FPS, least work), smooth, balanced (60 FPS, best picture)."""
 

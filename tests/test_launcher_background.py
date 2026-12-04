@@ -526,6 +526,25 @@ class SetupGuideTests(unittest.TestCase):
         app.undo_profile()
         self.assertEqual((app.var('goal', 'app').get(), app.var('preset', 'ini').get()), ('custom', '4'))
 
+    def test_an_amd_card_gets_what_it_runs(self):
+        """DLSS and its frame generation (settings from an NVIDIA PC) on a Radeon: FSR 4 and FSR 3.1, said on the
+        status line; an automatic change, the goal stays (not "Custom")."""
+        import bbport_hardware as hardware
+        app = self.custom_app()
+        rx9070 = hardware.GPU_BY_ID['amd-rx-9070-xt']
+        app.rating = hardware.assess(rx9070, hardware.cpu_from_name('AMD Ryzen 7 7700X 8-Core Processor'), 32)
+        app.detected_gpu = lambda: (rx9070, False, '')
+        app.var('goal', 'app').set('balanced')
+        app.var('upscaler', 'ini').set('dlss')
+        app.var('frame_gen', 'ini').set('dlss')
+        app.app['auto_applied'] = app.current_settings()
+        app.status = mock.Mock()
+        app.compatible_settings()
+        self.assertEqual((app.var('upscaler', 'ini').get(), app.var('frame_gen', 'ini').get()), ('fsr4', 'fsr3'))
+        self.assertIn('cannot run', app.status.configure.call_args[1]['text'])
+        app.notice_custom()
+        self.assertEqual(app.var('goal', 'app').get(), 'balanced')
+
     def test_the_render_resolution(self):
         app = self.custom_app()
         self.assertEqual(app.render_text('2560x1440', 'dlss', '3'), '1280 × 720 · Performance')

@@ -385,6 +385,8 @@ GUIDE_KEYS = [
     'Render resolution',
     'native, no upscaling',
     'Settings: your own (the goal "Custom")',
+    'Your graphics card cannot run {}: {} instead.',
+    'Settings for this graphics card: {} again.',
 ]
 GUIDE_TEXTS = {
     'ru': [
@@ -413,6 +415,8 @@ GUIDE_TEXTS = {
         'Разрешение рендеринга',
         'нативное, без апскейлинга',
         'Настройки: ваши собственные (цель «Свой»)',
+        'Ваша видеокарта не поддерживает {}: вместо этого {}.',
+        'Настройки для этой видеокарты: снова {}.',
     ],
     'ar': [
         '720p عند 60 FPS بأقل قدر من التفاصيل: تعمل بطاقة الرسوميات بأقل جهد ممكن، فتبقى أبرد وأهدأ (الحواسيب المحمولة).',
@@ -440,6 +444,8 @@ GUIDE_TEXTS = {
         'دقة الرسم',
         'أصلية، بلا رفع دقة',
         'الإعدادات: إعداداتك (الهدف "مخصص")',
+        'لا تستطيع بطاقة الرسوميات تشغيل {}: بدلًا منه {}.',
+        'إعدادات بطاقة الرسوميات هذه: {} مجددًا.',
     ],
     'es': [
         '720p a 60 FPS con el mínimo detalle: la tarjeta gráfica trabaja lo menos posible, se calienta menos y hace menos ruido (portátiles).',
@@ -467,6 +473,8 @@ GUIDE_TEXTS = {
         'Resolución de renderizado',
         'nativa, sin escalado',
         'Ajustes: los tuyos (objetivo «Personalizado»)',
+        'Tu tarjeta gráfica no puede usar {}: en su lugar, {}.',
+        'Ajustes para esta tarjeta gráfica: de nuevo {}.',
     ],
     'pt': [
         '720p a 60 FPS com o mínimo de detalhes: a placa de vídeo trabalha o menos possível, esquenta menos e faz menos ruído (notebooks).',
@@ -494,6 +502,8 @@ GUIDE_TEXTS = {
         'Resolução de renderização',
         'nativa, sem upscaling',
         'Ajustes: os seus (objetivo "Personalizado")',
+        'Sua placa de vídeo não pode usar {}: no lugar, {}.',
+        'Ajustes para esta placa de vídeo: {} de novo.',
     ],
     'fr': [
         '720p à 60 FPS avec le moins de détails : la carte graphique travaille le moins possible, chauffe moins et fait moins de bruit (portables).',
@@ -521,6 +531,8 @@ GUIDE_TEXTS = {
         'Définition de rendu',
         'native, sans mise à l’échelle',
         'Réglages : les vôtres (objectif « Personnalisé »)',
+        'Votre carte graphique ne peut pas utiliser {} : à la place, {}.',
+        'Réglages pour cette carte graphique : de nouveau {}.',
     ],
     'de': [
         '720p bei 60 FPS mit den wenigsten Details: Die Grafikkarte arbeitet so wenig wie möglich, bleibt kühler und leiser (Laptops).',
@@ -548,6 +560,8 @@ GUIDE_TEXTS = {
         'Renderauflösung',
         'nativ, ohne Upscaling',
         'Einstellungen: deine eigenen (Ziel „Eigene“)',
+        'Deine Grafikkarte kann {} nicht nutzen: stattdessen {}.',
+        'Einstellungen für diese Grafikkarte: wieder {}.',
     ],
     'it': [
         '720p a 60 FPS con il minimo dettaglio: la scheda grafica lavora il meno possibile, scalda meno e fa meno rumore (portatili).',
@@ -575,6 +589,8 @@ GUIDE_TEXTS = {
         'Risoluzione di rendering',
         'nativa, senza upscaling',
         'Impostazioni: le tue (obiettivo «Personalizzato»)',
+        'La tua scheda grafica non può usare {}: al suo posto, {}.',
+        'Impostazioni per questa scheda grafica: di nuovo {}.',
     ],
     'pl': [
         '720p przy 60 FPS z najmniejszą liczbą szczegółów: karta graficzna pracuje jak najmniej, jest chłodniejsza i cichsza (laptopy).',
@@ -602,6 +618,8 @@ GUIDE_TEXTS = {
         'Rozdzielczość renderowania',
         'natywna, bez skalowania',
         'Ustawienia: twoje własne (cel „Własny”)',
+        'Twoja karta graficzna nie obsługuje {}: zamiast tego {}.',
+        'Ustawienia dla tej karty graficznej: znów {}.',
     ],
     'tr': [
         'En az ayrıntıyla 60 FPS’de 720p: ekran kartı olabildiğince az çalışır, daha serin ve sessiz kalır (dizüstüler).',
@@ -629,6 +647,8 @@ GUIDE_TEXTS = {
         'İşleme çözünürlüğü',
         'yerel, ölçekleme yok',
         'Ayarlar: sizinkiler (hedef "Özel")',
+        'Ekran kartınız {} kullanamaz: yerine {}.',
+        'Bu ekran kartı için ayarlar: yeniden {}.',
     ],
     'zh': [
         '720p、60 FPS、最低细节：显卡尽量少工作，更凉爽、更安静（笔记本）。',
@@ -656,6 +676,8 @@ GUIDE_TEXTS = {
         '渲染分辨率',
         '原生，无超分辨率',
         '设置：你自己的（目标“自定义”）',
+        '你的显卡无法使用 {}：改用 {}。',
+        '此显卡的设置：重新使用 {}。',
     ],
     'ja': [
         '720p・60 FPS・最小限のディテール：グラフィックカードの負荷を最小にし、温度と騒音を抑えます（ノート PC）。',
@@ -683,6 +705,8 @@ GUIDE_TEXTS = {
         'レンダリング解像度',
         'ネイティブ、アップスケーリングなし',
         '設定：自分の設定（目標「カスタム」）',
+        'お使いのグラフィックカードでは {} を使えません：代わりに {}。',
+        'このグラフィックカード用の設定：再び {}。',
     ],
     'ko': [
         '720p 60 FPS, 최소 디테일: 그래픽 카드가 최대한 적게 일해 더 시원하고 조용합니다(노트북).',
@@ -710,6 +734,8 @@ GUIDE_TEXTS = {
         '렌더링 해상도',
         '기본 해상도, 업스케일링 없음',
         '설정: 내 설정 (목표 "사용자 지정")',
+        '그래픽 카드에서 {}을(를) 쓸 수 없습니다: 대신 {}.',
+        '이 그래픽 카드용 설정: 다시 {}.',
     ],
 }
 

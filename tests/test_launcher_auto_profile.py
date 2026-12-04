@@ -214,15 +214,18 @@ class AutoProfileTests(unittest.TestCase):
 
     def test_two_cards_taking_turns(self):
         """An eGPU with its cable in or out, two cards in one PC: the second one gets its settings
-        once; a card seen before is no new hardware."""
+        once; a card seen before is no new hardware. Only what a card cannot run changes with it: DLSS
+        is FSR 4 on the Radeon and DLSS again on the GeForce (compatible_settings)."""
         self.set_up(RADEON)
         ui = self.start(GEFORCE)
         self.assertEqual(ui.automatic, 1)
         geforce = self.saved(ui)
+        self.assertEqual(geforce['upscaler'], 'dlss')
         for card in (RADEON, GEFORCE) * 3:
             ui = self.start(card)
             self.assertEqual(ui.automatic, 0, card)
-            self.assertEqual(self.saved(ui), geforce, card)
+            expected = {**geforce, 'upscaler': 'fsr4'} if card == RADEON else geforce
+            self.assertEqual(self.saved(ui), expected, card)
 
     def test_nothing_detected_changes_nothing(self):
         """bb-gpu-capabilities found nothing this time (a driver update, a timeout) while a card is

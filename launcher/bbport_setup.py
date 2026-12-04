@@ -111,6 +111,7 @@ class SetupMixin:
         self.hw_ready = True
         self.update_rating(force=True)
         self.auto_settings()
+        self.compatible_settings()
         self.notice_custom()  # changed by hand since the goal's settings (also in the game's menu): "Custom"
 
     def detected_gpu(self):
@@ -297,6 +298,50 @@ class SetupMixin:
         before = self.app.get('custom_from')
         return before if before in hardware.GOALS else 'balanced'
 
+    def compatible_settings(self):
+        """Upscaler and frame generation this graphics card can run (hardware.compatible_graphics): DLSS on an AMD
+        card becomes FSR 4 or FSR 3.1, DLSS frame generation FSR 3.1, and so on, said on the status line. An
+        automatic change, not one by hand: it does not make the goal "Custom"."""
+        gpu = self.detected_gpu()[0] if self.rating else None
+        if gpu is None or gpu.igpu:
+            # Integrated graphics: often a laptop's or a PC's second card, seen while the GeForce sleeps (as
+            # hardware.new_hardware): its DLSS stays. A PC with that card alone: the game falls back to FSR 3.1.
+            return
+        before = {'upscaler': self.var('upscaler', 'ini').get(), 'frame_gen': self.var('frame_gen', 'ini').get()}
+        # What an earlier card could not run comes back with a card that can (two cards taking turns: an eGPU, a
+        # Radeon and a GeForce): {key: [what was set, what replaced it]}, while the replacement is still set.
+        kept = {key: pair for key, pair in (self.app.get('compat_kept') or {}).items()
+                if key in before and before[key] == pair[1]}
+        wanted = {**before, **{key: pair[0] for key, pair in kept.items()}}
+        after = dict(zip(('upscaler', 'frame_gen'), hardware.compatible_graphics(gpu, *wanted.values())))
+        changed = {key: value for key, value in after.items() if value != before[key]}
+        self.app['compat_kept'] = {**{key: pair for key, pair in kept.items() if after[key] != pair[0]},
+                                   **{key: [wanted[key], value] for key, value in changed.items()
+                                      if value != wanted[key]}}
+        if not changed:
+            return
+        for key, value in changed.items():
+            self.var(key, 'ini').set(value)
+        applied = self.app.get('auto_applied') or {}
+        if applied:
+            self.app['auto_applied'] = {**applied, **changed}
+        names = {'upscaler': dict(L.UPSCALERS), 'frame_gen': dict(L.FRAME_GENERATION)}
+        name = lambda key, value: _(*names[key].get(value, (value,))).split(' (')[0]
+        replaced = {key: value for key, value in changed.items() if value != wanted[key]}
+        if replaced:
+            note = _('Your graphics card cannot run {}: {} instead.').format(
+                ', '.join(name(key, wanted[key]) for key in replaced),
+                ', '.join(name(key, value) for key, value in replaced.items()))
+        else:  # back to what was set, on a card that runs it
+            note = _('Settings for this graphics card: {} again.').format(
+                ', '.join(name(key, value) for key, value in changed.items()))
+        self.auto_note = note
+        status = getattr(self, 'status', None)
+        if status is not None:
+            status.configure(text=note, fg=theme.GOLD_LIGHT)
+        L.textfile.REPAIRS.append(f'Settings: {before} -> {after} for {gpu.label} (what it can run)')
+        self.refresh_status()
+
     def notice_custom(self):
         """Settings changed by hand since a goal's were applied (in the launcher or in the game's menu, which
         writes bbport.ini): the goal becomes "Custom", shown only then. Choosing a goal applies its settings again."""
@@ -475,7 +520,12 @@ class SetupMixin:
                                 fg=theme.MUTED, font=(theme.BODY, 9), anchor='w')
             options = [(value, self.render_text(output, upscaler, value)) for value, _text in kind]
         else:
-            options = [(value, _(*text).replace(L.WARN, '')) for value, text in kind]
+            gpu = self.detected_gpu()[0] if self.rating else None
+            options = [(value, _(*text).replace(L.WARN, '')) for value, text in kind
+                       if not (gpu and key in ('upscaler', 'frame_gen') and value != 'off' and
+                               hardware.compatible_graphics(gpu, value if key == 'upscaler' else 'off',
+                                                            value if key == 'frame_gen' else 'off')
+                               != (value if key == 'upscaler' else 'off', value if key == 'frame_gen' else 'off'))]
         values = [str(value) for value, _text in options]
         box = ttk.Combobox(parent, values=[text for _value, text in options], state='readonly',
                            width=max(18, min(34, max(len(text) for _value, text in options) + 2)),
@@ -1772,6 +1822,7 @@ class SetupMixin:
         def chosen(_event=None):
             var.set(ids[box.current()])
             self.update_rating()
+            self.compatible_settings()  # the upscaler and frame generation this card runs
         box.bind('<<ComboboxSelected>>', chosen)
         return box
 

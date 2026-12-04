@@ -814,6 +814,21 @@ def profile(rating, res, output, current=None, goal='smooth'):
     return out
 
 
+def compatible_graphics(g, upscaler, frame_gen):
+    """(upscaler, frame_gen) this graphics card can run, for what is set (settings brought from another PC, a card
+    changed): DLSS needs an NVIDIA GeForce RTX, its frame generation an RTX 40/50, AMD's ML frame generation a
+    Radeon. What it cannot run becomes what the settings for this card would choose: FSR 4 on a Radeon RX 7000/9000,
+    FSR 3.1 on other cards, no upscaler on Intel graphics; FSR 3.1 frame generation (any card). FSR 4 stays: fsr4vk
+    runs on a GeForce RTX and a Radeon RX 6000 as well."""
+    if upscaler == 'dlss' and not g.dlss:
+        upscaler = {'FSR 4': 'fsr4', 'FSR 3.1': 'fsr3', None: 'off'}[upscaler_name(g)]
+    if frame_gen == 'dlss' and not g.frame_gen:
+        frame_gen = 'fsr3'
+    elif frame_gen in ('fsr401', 'fsr402') and g.vendor != 'amd':
+        frame_gen = 'dlss' if g.frame_gen else 'fsr3'
+    return upscaler, frame_gen
+
+
 def recommend(rating, res, output, current=None):
     """{(store, key): value} of profile()."""
     return {(store, key): value for store, key, value, _why in profile(rating, res, output, current)}
