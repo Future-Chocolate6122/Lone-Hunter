@@ -1723,10 +1723,10 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         words = tk.Frame(brand, bg=BG)
         words.pack(side='left', fill='x')
         tk.Label(words, text='LONE HUNTER', bg=BG, fg=theme.TEXT_STRONG, font=(theme.HEAD_BOLD, 14)).pack(anchor='w')
-        tk.Label(words, text='BLOODBORNE · OFFLINE', bg=BG, fg=GOLD, font=(theme.HEAD, 8)).pack(anchor='w')
-        # The original port's name and author stay named (GPL: a modified version, marked as such).
-        self.byline = tk.Label(side, text=f'v{VERSION_TEXT}  ·  bbport 1.9.8.6 · Super Medo',
-                               bg=BG, fg=MUTED, justify='left', font=(theme.BODY, 9))
+        tk.Label(words, text='BLOODBORNE LAUNCHER', bg=BG, fg=GOLD, font=(theme.HEAD, 8)).pack(anchor='w')
+        # The original port and its author are named in What's new, the README and the licences (GPL: a modified
+        # version, marked as such).
+        self.byline = tk.Label(side, text=f'v{VERSION_TEXT}', bg=BG, fg=MUTED, justify='left', font=(theme.BODY, 9))
         self.byline_pads = ((px(2), px(8)), (0, px(4)))  # its gaps under the full head and the narrower ones
         self.byline.pack(anchor='w', padx=px(22), pady=self.byline_pads[0])
         self.build_search(side)  # bbport_search: settings and help by the player's own words

@@ -1011,15 +1011,16 @@ class SetupMixin:
         text = _('1 character') if count == 1 else _('{} characters').format(count)
         return f'{text}: {names}' if names else text
 
-    def saves_card(self, parent, limit=None, title=None, hide_empty=False, manager=False):
+    def saves_card(self, parent, limit=None, title=None, hide_empty=False, manager=False, auto_import=False):
         """The saves found from other versions, each with Import; Search again, Choose a folder.
         With hide_empty the card stays hidden until something is found; with manager (the Saves
-        page) without this port's own line and the Backups button (the cards above have them)."""
+        page) without this port's own line and the Backups button (the cards above have them). With auto_import
+        (the setup guide) the newest one found comes along by itself (auto_import_save)."""
         tk, ttk, px = self.tk, self.ttk, self.px
         card = ttk.Frame(parent, style='Card.TFrame', padding=(px(22), px(16)))
         body = tk.Frame(card, bg=theme.CARD)
         body.pack(fill='both', expand=True)
-        state = {'sets': None, 'chosen': False}
+        state = {'sets': None, 'chosen': False, 'imported': None}
 
         def draw():
             if not body.winfo_exists():
@@ -1035,6 +1036,8 @@ class SetupMixin:
                 self.state_line(body, 'ok' if mine and mine.slots else 'info',
                                 _('This port: {}, last played {}').format(self.describe_save(mine), mine.when())
                                 if mine else _('This port has no saves yet.'), theme.CARD, wrap=640).pack(fill='x')
+            if state['imported']:
+                self.state_line(body, *state['imported'], theme.CARD, wrap=640).pack(fill='x', pady=(px(6), 0))
             sets = state['sets']
             top = 0 if manager else px(10)
             if sets is None:
@@ -1076,7 +1079,11 @@ class SetupMixin:
             if not card.winfo_exists():
                 return
             state['sets'] = found
-            if hide_empty and not found:
+            if auto_import and found and state['imported'] is None:
+                state['imported'] = self.auto_import_save(found) or ()  # once per card
+                if state['imported'] and state['imported'][0] == 'ok':
+                    state['sets'] = found = found[1:]  # the one imported: listed no longer
+            if hide_empty and not found and not state['imported']:
                 card.pack_forget()
                 return
             draw()
@@ -1143,6 +1150,32 @@ class SetupMixin:
             self.messagebox.showerror('Bloodborne', text)
             return None
         return sorted(usable, key=lambda s: -s.modified)
+
+    def auto_import_save(self, found):
+        """The setup guide's saves step: the newest save found on this PC (another version's, newest first) comes
+        along by itself when this port has none or older ones; those are packed into a backup first. (state, text)
+        for the card, or None when nothing was imported."""
+        if not found or self.game_running():
+            return None
+        newest, user, here = found[0], self.save_user_dir(), self.save_target()
+        mine = saves.SaveSet('', here) if saves.is_save_folder(here) else None
+        if mine and mine.slots and mine.modified >= newest.modified:
+            return None  # this port's own are the newest: they stay
+        try:
+            archive = saves.import_set(newest, user, self.var('game_dir', 'app').get())
+        except OSError as error:
+            return 'bad', _('Could not import the saves: {}').format(error)
+        came = saves.bring_trophies(newest, user)
+        if came and getattr(self, 'tracker', None) is not None and self.tracker.user_dir == user:
+            self.trophies_changed(self.tracker.refresh_log() + self.tracker.award_platinum(), announce=False)
+        text = _('Imported automatically: {} ({}, last played {}).').format(
+            newest.source, self.describe_save(newest), newest.when())
+        if archive:
+            text += ' ' + _('Your previous saves: {}').format(archive)
+        self.save_found = None
+        self.refresh_status()
+        self.refresh_saves()
+        return 'ok', text
 
     def import_save(self, save, refresh, shown=False):
         """`shown`: from the Saves page, else from the setup guide (both into this port's saves)."""
@@ -2772,8 +2805,10 @@ class SetupGuide:
     # -- IV: saves --
     def step_carry(self, body):
         app, tk, px = self.app, self.tk, self.px
-        # Characters of other versions are always looked for; the card shows once one is found.
-        played = app.saves_card(body, limit=4, title=_('Your characters from other versions'), hide_empty=True)
+        # Characters of other versions are always looked for; the newest one comes along by itself (its card shows
+        # once something is found; the others can still be imported there).
+        played = app.saves_card(body, limit=4, title=_('Your characters from other versions'), hide_empty=True,
+                                auto_import=True)
         played.pack_options = {'fill': 'x', 'pady': (0, px(14))}
         offline = self.card(body)
         played.pack_options['before'] = offline.master  # found later: above this card

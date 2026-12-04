@@ -373,6 +373,7 @@ GUIDE_KEYS = [
     'Goal "Quiet": shadows of dynamic lights off.',
     'Goal "Quiet": lower model detail.',
     'Goal "Quiet": no frame generation, the graphics card rests.',
+    'Imported automatically: {} ({}, last played {}).',
 ]
 GUIDE_TEXTS = {
     'ru': [
@@ -389,6 +390,7 @@ GUIDE_TEXTS = {
         'Цель «Тишина»: тени динамических источников света выключены.',
         'Цель «Тишина»: меньше детализации моделей.',
         'Цель «Тишина»: без генерации кадров, видеокарта отдыхает.',
+        'Импортировано автоматически: {} ({}, последняя игра {}).',
     ],
     'ar': [
         '720p عند 60 FPS بأقل قدر من التفاصيل: تعمل بطاقة الرسوميات بأقل جهد ممكن، فتبقى أبرد وأهدأ (الحواسيب المحمولة).',
@@ -404,6 +406,7 @@ GUIDE_TEXTS = {
         'هدف "هادئ": إطفاء ظلال الأضواء الديناميكية.',
         'هدف "هادئ": تفاصيل أقل للنماذج.',
         'هدف "هادئ": بلا توليد إطارات، تستريح بطاقة الرسوميات.',
+        'استُورد تلقائيًا: {} ({}، آخر لعب {}).',
     ],
     'es': [
         '720p a 60 FPS con el mínimo detalle: la tarjeta gráfica trabaja lo menos posible, se calienta menos y hace menos ruido (portátiles).',
@@ -419,6 +422,7 @@ GUIDE_TEXTS = {
         'Objetivo «Silencioso»: sombras de luces dinámicas desactivadas.',
         'Objetivo «Silencioso»: menos detalle en los modelos.',
         'Objetivo «Silencioso»: sin generación de fotogramas, la tarjeta gráfica descansa.',
+        'Importadas automáticamente: {} ({}, jugadas por última vez {}).',
     ],
     'pt': [
         '720p a 60 FPS com o mínimo de detalhes: a placa de vídeo trabalha o menos possível, esquenta menos e faz menos ruído (notebooks).',
@@ -434,6 +438,7 @@ GUIDE_TEXTS = {
         'Objetivo "Silencioso": sombras de luzes dinâmicas desligadas.',
         'Objetivo "Silencioso": menos detalhe nos modelos.',
         'Objetivo "Silencioso": sem geração de quadros, a placa de vídeo descansa.',
+        'Importados automaticamente: {} ({}, jogados pela última vez {}).',
     ],
     'fr': [
         '720p à 60 FPS avec le moins de détails : la carte graphique travaille le moins possible, chauffe moins et fait moins de bruit (portables).',
@@ -449,6 +454,7 @@ GUIDE_TEXTS = {
         'Objectif « Silencieux » : ombres des lumières dynamiques désactivées.',
         'Objectif « Silencieux » : moins de détails sur les modèles.',
         'Objectif « Silencieux » : pas de génération d’images, la carte graphique se repose.',
+        'Importées automatiquement : {} ({}, dernière partie {}).',
     ],
     'de': [
         '720p bei 60 FPS mit den wenigsten Details: Die Grafikkarte arbeitet so wenig wie möglich, bleibt kühler und leiser (Laptops).',
@@ -464,6 +470,7 @@ GUIDE_TEXTS = {
         'Ziel „Leise“: Schatten dynamischer Lichter aus.',
         'Ziel „Leise“: weniger Modelldetails.',
         'Ziel „Leise“: keine Frame Generation, die Grafikkarte ruht sich aus.',
+        'Automatisch importiert: {} ({}, zuletzt gespielt {}).',
     ],
     'it': [
         '720p a 60 FPS con il minimo dettaglio: la scheda grafica lavora il meno possibile, scalda meno e fa meno rumore (portatili).',
@@ -479,6 +486,7 @@ GUIDE_TEXTS = {
         'Obiettivo «Silenzioso»: ombre delle luci dinamiche disattivate.',
         'Obiettivo «Silenzioso»: meno dettaglio dei modelli.',
         'Obiettivo «Silenzioso»: niente generazione di fotogrammi, la scheda grafica riposa.',
+        'Importati automaticamente: {} ({}, ultima partita {}).',
     ],
     'pl': [
         '720p przy 60 FPS z najmniejszą liczbą szczegółów: karta graficzna pracuje jak najmniej, jest chłodniejsza i cichsza (laptopy).',
@@ -494,6 +502,7 @@ GUIDE_TEXTS = {
         'Cel „Cichy”: cienie świateł dynamicznych wyłączone.',
         'Cel „Cichy”: mniej szczegółów modeli.',
         'Cel „Cichy”: bez generowania klatek, karta graficzna odpoczywa.',
+        'Zaimportowano automatycznie: {} ({}, ostatnio grane {}).',
     ],
     'tr': [
         'En az ayrıntıyla 60 FPS’de 720p: ekran kartı olabildiğince az çalışır, daha serin ve sessiz kalır (dizüstüler).',
@@ -509,6 +518,7 @@ GUIDE_TEXTS = {
         'Hedef "Sessiz": dinamik ışıkların gölgeleri kapalı.',
         'Hedef "Sessiz": daha az model ayrıntısı.',
         'Hedef "Sessiz": kare oluşturma yok, ekran kartı dinlenir.',
+        'Otomatik olarak içe aktarıldı: {} ({}, son oynanma {}).',
     ],
     'zh': [
         '720p、60 FPS、最低细节：显卡尽量少工作，更凉爽、更安静（笔记本）。',
@@ -524,6 +534,7 @@ GUIDE_TEXTS = {
         '目标“安静”：关闭动态光源阴影。',
         '目标“安静”：降低模型细节。',
         '目标“安静”：不使用帧生成，让显卡休息。',
+        '已自动导入：{}（{}，上次游玩 {}）。',
     ],
     'ja': [
         '720p・60 FPS・最小限のディテール：グラフィックカードの負荷を最小にし、温度と騒音を抑えます（ノート PC）。',
@@ -539,6 +550,7 @@ GUIDE_TEXTS = {
         '目標「静音」：動的ライトの影をオフ。',
         '目標「静音」：モデルのディテールを下げます。',
         '目標「静音」：フレーム生成なし、グラフィックカードを休ませます。',
+        '自動的にインポートしました：{}（{}、最終プレイ {}）。',
     ],
     'ko': [
         '720p 60 FPS, 최소 디테일: 그래픽 카드가 최대한 적게 일해 더 시원하고 조용합니다(노트북).',
@@ -554,6 +566,7 @@ GUIDE_TEXTS = {
         '목표 "저소음": 동적 조명 그림자 끔.',
         '목표 "저소음": 모델 디테일 낮춤.',
         '목표 "저소음": 프레임 생성 없음, 그래픽 카드가 쉽니다.',
+        '자동으로 가져왔습니다: {} ({}, 마지막 플레이 {}).',
     ],
 }
 

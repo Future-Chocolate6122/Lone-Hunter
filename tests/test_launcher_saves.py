@@ -616,6 +616,69 @@ class ImportWindowTests(unittest.TestCase):
         self.assertEqual(Window.tracker.poll(), [])  # and not announced later by the 2-second poll
 
 
+class AutoImportTests(unittest.TestCase):
+    """The setup guide's saves step: the newest save of another version comes along by itself, without a question
+    (bbport_setup.SetupMixin.auto_import_save); this port's own newer saves stay."""
+
+    def setUp(self):
+        import bbport_launcher_win as L
+        import bbport_setup
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        self.user = root / 'port' / 'user'
+        self.other = saves.SaveSet('shadPS4', make_save(root / 'shadps4' / 'SPRJ0005', name='Other'))
+        self.asked = []
+        user, asked = self.user, self.asked
+
+        class Window(bbport_setup.SetupMixin):
+            process, save_found, tracker = None, None, None
+            messagebox = types.SimpleNamespace(askyesno=lambda *a: asked.append(a) or True,
+                                               showinfo=lambda *a: asked.append(a),
+                                               showerror=lambda *a: asked.append(a))
+
+            def var(self, key, store):
+                return types.SimpleNamespace(get=lambda: {'user_dir': str(user), 'game_dir': ''}[key])
+
+            def refresh_status(self):
+                pass
+
+            def refresh_saves(self, only_if_changed=False):
+                pass
+        patcher = mock.patch.object(L, 'LANG', 'en')
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.window = Window()
+        self.target = saves.target_dir(self.user)
+
+    def test_into_a_port_without_saves(self):
+        state, text = self.window.auto_import_save([self.other])
+        self.assertEqual(state, 'ok')
+        self.assertIn('Imported automatically: shadPS4', text)
+        self.assertEqual(saves.SaveSet('', self.target).names, ['Other'])
+        self.assertEqual(self.asked, [])  # no question, no message box
+
+    def test_older_saves_of_this_port_are_backed_up_first(self):
+        make_save(self.target, name='Mine')
+        old = time.time() - 3600
+        for path in self.target.iterdir():
+            os.utime(path, (old, old))
+        state, text = self.window.auto_import_save([self.other])
+        self.assertEqual(state, 'ok')
+        self.assertIn('Your previous saves:', text)
+        self.assertEqual(saves.SaveSet('', self.target).names, ['Other'])
+        self.assertTrue(list((self.user / 'save_backups').glob('*.zip')))
+
+    def test_newer_saves_of_this_port_stay(self):
+        make_save(self.target, name='Mine')
+        old = time.time() - 3600
+        for path in self.other.files:
+            os.utime(path, (old, old))
+        other = saves.SaveSet('shadPS4', self.other.folder)
+        self.assertIsNone(self.window.auto_import_save([other]))
+        self.assertEqual(saves.SaveSet('', self.target).names, ['Mine'])
+
+
 class TrophyImportWindowTests(unittest.TestCase):
     """Achievements > Bring achievements from another installation, after the search, as the window does it
     (bbport_launcher_win.Launcher.offer_trophies)."""
