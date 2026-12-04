@@ -1723,7 +1723,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         words = tk.Frame(brand, bg=BG)
         words.pack(side='left', fill='x')
         tk.Label(words, text='LONE HUNTER', bg=BG, fg=theme.TEXT_STRONG, font=(theme.HEAD_BOLD, 14)).pack(anchor='w')
-        tk.Label(words, text='BLOODBORNE LAUNCHER', bg=BG, fg=GOLD, font=(theme.HEAD, 8)).pack(anchor='w')
+        tk.Label(words, text='BBPORT OFFLINE FORK', bg=BG, fg=GOLD, font=(theme.HEAD, 8)).pack(anchor='w')
         # The original port and its author are named in What's new, the README and the licences (GPL: a modified
         # version, marked as such).
         self.byline = tk.Label(side, text=f'v{VERSION_TEXT}', bg=BG, fg=MUTED, justify='left', font=(theme.BODY, 9))
