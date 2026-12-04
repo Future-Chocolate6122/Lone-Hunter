@@ -136,6 +136,7 @@ class LauncherTests(unittest.TestCase):
             original = Path(folder) / 'bbport-launcher' / 'settings.json'
             original.parent.mkdir()
             original.write_text(json.dumps({'game_dir': 'D:/Games/CUSA03173', 'fullscreen': True, 'online': True,
+                                            'ui_mode': 'expert',
                                             'supermedo_npid': 'hunter', 'supermedo_pass': 'secret',
                                             'party_key': 'abc', 'bbsc_difficulty': 'hard'}), encoding='utf-8')
             with mock.patch.object(L, 'CONFIG_FILE', Path(folder) / 'lonehunter-launcher' / 'settings.json'), \

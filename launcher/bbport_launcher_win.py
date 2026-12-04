@@ -608,6 +608,7 @@ def original_settings():
     if not isinstance(settings, dict):
         return {}
     kept = {key: value for key, value in settings.items() if not legacy_key(key)}
+    kept.pop('ui_mode', None)  # Lone Hunter starts in the simple view (Expert view on the side bar)
     note = f'Settings: taken over from {ORIGINAL_CONFIG_FILE} (without its online settings)'
     if note not in textfile.REPAIRS:  # settings.json is read more than once before it is first written
         textfile.REPAIRS.append(note)
@@ -1118,8 +1119,7 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                 self.app['low_latency'] = 'auto'
             self.app['low_latency_auto'] = True
         if self.app.get('ui_mode') not in ('simple', 'expert'):
-            # Set up with an earlier launcher: every page as before (expert). New: the simple view.
-            self.app['ui_mode'] = 'expert' if saved.get('setup_done') or saved.get('game_dir') else 'simple'
+            self.app['ui_mode'] = 'simple'  # the simple view by default; Expert view on the side bar shows every page
         # A folder without bbport.ini yet (a new installation, a test build beside the old one) gets the
         # settings for this PC once it is rated (auto_settings), not the fixed defaults.
         self.ini_new = not ini_path().exists()
@@ -2406,8 +2406,6 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         key = ('hero', w, h) + tuple((cx, cw, line) for cx, cw, _t, _f, line, _g in chips)
         self.banner_image = self.theme.cached(key, art)
         c.create_image(0, 0, image=self.banner_image, anchor='nw')
-        c.create_text(x, y, text=_('native port · Windows', 'нативный порт · Windows').upper(), anchor='w',
-                      fill=GOLD, font=(theme.HEAD, 10))
         c.create_text(x - px(2), y + px(42), text='Bloodborne', anchor='w', fill=theme.TEXT_STRONG,
                       font=(theme.HEAD_BOLD, 40))
         self.banner_spots = []
