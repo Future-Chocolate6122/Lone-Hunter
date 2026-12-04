@@ -74,7 +74,7 @@ done
 # Python's network modules stay out of the frozen launcher: nothing of it may open a connection
 # (tests/test_no_network.py), and without them nothing can.
 excluded=()
-for module in socket _socket ssl _ssl select selectors http urllib.request urllib.error xmlrpc ftplib smtplib \
+for module in socket _socket ssl _ssl _hashlib select selectors http urllib.request urllib.error xmlrpc ftplib smtplib \
               poplib imaplib socketserver webbrowser asyncio; do
     excluded+=(--exclude-module "$module")
 done

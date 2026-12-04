@@ -27,26 +27,18 @@ NETWORK_DLLS = {'ws2_32.dll', 'wsock32.dll', 'mswsock.dll', 'wininet.dll', 'winh
                 'secur32.dll_network'}
 # file name pattern -> why its network import is harmless in Lone Hunter. Kept short and specific.
 NETWORK_ALLOWED = {
-    # MSYS2's FFmpeg is built with its network protocols. The game's video player opens media with
-    # protocol_whitelist=file (avplayer_source.cpp), so FFmpeg refuses any address; nothing else calls it.
-    'avformat-*.dll': 'FFmpeg: network protocols compiled in, never used (protocol_whitelist=file)',
-    # FFmpeg's own dependencies for those protocols (MSYS2 builds): loaded with avformat, never called.
-    'libssh*.dll': 'FFmpeg dependency (sftp protocol), never used (protocol_whitelist=file)',
-    'libsrt*.dll': 'FFmpeg dependency (srt protocol), never used (protocol_whitelist=file)',
-    'librist*.dll': 'FFmpeg dependency (rist protocol), never used (protocol_whitelist=file)',
-    'libzmq*.dll': 'FFmpeg dependency (zmq filter), never used',
-    'libgnutls*.dll': 'FFmpeg dependency (TLS for its network protocols), never used (protocol_whitelist=file)',
-    'libgnutls-*.dll': 'FFmpeg dependency (TLS for its network protocols), never used (protocol_whitelist=file)',
-    'libbluray*.dll': 'FFmpeg dependency (Blu-ray reading), no connection',
-    'libcurl*.dll': 'FFmpeg dependency, never used (protocol_whitelist=file)',
     # The Python interpreter's DLL links the socket API for its socket module, which the frozen launcher
     # does not carry (checked below) and never imports (tests/test_no_network.py).
     'python3*.dll': 'Python interpreter: socket module excluded from the bundle and never imported',
+    # Tk needs Tcl, and Tcl has a socket command of its own (netapi32: the user name in tcl_platform). The
+    # launcher hides that command as it starts (hide_tcl_socket) and runs no Tcl script but Tk's.
+    'tcl9*.dll': 'Tcl: its socket command, hidden at start (hide_tcl_socket) and never used',
 }
 REMOVED = ('seamless', 'bbsc', 'bb-probe-seamless.exe', 'bbsc-launch.exe', 'licenses/wepoll-LICENSE.txt',
            'licenses/cpp-httplib-LICENSE.txt', 'licenses/online-code-NOTICE.md', 'licenses/protobuf-LICENSE.txt',
            'licenses/openssl-LICENSE.txt', 'licenses/miniupnpc-LICENSE.txt', 'licenses/abseil-cpp-LICENSE.txt')
-PYTHON_NETWORK = ('_socket*.pyd', '_ssl*.pyd', 'select*.pyd', 'libssl*.dll')  # libcrypto: hashlib's hashes, no network
+# Python's network and TLS modules, and OpenSSL (hashlib uses Python's own hashes: _hashlib is excluded too).
+PYTHON_NETWORK = ('_socket*.pyd', '_ssl*.pyd', 'select*.pyd', '_hashlib*.pyd', 'libssl*.dll', 'libcrypto*.dll')
 
 
 def load(name, path):
@@ -125,7 +117,7 @@ def binary_problems(package):
 def removed_problems(package):
     problems = [f'removed feature still packaged: {name}' for name in REMOVED if (package / name).exists()]
     for pattern in PYTHON_NETWORK:
-        problems += [f'network module of Python in the launcher: {p.relative_to(package).as_posix()}'
+        problems += [f'network or TLS module in the package: {p.relative_to(package).as_posix()}'
                      for p in package.rglob(pattern)]
     return problems
 

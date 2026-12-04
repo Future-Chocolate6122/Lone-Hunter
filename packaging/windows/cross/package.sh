@@ -7,7 +7,8 @@
 #
 # Needs: nix (LLVM 22, glslang, Wine), python3, git, zstd, gpg and network access to repo.msys2.org and
 # www.python.org (build time only). What it does:
-#  1. the MSYS2 CLANG64 libraries, each package's signature checked against MSYS2's keyring (msys2_fetch.py);
+#  1. the MSYS2 CLANG64 libraries, each package's signature checked against MSYS2's keyring (msys2_fetch.py), and
+#     Lone Hunter's own FFmpeg, without network or external libraries, from its signed source (build_ffmpeg.sh);
 #  2. the engine (bb-probe.exe and its helpers) cross-compiled with clang (clang64.cmake);
 #  3. fsr4vk built from source (../build_fsr4vk.sh) unless out/fsr4vk already holds the pinned build;
 #  4. the launcher frozen by PyInstaller in Wine with the official Windows Python, without its network modules;
@@ -23,7 +24,7 @@ PYTHON_VERSION=3.14.10
 PYTHON_ZIP=python-$PYTHON_VERSION-amd64.zip
 PYTHON_SHA256=cc28026a650970cc1570bb127312f1f9634eb67abfe157ae6ca1acbbc627d091
 MSYS2_PACKAGES=(crt-git headers-git libc++ libunwind compiler-rt winpthreads vulkan-headers vulkan-loader
-                vulkan-memory-allocator sdl3 fmt boost robin-map xxhash ffmpeg zydis spirv-headers)
+                vulkan-memory-allocator sdl3 fmt boost robin-map xxhash zydis spirv-headers)  # FFmpeg: build_ffmpeg.sh
 
 # ---- tools -------------------------------------------------------------------------------------------------------
 tools=$work/tools
@@ -35,18 +36,20 @@ nixtool() {  # name package...: a link to that program from nixpkgs
     [[ -x $path ]] || { echo "cross: $name not found in nixpkgs" >&2; exit 1; }
     ln -sf "$path" "$tools/$name"
 }
-for t in clang clang++ ld.lld lld-link llvm-ar llvm-ranlib llvm-rc llvm-windres llvm-strip llvm-dlltool; do
+for t in clang clang++ ld.lld lld-link llvm-ar llvm-nm llvm-ranlib llvm-rc llvm-windres llvm-strip llvm-dlltool; do
     nixtool "$t" llvmPackages_22.clang-unwrapped llvmPackages_22.lld llvmPackages_22.llvm
 done
 nixtool glslang glslang
 nixtool glslangValidator glslang
 nixtool wine wineWow64Packages.stable
+nixtool nasm nasm
 # A host Python with pefile, for copy_dlls.py and verify_package.py.
 hostpy=$(nix-shell -p 'python3.withPackages (p: [ p.pefile ])' --run 'command -v python3' 2>/dev/null | tail -1)
 "$hostpy" -c 'import pefile' || { echo 'cross: no Python with pefile' >&2; exit 1; }
 
 # ---- MSYS2 libraries (signatures checked) ------------------------------------------------------------------------
 sysroot=$work/msys2
+rm -rf "$sysroot"  # nothing left over from an earlier set of packages
 python3 -I packaging/windows/cross/msys2_fetch.py "$work/msys2-cache" "$sysroot" "${MSYS2_PACKAGES[@]}"
 clang64=$sysroot/clang64
 resource=$work/resource
@@ -55,6 +58,7 @@ ln -s "$("$tools/clang" -print-resource-dir)/include" "$resource/include"
 ln -s "$(ls -d "$clang64"/lib/clang/*/lib/windows | head -1)" "$resource/lib/windows"
 python3 packaging/windows/cross/header_case.py "$clang64/include" "$work/header-case" gpu src third_party tools
 export LH_LLVM=$tools LH_SYSROOT=$sysroot LH_RESOURCE=$resource LH_CASE=$work/header-case
+PATH=$tools:$PATH bash packaging/windows/cross/build_ffmpeg.sh "$work" "$sysroot"
 
 # ---- the engine --------------------------------------------------------------------------------------------------
 for patch in gpu/patches/fsr-vulkan/*.patch; do
@@ -92,8 +96,8 @@ for module in argparse base64 bisect collections contextlib hashlib json re shut
     hidden+=(--hidden-import "$module")
 done
 excluded=()  # as package.sh: nothing of the launcher may open a connection, and without these nothing can
-for module in socket _socket ssl _ssl select selectors http urllib.request urllib.error xmlrpc ftplib smtplib \
-              poplib imaplib socketserver webbrowser asyncio; do
+for module in socket _socket ssl _ssl _hashlib select selectors http urllib.request urllib.error xmlrpc ftplib \
+              smtplib poplib imaplib socketserver webbrowser asyncio; do
     excluded+=(--exclude-module "$module")
 done
 rm -rf out/pyi-check out/pyi-check-work out/pyi-dist out/pyi-work
@@ -150,6 +154,8 @@ else
     echo 'cross: DLSS bridge not built (packaging/windows/build_dlss.sh): no DLSS in this package' >&2
 fi
 mkdir -p "$dest/licenses" "$dest/docs/benchmarks"
+cp -r "$work/ffmpeg-licence" "$dest/licenses/FFmpeg"  # LGPL 2.1+: BUILD.txt names the source, which is in dist/
+cp "$work"/ffmpeg-*.tar.xz dist/
 cp packaging/windows/licenses/*.txt packaging/windows/licenses/AMD-FSR-SDK-*.md "$dest/licenses/"
 cp data/local_chalice/LICENSE-BB.Chalices.Reborn.txt "$dest/licenses/"
 cp launcher/assets/fonts/Cinzel-OFL.txt "$dest/licenses/Cinzel-OFL.txt"

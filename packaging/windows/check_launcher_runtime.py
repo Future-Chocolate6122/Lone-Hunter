@@ -21,11 +21,11 @@ def bundle_files(folder):
     require(folder.is_dir(), f'Runtime bundle is missing: {folder}')
     native = [p for p in folder.rglob('*') if p.is_file() and p.suffix.lower() in ('.pyd', '.dll')]
     names = {p.name.lower() for p in native}
-    # Lone Hunter's launcher is frozen without Python's network modules (package.sh, --exclude-module). libcrypto
-    # stays: hashlib's SHA-256 uses it, and it has no network code (TLS is libssl's).
+    # Lone Hunter's launcher is frozen without Python's network and TLS modules, and without OpenSSL: hashlib
+    # uses Python's own hashes (package.sh, --exclude-module).
     for name in names:
-        require(not name.startswith(('_ssl', '_socket', 'select', 'libssl')),
-                f'network module in the check bundle: {name}')
+        require(not name.startswith(('_ssl', '_socket', 'select', '_hashlib', 'libssl', 'libcrypto')),
+                f'network or TLS module in the check bundle: {name}')
     require(f'python{sys.version_info.major}{sys.version_info.minor}.dll' in names,
             'Python DLL missing from the check bundle')
     data = [p for name in ('_tcl_data', '_tk_data') for p in (folder / name).rglob('*') if p.is_file()]
@@ -44,6 +44,9 @@ def compare_bundles(own, other):
 
 def check_tcl(interpreter, bundle=None):
     require(bool(interpreter.eval('info patchlevel')), 'Tcl did not initialize')
+    # As the launcher does (hide_tcl_socket): Tcl's socket command hidden.
+    interpreter.call('interp', 'hide', '', 'socket')
+    require(not interpreter.call('info', 'commands', 'socket'), 'Tcl socket command still visible')
     if bundle is None:
         return
     library = interpreter.eval('info library')
@@ -63,7 +66,10 @@ def check(against=None):
     import tkinter.font
     from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageStat, ImageTk
 
-    for module in ('socket', 'ssl', 'http.client', 'urllib.request', 'webbrowser'):
+    import hashlib
+    for name, digest in (('sha256', 'e3b0c442'), ('sha1', 'da39a3ee'), ('blake2b', '786a02f7')):
+        require(hashlib.new(name, b'').hexdigest().startswith(digest), f'hashlib.{name} failed')
+    for module in ('socket', 'ssl', '_hashlib', 'http.client', 'urllib.request', 'webbrowser'):
         try:
             __import__(module)
         except ImportError:

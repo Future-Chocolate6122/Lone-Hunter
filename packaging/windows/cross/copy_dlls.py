@@ -44,13 +44,14 @@ def copy(bin_dir, dest, programs):
 
 
 def licenses(sysroot, bin_dir, out):
-    """Each package (sysroot/../msys2-cache/*.pkg.tar.zst) that holds one of BIN's DLLs: its share/licenses."""
+    """Each package extracted into SYSROOT (its PACKAGES.txt; the files are in sysroot/../msys2-cache) that holds
+    one of BIN's DLLs: its share/licenses. DLLs built here (FFmpeg) bring their own licence."""
     sysroot, out = Path(sysroot), Path(out)
     wanted = {p.name.lower() for p in Path(bin_dir).glob('*.dll')}
     cache = sysroot.parent / 'msys2-cache'
     out.mkdir(parents=True, exist_ok=True)
     found = 0
-    for pkg in sorted(cache.glob('*.pkg.tar.zst')):
+    for pkg in [cache / name for name in (sysroot / 'PACKAGES.txt').read_text().split()]:
         data = subprocess.run(['zstd', '-dc', str(pkg)], capture_output=True, check=True).stdout
         with tarfile.open(fileobj=io.BytesIO(data)) as tar:
             names = tar.getnames()

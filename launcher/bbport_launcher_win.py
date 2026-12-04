@@ -5206,6 +5206,14 @@ def restore_benchmark_backup(user):
                             + (f"; the test's save is kept in {aside}" if aside is not None else ''))
 
 
+def hide_tcl_socket(interp):
+    """Tcl, which Tk runs on, has a socket command of its own: the only way left to a connection in the launcher's
+    process. Nothing uses it; hidden, no Tcl script can call it."""
+    interp.tk.call('interp', 'hide', '', 'socket')
+    if interp.tk.call('info', 'commands', 'socket'):
+        raise RuntimeError('Tcl socket command still visible')
+
+
 def main():
     global LANG
     args = sys.argv[1:]
@@ -5244,6 +5252,7 @@ def main():
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
     root = tk.Tk()
+    hide_tcl_socket(root)
     launcher = Launcher(root, tk, ttk, filedialog, messagebox)
     root.report_callback_exception = launcher.callback_error  # never invisible (a test keeps its own)
     bring_to_front_on_request(lambda: launcher.ui_calls.put(launcher.bring_back))

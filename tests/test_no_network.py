@@ -145,6 +145,56 @@ class LauncherTests(unittest.TestCase):
             self.assertIn('secret', original.read_text(encoding='utf-8'))  # the original's file is left as it is
 
 
+class PackageTests(unittest.TestCase):
+    """What the package carries besides Lone Hunter's own code."""
+
+    def test_tcl_has_no_socket_command_in_the_launcher(self):
+        sys.path.insert(0, str(ROOT / 'launcher'))
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        try:
+            import bbport_launcher_win as L
+        except AttributeError as error:
+            self.skipTest(f'the Windows launcher needs Windows: {error}')
+        import tkinter
+        interp = tkinter.Tcl()
+        self.assertTrue(interp.tk.call('info', 'commands', 'socket'))
+        L.hide_tcl_socket(interp)
+        self.assertFalse(interp.tk.call('info', 'commands', 'socket'))
+        with self.assertRaises(tkinter.TclError):
+            interp.tk.call('socket', '127.0.0.1', '9')
+        self.assertIn('hide_tcl_socket(root)', (ROOT / 'launcher' / 'bbport_launcher_win.py').read_text())
+
+    def test_the_launcher_is_frozen_without_network_tls_or_openssl(self):
+        for script in ('packaging/windows/package.sh', 'packaging/windows/cross/package.sh'):
+            text = (ROOT / script).read_text(encoding='utf-8')
+            excluded = re.search(r'for module in ([^;]+); do\s+excluded\+=', text).group(1).split()
+            for module in ('socket', '_socket', 'ssl', '_ssl', '_hashlib', 'select', 'http', 'urllib.request',
+                           'webbrowser', 'asyncio'):
+                self.assertIn(module, excluded, f'{script}: {module}')
+
+    def test_ffmpeg_is_built_without_network(self):
+        build = (ROOT / 'packaging/windows/cross/build_ffmpeg.sh').read_text(encoding='utf-8')
+        build = re.search(r'config=\(([^)]*)\)', build).group(1)  # the configure options
+        for option in ('--disable-network', '--disable-protocols', '--enable-protocol=file', '--disable-autodetect',
+                       '--disable-encoders', '--disable-muxers', '--disable-avdevice'):
+            self.assertIn(option, build)
+        self.assertNotIn('--enable-gpl', build)
+        self.assertNotIn('ffmpeg', re.search(r'MSYS2_PACKAGES=\(([^)]*)\)',
+                                             (ROOT / 'packaging/windows/cross/package.sh').read_text()).group(1))
+
+    def test_only_python_and_tcl_may_import_a_network_library(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('verify_package', ROOT / 'packaging/windows/verify_package.py')
+        try:
+            verify = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(verify)
+        except ImportError as error:  # pefile
+            self.skipTest(str(error))
+        self.assertEqual(sorted(verify.NETWORK_ALLOWED), ['python3*.dll', 'tcl9*.dll'])
+        for pattern in ('_hashlib*.pyd', 'libcrypto*.dll', 'libssl*.dll', '_socket*.pyd', '_ssl*.pyd'):
+            self.assertIn(pattern, verify.PYTHON_NETWORK)
+
+
 class EngineTests(unittest.TestCase):
     """The engine's own code: no socket, name lookup, HTTP or TLS call, and no network library in its build."""
 
