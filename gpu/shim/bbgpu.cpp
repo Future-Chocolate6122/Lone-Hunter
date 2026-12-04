@@ -10,7 +10,6 @@
 #include <algorithm>
 #include <atomic>
 #include <condition_variable>
-#include <boost/asio/io_context.hpp>
 #include "common/polyfill_thread.h"
 #include "video_core/renderdoc.h"
 #include <cstring>
@@ -25,6 +24,7 @@
 #include "common/logging/log.h"
 #include "common/rdtsc.h"
 #include "core/libraries/kernel/orbis_error.h"
+#include "core/libraries/kernel/steady_timer.h"
 #include "core/libraries/libs.h"
 #include "core/memory.h"
 #include "core/signals.h"
@@ -387,32 +387,17 @@ extern "C" unsigned bbgpu_symbol_count(void) {
     return unsigned(g_symbols.size());
 }
 
-// Kernel service thread: runs boost::asio timers for equeue timer events.
+// Kernel service thread: runs the equeue's timer events (steady_timer.h; Boost.Asio's io_context started Winsock).
 namespace Libraries::Kernel {
-boost::asio::io_context io_context;
-static std::mutex m_asio_req;
-static std::condition_variable_any cv_asio_req;
-static std::atomic<u32> asio_requests;
 static std::jthread service_thread;
 
 void KernelSignalRequest() {
-    std::unique_lock lock{m_asio_req};
-    ++asio_requests;
-    cv_asio_req.notify_one();
+    TimerService::Instance().Notify();
 }
 
 static void KernelServiceThread(std::stop_token stoken) {
     Common::SetCurrentThreadName("bb:kernel_service");
-    while (!stoken.stop_requested()) {
-        {
-            std::unique_lock lock{m_asio_req};
-            cv_asio_req.wait(lock, stoken, [] { return asio_requests != 0; });
-        }
-        if (stoken.stop_requested()) break;
-        io_context.run();
-        io_context.restart();
-        asio_requests = 0;
-    }
+    TimerService::Instance().Run(stoken);
 }
 
 void StartKernelService() {

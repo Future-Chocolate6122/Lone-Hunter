@@ -7,7 +7,7 @@
 #include <mutex>
 #include <string>
 #include <vector>
-#include <boost/asio/steady_timer.hpp>
+#include "core/libraries/kernel/steady_timer.h"  // Lone Hunter: no Boost.Asio (Winsock)
 
 #include <unordered_map>
 #include "common/rdtsc.h"
@@ -87,7 +87,7 @@ struct EqueueEvent {
     void* data = nullptr;
     std::chrono::steady_clock::time_point time_added;
     std::chrono::nanoseconds timer_interval;
-    std::unique_ptr<boost::asio::steady_timer> timer;
+    std::unique_ptr<SteadyTimer> timer;
 
     void Clear() {
         is_triggered = false;

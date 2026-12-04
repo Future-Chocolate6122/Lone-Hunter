@@ -169,6 +169,14 @@ class EngineTests(unittest.TestCase):
                      'httplib', 'wepoll'):
             self.assertNotIn(name, build, name)
 
+    def test_no_asio(self):
+        """Boost.Asio's io_context starts Winsock on Windows (WSAStartup): ws2_32.dll in the game's imports. The
+        event queue's timers are steady_timer.h instead."""
+        found = [str(p.relative_to(ROOT)) for folder in ('src', 'gpu') for p in sorted((ROOT / folder).rglob('*'))
+                 if 'third_party' not in p.parts and p.suffix in ('.c', '.cpp', '.h', '.hpp')
+                 and re.search(r'boost/asio|boost::asio', p.read_text(encoding='utf-8', errors='replace'))]
+        self.assertEqual(found, [])
+
     def test_the_game_gets_the_offline_answers_only(self):
         services = (ROOT / 'src' / 'runtime_services.c').read_text(encoding='utf-8')
         self.assertNotIn('BB_ONLINE', services)

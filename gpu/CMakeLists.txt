@@ -321,6 +321,11 @@ if (WIN32)
 endif()
 
 # Explicit test targets; neither launches the game nor needs a Vulkan device.
+# The equeue timer without Boost.Asio (Lone Hunter): ninja steady-timer-test && ./steady-timer-test
+add_executable(steady-timer-test EXCLUDE_FROM_ALL ../tests/test_steady_timer.cpp)
+target_include_directories(steady-timer-test PRIVATE shim)
+target_compile_options(steady-timer-test PRIVATE -UNDEBUG)
+target_link_libraries(steady-timer-test PRIVATE -pthread)
 add_executable(hang-snapshot-test EXCLUDE_FROM_ALL ../tests/test_hang_snapshot.cpp)
 target_compile_options(hang-snapshot-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
 target_include_directories(hang-snapshot-test PRIVATE ..)
