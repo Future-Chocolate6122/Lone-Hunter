@@ -1,20 +1,42 @@
-# Lone Hunter: Bloodborne para Windows, sin conexión
+<p align="center">
+  <img src="launcher/assets/emblem.png" alt="Emblema de Lone Hunter" width="130">
+</p>
 
-> **El objetivo de Lone Hunter es ofrecer una alternativa offline al launcher de Supermedo.**
-> Es el mismo port de Bloodborne para PC, con el mismo juego, los mismos gráficos y el mismo launcher, pero
-> **sin ninguna conexión de red**. Ni el launcher ni el juego se conectan nunca a internet: no hay juego online,
-> ni cuentas, ni comprobación de actualizaciones, ni descargas. Todo lo que necesita el juego va en el paquete, y
-> cada archivo de terceros se ha revisado antes de incluirlo ([docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md)).
+<h1 align="center">Lone Hunter</h1>
 
-Lone Hunter es una versión modificada de [Bloodborne for Windows](https://github.com/Supermedo/bloodborne_pc) de
-Supermedo (bbport 1.9.8.6). El juego original de PlayStation 4 se ejecuta directamente en tu PC: su propio código
-x86-64 corre de forma nativa y los gráficos se traducen a Vulkan.
+<p align="center">
+  <b>Bloodborne en tu PC, sin conexión a internet</b><br>
+  La alternativa offline al launcher de Supermedo
+</p>
 
-> **No incluye archivos del juego.** Necesitas tu propio volcado desencriptado de Bloodborne, de cualquier edición
-> (EE. UU. CUSA00900, Europa CUSA00207, las ediciones Game of the Year como CUSA03173…), en SELF o ELF. Para los
-> parches de la comunidad (60/90 FPS o sin límite, resolución, efectos) hace falta la versión 1.09; las demás
-> funcionan a 30 FPS.
-> Este proyecto no está afiliado a Sony Interactive Entertainment ni a FromSoftware.
+<p align="center">
+  Windows 10/11 · Vulkan 1.3 · NVIDIA DLSS · AMD FSR 4 · 13 idiomas · GPL v3
+</p>
+
+<p align="center">
+  <a href="#cómo-jugar">Cómo jugar</a> ·
+  <a href="#requisitos">Requisitos</a> ·
+  <a href="#qué-cambia-respecto-al-port-original">Qué cambia</a> ·
+  <a href="#compilar-desde-el-código-fuente">Compilar</a> ·
+  <a href="#licencias">Licencias</a>
+</p>
+
+---
+
+**Lone Hunter** es el port de Bloodborne para PC preparado para funcionar **sin ninguna conexión de red**: el mismo
+juego, los mismos gráficos y el mismo launcher, pero sin juego online, cuentas, actualizaciones ni descargas. Todo lo
+que necesita el juego va en el paquete, y cada archivo de terceros se ha revisado antes de incluirlo
+([docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md)).
+
+Es una versión modificada de [Bloodborne for Windows](https://github.com/Supermedo/bloodborne_pc) de Supermedo
+(bbport 1.9.8.6). El juego original de PlayStation 4 se ejecuta directamente en tu PC: su propio código x86-64 corre
+de forma nativa y los gráficos se traducen a Vulkan.
+
+> [!IMPORTANT]
+> **No incluye el juego.** Necesitas tu propio volcado desencriptado de Bloodborne, de cualquier edición (EE. UU.
+> CUSA00900, Europa CUSA00207, las ediciones Game of the Year como CUSA03173…), en SELF o ELF. Para los parches de
+> la comunidad (60/90 FPS o sin límite, resolución, efectos) hace falta la versión 1.09; las demás funcionan a
+> 30 FPS. Este proyecto no está afiliado a Sony Interactive Entertainment ni a FromSoftware.
 
 ## ¿Por qué una versión offline?
 
@@ -26,8 +48,7 @@ es para quien quiere jugar solo, sin cuentas y con la seguridad de que nada sale
   conexiones.
 - **Nada se descarga mientras juegas**: los archivos de FSR 4, fsr4vk y DLSS vienen en el paquete, comprobados
   archivo por archivo.
-- **Todo se puede comprobar**: con los tests del repositorio, con la verificación del paquete y en tu propio PC
-  con el firewall de Windows.
+- **Todo se puede comprobar**: con los tests del repositorio y con la verificación del paquete.
 
 ## Qué cambia respecto al port original
 
@@ -52,9 +73,13 @@ partidas y copias de seguridad, controles, el menú del juego, trofeos) funciona
   experta.
 - **Asistente de primer inicio:** comprueba los archivos del juego (un `eboot.bin` 1.09 limpio, una carpeta
   completa) y tu PC, ajusta la imagen a tu hardware y a tu objetivo, configura teclado o mando y, si encuentra
-  partidas de otras versiones, te pregunta si quieres cargarlas.
+  partidas de otras versiones, te pregunta si quieres importarlas.
 - **Tu objetivo en lugar de jerga gráfica:** Silencioso (720p, 60 FPS, el mínimo trabajo para la tarjeta
-  gráfica), Fluido (hasta 120 FPS) o Equilibrado (60 FPS estables con la mejor imagen).
+  gráfica), Fluido (hasta 120 FPS, reconstruido a la resolución de tu monitor) o Equilibrado (60 FPS estables con
+  la mejor imagen). Si cambias algo a mano, pasa a **Personalizado**; la tabla de ajustes se edita en el propio
+  launcher, incluida la resolución desde la que se reescala.
+- **Como máximo 120 FPS en pantalla**, también con generación de fotogramas (por encima, el juego da pequeños
+  tirones), salvo que elijas otro límite a mano.
 - **Partidas de otras versiones:** los personajes de shadPS4, del port de Awaken o de una exportación de PS4 se
   encuentran y se importan (antes se hace una copia de seguridad de las tuyas). Los ajustes del launcher original
   se importan una vez, sin sus datos online ni contraseñas.
@@ -63,7 +88,7 @@ partidas y copias de seguridad, controles, el menú del juego, trofeos) funciona
 - **NVIDIA DLSS** (reescalado y generación de fotogramas) en tarjetas GeForce RTX, **AMD FSR 3.1, FSR 4 y
   FSR 4.1.1**, TAA nativo.
 - **AMD ML-FG 4.0.1** en las RX 9000 compatibles, además de la generación de fotogramas de FSR 3.1 y DLSS.
-- **Frecuencia de imagen sin límite** con tope, o 30/60/90 FPS; salida de 720p a 4K.
+- **Frecuencia de imagen** hasta 120 FPS, o 30/60/90 FPS; salida de 720p a 4K.
 - **Página de trucos**, efectos del juego activables, campo de visión de 30 a 90 grados.
 - **Mods y parches de terceros**, cargados sin modificar tus archivos del juego; **DLC** desde tu volcado.
 - **Mando y teclado y ratón**, con controles reasignables ([docs/INPUT.md](docs/INPUT.md)).
@@ -87,7 +112,7 @@ Dentro del juego, **Insert** (o **L3+R3** en el mando) abre el menú de ajustes.
 [README-Windows.txt](packaging/windows/README-Windows.txt) del paquete tiene los detalles (DLC, teclado,
 carpetas de datos, reescaladores).
 
-## Sin conexión, y cómo comprobarlo
+## Sin conexión
 
 - **En el código:** el código online, de actualizaciones y de descargas se ha eliminado, no desactivado. El motor
   no tiene código de sockets, HTTP ni TLS y no enlaza ninguna librería de red; el launcher no importa ningún
@@ -96,22 +121,46 @@ carpetas de datos, reescaladores).
 - **En el paquete:** `packaging/windows/verify_package.py` se niega a crear el zip si algún archivo de terceros no
   coincide con [third_party/MANIFEST.json](third_party/MANIFEST.json) o si algún programa o librería importa una
   librería de red sin un motivo documentado.
-- **En tu PC:** bloquea `Bloodborne.exe` y `bin\bb-probe.exe` en el Firewall de Windows Defender (los comandos
-  están en README-Windows.txt); el juego funciona igual. El Monitor de recursos o TCPView muestran que ninguno de
-  los dos abre nunca una conexión.
 
 ## Compilar desde el código fuente
 
-El paquete se compila en Linux (cualquier distribución con nix), con compilación cruzada para Windows:
+El paquete de Windows se compila en **Linux** (probado en Ubuntu 24.04 x86-64), con compilación cruzada. El
+compilador, Wine y el resto de herramientas los aporta [nix](https://nixos.org/download/); fsr4vk se compila con el
+MinGW-w64 de Ubuntu para que el resultado sea reproducible.
+
+**1. Requisitos** (Ubuntu 24.04):
+
+```bash
+sudo apt install git curl unzip zstd gnupg python3 python3-pip build-essential g++-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64
+```
+
+Además, [nix](https://nixos.org/download/) con el canal `nixpkgs-unstable` (el que deja el instalador oficial; el
+script usa LLVM 22 y Wine de ahí) y, para incluir DLSS, [Rust](https://rustup.rs) (el script instala con `cargo` la
+herramienta `xwin`). Hacen falta unos 10 GB libres y, la primera vez, entre 30 y 60 minutos.
+
+**2. El código, con sus submódulos:**
+
+```bash
+git clone --recursive https://github.com/Future-Chocolate6122/lone-hunter.git
+```
+
+```bash
+cd lone-hunter
+```
+
+**3. El paquete:**
 
 ```bash
 LH_ACCEPT_MSVC_LICENSE=1 bash packaging/windows/cross/package.sh
 ```
 
 `LH_ACCEPT_MSVC_LICENSE=1` indica que aceptas la licencia de Microsoft de las librerías de Visual C++ y del SDK de
-Windows con las que se compila el puente de DLSS; sin esa variable, el paquete sale sin DLSS. Durante la
-compilación necesita acceso a repo.msys2.org, www.python.org, PyPI y github.com (y a los servidores de descarga de
-Microsoft para DLSS). El script:
+Windows con las que se compila el puente de DLSS; sin esa variable, el paquete sale sin DLSS.
+
+Durante la compilación (nunca al jugar) descarga, comprobando firmas o hashes: las librerías de MSYS2
+(repo.msys2.org), el Python oficial para Windows (www.python.org) y PyInstaller (PyPI), el código de fsr4vk, Vulkan y
+DLSS y los recursos de FSR 4 y AMD (github.com y raw.githubusercontent.com), `xwin` (crates.io) y, para DLSS, las
+librerías de Visual C++ y del SDK de Windows (servidores de Microsoft). El script:
 
 1. descarga las librerías CLANG64 de MSYS2 y comprueba la firma de cada paquete con el llavero de MSYS2;
 2. compila FFmpeg sin red desde su código fuente firmado;
@@ -120,7 +169,7 @@ Microsoft para DLSS). El script:
 5. empaqueta el launcher con el Python oficial para Windows (bajo Wine), sin los módulos de red de Python;
 6. verifica el paquete (`verify_package.py`) y lo comprime.
 
-El resultado es `dist/lonehunter-windows.zip` y, a su lado, el código fuente de fsr4vk y de FFmpeg.
+El resultado queda en `dist/`: `lonehunter-windows.zip` y, a su lado, el código fuente de FFmpeg y de fsr4vk.
 
 Los scripts de compilación para Windows del port original (`build.sh` y `packaging/windows/package.sh` en MSYS2,
 `packaging/windows/build_dlss.sh` con Visual Studio) se conservan como referencia, pero no son la compilación de
@@ -146,22 +195,6 @@ Lone Hunter: usan el FFmpeg de MSYS2, que trae librerías de red, y `verify_pack
   del repositorio.
 - Bloodborne es una marca de Sony Interactive Entertainment. NVIDIA, GeForce RTX y DLSS son marcas de NVIDIA
   Corporation.
-
-## Colaborar
-
-Las contribuciones son bienvenidas. Para que Lone Hunter siga siendo una alternativa offline fiable:
-
-- **Ninguna conexión de red, nunca.** No se aceptan cambios que añadan código de red, descargas, telemetría ni
-  actualizaciones automáticas. `tests/test_no_network.py` y `packaging/windows/verify_package.py` lo comprueban.
-- **Abre un issue antes de un cambio grande**, para hablarlo primero. Para errores, adjunta el informe de
-  «Guardar un informe» (Ayuda) o el archivo `user\last_run.log`.
-- **Trabaja en una rama y abre un pull request** con una descripción de qué cambia y por qué.
-- **Pasa los tests** antes de enviar el cambio (`python -m pytest tests`); añade tests para lo que cambies.
-- **Textos del launcher en los 13 idiomas:** los textos nuevos van traducidos en
-  `launcher/bbport_lang_lonehunter.py`.
-- **Componentes de terceros:** cualquier archivo nuevo debe revisarse (firma, importaciones, origen) y fijarse por
-  hash en `third_party/MANIFEST.json`, documentándolo en `docs/SECURITY_REVIEW.md`.
-- Al contribuir aceptas que tu aportación se publique bajo la misma licencia que el proyecto (GNU GPL).
 
 ## Créditos
 
