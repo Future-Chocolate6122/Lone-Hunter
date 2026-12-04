@@ -13,7 +13,6 @@ UI = {'de': {
     'System & tests': 'System & Tests', 'EXPERT': 'EXPERTE', 'Expert view': 'Expertenmodus', 'Search…': 'Suchen…',
     'problem': 'Problem', 'Ctrl+F': 'Strg+F', 'Performance: {}': 'Leistung: {}', 'Page': 'Seite', 'expert view': 'Expertenmodus',
     'Nothing found. Try other words, or open Help.': 'Nichts gefunden. Versuch andere Wörter oder öffne die Hilfe.',
-    'co-op test build': 'Koop-Testversion',
     # ---- Play ----
     'Your goal': 'Dein Ziel', 'Smooth (goal)': 'Flüssig', 'Balanced (goal)': 'Ausgewogen', 'Quiet (goal)': 'Leise',
     'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
@@ -24,10 +23,6 @@ UI = {'de': {
         '60 FPS und etwas weniger Details: Die Grafikkarte arbeitet weniger, bleibt kühler und leiser (Laptops).',
     '• No saves yet: bring your character from another version, or the game creates them':
         '• Noch keine Spielstände: Bring deinen Charakter aus einer anderen Version mit, oder das Spiel legt sie an',
-    '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-        '• FSR-4-Dateien fehlen: Solange wird FSR 3.1 genutzt. Klick zum Herunterladen (30 MB)',
-    'Online is on, but you are not signed in yet: sign in now':
-        'Online ist an, aber du bist noch nicht angemeldet: jetzt anmelden',
     'not signed in ›': 'nicht angemeldet ›', 'signed in as {}': 'angemeldet als {}', 'Cheats on: {}': 'Cheats an: {}',
     'New in version {}: what has changed': 'Neu in Version {}: was sich geändert hat',
     'Online (SuperMedo Server)': 'Online (SuperMedo Server)',
@@ -141,11 +136,6 @@ UI = {'de': {
     'Set everything up again, step by step.': 'Alles noch einmal Schritt für Schritt einrichten.',
     'Only with your own copy of the game': 'Nur mit deiner eigenen Kopie des Spiels',
     "Windows' title bar instead of the launcher's own": 'Windows-Titelleiste statt der eigenen des Launchers',
-    "The port does not come with the game, and we can't give out game files or help anyone find them. Asking "
-    'for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-        'Das Spiel ist nicht im Port enthalten, und wir können keine Spieldateien weitergeben oder helfen, '
-        'sie zu finden. Wer danach fragt oder sie teilt, verstößt gegen Regel 2 des Community-Discords und '
-        'kann gebannt werden.',
     'The expert view is on now, to show this. The switch is at the bottom of the side bar.':
         'Die Expertenansicht ist jetzt an, um das zu zeigen. Der Schalter ist unten in der Seitenleiste.',
     'Copy a summary': 'Zusammenfassung kopieren', 'Show the log': 'Protokoll zeigen', 'Repeat the setup': 'Einrichtung wiederholen',
@@ -164,8 +154,6 @@ UI = {'de': {
     'Clear the shader cache': 'Shader-Cache leeren', 'Open the memory settings': 'Speicher-Einstellungen öffnen',
     'Open Windows Security': 'Windows-Sicherheit öffnen', 'Open the port folder': 'Port-Ordner öffnen',
     'Open the game folder': 'Spielordner öffnen', 'Choose the game folder': 'Spielordner wählen',
-    'Copied: paste it into your message on Discord or in the forum.':
-        'Kopiert: Füge es in deine Nachricht im Discord oder im Forum ein.',
     # ---- Online play ----
     'Co-op pool': 'Koop-Pool', 'Play with': 'Spielen mit', 'shadNet server': 'shadNet-Server',
     'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
@@ -281,22 +269,12 @@ UI = {'de': {
         'Eine Andeutung dessen, was hinter dem Launcher liegt: eine verschwommene Titelleiste (Windows 11) und das '
         'Fenster zu 98,5 % deckend. Aus: ganz deckend, am besten lesbar.',
     'Other versions…': 'Andere Versionen…', 'Other versions': 'Andere Versionen',
-    'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-        'Eine andere Version des Ports installieren, neuer oder älter (bis zurück zu {}). Spielstände, Einstellungen und '
-        'Mods bleiben erhalten.',
-    'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. '
-    'To stay on it, switch off "Check for updates when the launcher opens".':
-        'Die ältere Version {} jetzt installieren? Der Launcher schließt sich, installiert sie und öffnet sich wieder. '
-        'Spielstände und Einstellungen bleiben. Um dabei zu bleiben, schalte „Beim Öffnen des Launchers nach Updates '
-        'suchen“ aus.',
     'Loading the list of versions…': 'Lade die Liste der Versionen…', 'Install': 'Installieren', 'Close': 'Schließen',
     'No versions found.': 'Keine Versionen gefunden.', ' (latest)': ' (neueste)', ' (installed)': ' (installiert)',
     'Installed: v{}': 'Installiert: v{}', 'Version {} is already installed.': 'Version {} ist schon installiert.',
-    'Could not load the list of versions: {}': 'Die Versionsliste konnte nicht geladen werden: {}',
     'Not loaded: {}: {}': 'Nicht geladen: {}: {}',
     # ---- the guide ----
     'Check the game': 'Spiel prüfen', 'Picture & controls': 'Bild & Steuerung', 'The Dream': 'Der Traum',
-    'Saves & online': 'Spielstände & Online',
     'A few steps to your first hunt: the guide checks your game and your PC, sets the picture for your hardware and '
     'brings your character along. Every setting can be changed in the launcher afterwards.':
         'Ein paar Schritte bis zu deiner ersten Jagd: Der Assistent prüft dein Spiel und deinen PC, stellt das Bild für '
@@ -327,10 +305,7 @@ UI = {'de': {
         'Mit Tastatur und Maus: das Dark-Souls-III-Layout mit Mauskamera',
     'The game shows the buttons of whatever you use; the keys can be changed on the Controls page.':
         'Das Spiel zeigt die Tasten dessen, was du gerade nutzt; die Belegung lässt sich unter Steuerung ändern.',
-    'Your characters and online play': 'Deine Charaktere und Online-Spiel',
-    'Bring your saves along, and play with others.': 'Bring deine Spielstände mit und spiel mit anderen.',
     'Your characters from other versions': 'Deine Charaktere aus anderen Versionen', 'Play with others': 'Mit anderen spielen',
-    'Play online: messages, bloodstains, summons and co-op': 'Online spielen: Nachrichten, Blutflecken, Beschwörungen und Koop',
     'Not signed in yet': 'Noch nicht angemeldet', 'Sign in again': 'Erneut anmelden',
     'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
         'Andere Server (shadNet, SuperMedo) und alle Optionen: Seite „Online spielen“. Offline braucht nichts: Haken weg.',
@@ -547,8 +522,6 @@ UI = {'de': {
         'Der Controller-Test kann nicht starten: {}',
     'No controller found. Connect it by cable or Bluetooth.':
         'Kein Controller gefunden. Verbinde ihn per Kabel oder Bluetooth.',
-    'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-        'Stattdessen ein shadNet-Server und alle Optionen: Seite „Online spielen“. Offline braucht nichts: Haken weg.',
     'Fullscreen, HDR and the taste effects are on Picture & performance.':
         'Vollbild, HDR und die Geschmackseffekte sind unter Bild & Leistung.',
     'Your characters, their backups and the trophies. Empty: {}.':

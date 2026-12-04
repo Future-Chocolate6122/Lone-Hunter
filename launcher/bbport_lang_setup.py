@@ -127,10 +127,7 @@ SETUP = {'de': {
         'Deine Grafikkarte ({}) steht nicht in der Liste des Hardware-Checks. Wähle sie oder das ähnlichste Modell:',
     'Use the recommended settings': 'Empfohlene Einstellungen übernehmen', 'Start the setup guide': 'Einrichtung starten',
     'Copy system info': 'Systeminfo kopieren',
-    'Copied: paste it into your message on Discord or in the forum.':
-        'Kopiert: Füge es in deine Nachricht auf Discord oder im Forum ein.',
     'Set: {} with {}.': 'Übernommen: {} mit {}.', '{} GB free on {}': '{} GB frei auf {}',
-    'Install guide and FAQ on bbport.de': 'Installationsanleitung und FAQ auf bbport.de',
     'Expected: {} at {}': 'Erwartet: {} bei {}', 'Expected': 'Erwartet',
     'Performance: {} · {}': 'Leistung: {} · {}',
     'Performance: pick your graphics card on System & performance':
@@ -216,7 +213,6 @@ SETUP = {'de': {
     'RECOMMENDED': 'EMPFOHLEN', 'Options': 'Optionen',
     '{} frame generation: higher frame rates, a little more input latency':
         '{}-Frame-Generation: höhere Bildraten, etwas mehr Eingabeverzögerung',
-    'Download the FSR 4 files now (about 30 MB)': 'FSR-4-Dateien jetzt herunterladen (etwa 30 MB)',
     'More on Graphics, Display & FPS and Game & effects: upscaler, quality, frame cap, effects, field of view.':
         'Mehr unter Grafik, Anzeige & FPS und Spiel & Effekte: Upscaler, Qualität, FPS-Grenze, Effekte, Sichtfeld.',
     'Your graphics card is not rated yet (see the previous step), so your current graphics settings stay as they '

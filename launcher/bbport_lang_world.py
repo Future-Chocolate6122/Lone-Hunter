@@ -73,8 +73,6 @@ WORLD = {
             'Клавиша, мышь или контроллер во время теста прерывают его.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Название этой копии. Enter сохраняет, Esc оставляет как было.',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            'Вместо этого сервер shadNet и все настройки: страница «Онлайн-игра». Для офлайна ничего не нужно: снимите галочку.',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             'Стабильные 60 FPS с лучшим изображением, на которое хватает запаса вашей видеокарты.',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -185,8 +183,6 @@ WORLD = {
             'Босс: Чудовище-священник',
         'Bosses':
             'Боссы',
-        'Bring your saves along, and play with others.':
-            'Перенесите свои сохранения и играйте с другими.',
         "But the game's memory grew by {:.1f} GB: see the report.":
             'Но память игры выросла на {:.1f} ГБ: см. отчёт.',
         'CPU':
@@ -274,16 +270,12 @@ WORLD = {
             'Закройте игру.',
         'Close your browser and other programs while playing.':
             'Во время игры закрывайте браузер и другие программы.',
-        'Co-op pool':
-            'Пул кооператива',
         'Coming from another version, your characters are found in step IV.':
             'Если вы переходите с другой версии, ваши персонажи найдутся на шаге IV.',
         'Compare one setting: pictures and frame rate':
             'Сравнение одной настройки: скриншоты и частота кадров',
         'Controller test':
             'Тест геймпада',
-        'Copied: paste it into your message on Discord or in the forum.':
-            'Скопировано: вставьте это в своё сообщение в Discord или на форуме.',
         'Copy a summary':
             'Скопировать сводку',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -334,8 +326,6 @@ WORLD = {
             'Готово. В отчёте скриншоты показаны рядом вместе с частотой кадров; самый быстрый вариант: {} ({:.0f} FPS).',
         'Download page':
             'Страница загрузки',
-        'Download the FSR 4 files now (about 30 MB)':
-            'Скачать файлы FSR 4 сейчас (около 30 МБ)',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             'Перетащите мод за маркер, чтобы изменить порядок. Ниже в списке — загружается позже и перекрывает.',
         'Driver notes':
@@ -456,8 +446,6 @@ WORLD = {
             'В игре меню порта открывается клавишей Insert (клавиатура) или L3 + R3 (геймпад).',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             'В игре «{}» загружает последнего персонажа, за которого вы играли; «{}» на титульном экране показывает всех.',
-        'Install guide and FAQ on bbport.de':
-            'Руководство по установке и FAQ на bbport.de',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
             'Встроенная графика использует общую оперативную память: обязательно 16 ГБ или больше.',
         'Integrated graphics use your RAM as video memory.':
@@ -502,10 +490,6 @@ WORLD = {
             'Настроено под ваш ПК',
         'Main monitor':
             'Основной монитор',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            'Игра не входит в порт, и мы не можем раздавать файлы игры или помогать их найти. Просьбы о них '
-            'или их распространение нарушают правило 2 Discord-сообщества и могут привести к бану.',
         'Measure on this PC':
             'Замерить на этом ПК',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -584,10 +568,6 @@ WORLD = {
             'Не рекомендуется',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             'Ещё не записан: кто-то один раз проходит его в игре (около двух минут, туда и обратно), затем каждый тест воспроизводит именно это.',
-        'Not signed in':
-            'Вход не выполнен',
-        'Not signed in yet':
-            'Вход ещё не выполнен',
         'Not supported':
             'Не поддерживается',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -610,18 +590,10 @@ WORLD = {
             'ОС',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             'Векторы движения объектов стоят около 5–10% FPS: включены с уровня «Рекомендуемый».',
-        'On, sign-in still missing':
-            'Включено, вход ещё не выполнен',
-        'On, signed in as {}':
-            'Включено, вход выполнен как {}',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive («Рабочий стол» и «Документы» часто синхронизируются) и Program Files блокируют или перемещают файлы, пока порт их записывает.',
         'Online (SuperMedo Server)':
             'Онлайн (SuperMedo Server)',
-        'Online is on, but you are not signed in yet: sign in now':
-            'Онлайн включён, но вход ещё не выполнен: войдите сейчас',
-        'Online play':
-            'Онлайн-игра',
         'Only a black screen':
             'Только чёрный экран',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -638,8 +610,6 @@ WORLD = {
             'Открыть «Безопасность Windows»',
         'Open it, press Ctrl + A, then Ctrl + C.':
             'Откройте её, нажмите Ctrl + A, затем Ctrl + C.',
-        'Open the Discord':
-            'Открыть Discord',
         'Open the backups':
             'Открыть резервные копии',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -690,12 +660,6 @@ WORLD = {
             'Изображение и управление',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             'Просто играйте дальше: локации, которые вы уже видели, идут плавно. После обновления драйвера кэш строится заново.',
-        'Play online: messages, bloodstains, summons and co-op':
-            'Играть онлайн: сообщения, пятна крови, призывы и кооператив',
-        'Play with':
-            'Играть через',
-        'Play with others':
-            'Играть с другими',
         'Playable at 1080p; 1440p with upscaling.':
             'Играбельно в 1080p; 1440p — с апскейлингом.',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -786,8 +750,6 @@ WORLD = {
             'Сохранено: {}',
         'Saves':
             'Сохранения',
-        'Saves & online':
-            'Сохранения и онлайн',
         'Saves backed up: {}':
             'Сохранения скопированы: {}',
         'Your achievements from there came along: {} new here.':
@@ -838,8 +800,6 @@ WORLD = {
             'Показать журнал',
         'Show the settings one by one':
             'Показать настройки по одной',
-        'Sign in again':
-            'Войти снова',
         'Sign in now? (No: play offline this time.)':
             'Войти сейчас? («Нет» — в этот раз играть офлайн.)',
         'Sign in with Discord':
@@ -1190,8 +1150,6 @@ WORLD = {
             'Ваш ПК: {} · {}',
         'Your characters':
             'Ваши персонажи',
-        'Your characters and online play':
-            'Ваши персонажи и онлайн-игра',
         'Your characters from other versions':
             'Ваши персонажи из других версий',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -1255,8 +1213,6 @@ WORLD = {
             'проверка вашего ПК…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             'выберите сохранение для старта (папку с SPRJ0005 или её файлами)',
-        'co-op test build':
-            'тестовая сборка с кооперативом',
         'crashed':
             'вылетела',
         'did not start':
@@ -1315,8 +1271,6 @@ WORLD = {
             'ещё не играли в окне',
         'not set':
             'не задано',
-        'not signed in ›':
-            'вход не выполнен ›',
         'now':
             'сейчас',
         'now {} × {}':
@@ -1343,8 +1297,6 @@ WORLD = {
             'Сервер shadNet',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet: сервер shadNet и учётная запись на нём. SuperMedo Server использует учётную запись с supermedo.com.',
-        'signed in as {}':
-            'вход выполнен как {}',
         'starting…':
             'запуск…',
         'stopped: your input':
@@ -1385,8 +1337,6 @@ WORLD = {
             '{} · версия {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}: это не розничное издание Bloodborne. Порт запускает Bloodborne любого региона, включая издания Game of the Year.',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• Нет файлов FSR 4: пока используется FSR 3.1. Нажмите, чтобы скачать (30 МБ)',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• Сохранений пока нет: перенесите персонажа из другой версии, или игра создаст их сама',
         # Texts Russian players saw in English (the check: test_launcher_translations).
@@ -1513,10 +1463,6 @@ WORLD = {
     },
     # ---- Arabic ----
     'ar': {
-        ' (installed)':
-            ' (مثبّت)',
-        ' (latest)':
-            ' (الأحدث)',
         '"Windows protected your PC"':
             '«قام Windows بحماية الكمبيوتر الخاص بك»',
         '(This scenario is not made for this kind of test.)':
@@ -1591,8 +1537,6 @@ WORLD = {
             'استخدام مفتاح أو الفأرة أو وحدة تحكم أثناء الاختبار يُنهيه.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'اسم لهذه النسخة. Enter يحفظه، وEsc يُبقي كل شيء كما كان.',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            'خادم shadNet بدلًا من ذلك وكل الخيارات: صفحة اللعب عبر الإنترنت. اللعب دون اتصال لا يحتاج شيئًا: ألغِ التحديد.',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             '60 FPS ثابتة مع أفضل صورة تتسع لها بطاقة الرسومات.',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -1717,8 +1661,6 @@ WORLD = {
             'زعيم: Cleric Beast',
         'Bosses':
             'الزعماء',
-        'Bring your saves along, and play with others.':
-            'انقل ملفات حفظك معك، والعب مع الآخرين.',
         'Bronze':
             'برونزية',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -1829,8 +1771,6 @@ WORLD = {
             'أغلق اللعبة.',
         'Close your browser and other programs while playing.':
             'أغلق المتصفح والبرامج الأخرى أثناء اللعب.',
-        'Co-op pool':
-            'مجموعة اللعب التعاوني',
         'Combat':
             'القتال',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -1843,8 +1783,6 @@ WORLD = {
             'اختبار وحدة التحكم',
         'Controls':
             'التحكم',
-        'Copied: paste it into your message on Discord or in the forum.':
-            'تم النسخ: الصقه في رسالتك على Discord أو في المنتدى.',
         'Copy a summary':
             'نسخ ملخص',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -1865,8 +1803,6 @@ WORLD = {
             'تعذّر نسخ النسخة: {}',
         'Could not import the saves: {}':
             'تعذّر استيراد ملفات الحفظ: {}',
-        'Could not load the list of versions: {}':
-            'تعذّر تحميل قائمة الإصدارات: {}',
         'Could not move the backup to the Recycle Bin.':
             'تعذّر نقل النسخة إلى سلة المحذوفات.',
         'Could not put the backup back: {}':
@@ -1907,8 +1843,6 @@ WORLD = {
             'تم. يعرض التقرير الصور جنبًا إلى جنب مع معدلات الإطارات؛ الأسرع هنا: {} ({:.0f} FPS).',
         'Download page':
             'صفحة التنزيل',
-        'Download the FSR 4 files now (about 30 MB)':
-            'تنزيل ملفات FSR 4 الآن (نحو 30 MB)',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             'اسحب التعديل من مقبضه لتغيير الترتيب. ما يأتي أسفل القائمة يُحمَّل لاحقًا ويفوز عند التعارض.',
         'Driver notes':
@@ -2069,14 +2003,6 @@ WORLD = {
             'داخل اللعبة، يفتح Insert (لوحة المفاتيح) أو L3 + R3 (يد التحكم) قائمة المنفذ.',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             'في اللعبة، يحمّل «{}» آخر شخصية لعبت بها؛ ويعرض «{}» في شاشة العنوان جميع الشخصيات.',
-        'Install':
-            'تثبيت',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            'ثبّت إصدارًا آخر من المنفذ، أحدث أو أقدم (حتى {}). تبقى ملفات الحفظ والإعدادات والتعديلات كما هي.',
-        'Install guide and FAQ on bbport.de':
-            'دليل التثبيت والأسئلة الشائعة على bbport.de',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            'تثبيت الإصدار الأقدم {} الآن؟ سيُغلق المشغّل ويثبّته ثم يفتح مجددًا. تبقى ملفات الحفظ والإعدادات كما هي. للبقاء عليه، أوقف «التحقق من التحديثات عند فتح المشغّل».',
         'Installed: v{}':
             'المثبّت: v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -2136,8 +2062,6 @@ WORLD = {
             'أبقِ توليد الإطارات متوقفًا: فهو يحتاج إلى نحو 60 FPS أساسية وذاكرة فيديو 12–16 GB ليعمل جيدًا.',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             'تقليل الظلال المتبقية على الشخصيات والملابس والأسلحة؛ تكلّف نحو 5–10% من الإطارات.',
-        'Loading the list of versions…':
-            'جارٍ تحميل قائمة الإصدارات…',
         'Lock on / reset camera (R3)':
             'التثبيت على الهدف / إعادة ضبط الكاميرا (R3)',
         'Locked':
@@ -2148,10 +2072,6 @@ WORLD = {
             'مضبوط لحاسوبك',
         'Main monitor':
             'الشاشة الرئيسية',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            'لا يأتي المنفذ مع اللعبة، ولا يمكننا توزيع ملفات اللعبة أو المساعدة في العثور عليها. طلبها أو '
-            'مشاركتها يخالف القاعدة 2 في ديسكورد المجتمع وقد يؤدي إلى حظرك.',
         'Measure on this PC':
             'القياس على هذا الحاسوب',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -2252,8 +2172,6 @@ WORLD = {
             'لم يحقق أي إعداد الهدف؛ هذا هو الأقرب.',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             'لا توجد جوائز بعد. ستظهر هنا فور أن تفتحها اللعبة.',
-        'No versions found.':
-            'لم يتم العثور على إصدارات.',
         'None beaten yet':
             'لم يُهزم أي زعيم بعد',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -2266,10 +2184,6 @@ WORLD = {
             'غير موصى به',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             'لم يُسجَّل بعد: يقطعه شخص ما مرة واحدة في اللعبة (نحو دقيقتين، ذهابًا وإيابًا)، ثم يعيد كل اختبار تشغيله كما هو تمامًا.',
-        'Not signed in':
-            'لم يتم تسجيل الدخول',
-        'Not signed in yet':
-            'لم يتم تسجيل الدخول بعد',
         'Not supported':
             'غير مدعوم',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -2292,20 +2206,12 @@ WORLD = {
             'نظام التشغيل',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             'متجهات حركة الأجسام تكلّف نحو 5–10% من الإطارات: مفعّلة بدءًا من «الموصى به».',
-        'On, sign-in still missing':
-            'مفعّل، لكن لم يتم تسجيل الدخول بعد',
-        'On, signed in as {}':
-            'مفعّل، تم تسجيل الدخول باسم {}',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             'تشغيل: لا إطارات أكثر مما تعرضه الشاشة (اللعبة غير المقيّدة تحصل على إطارات مولّدة أقل، وتعمل بطاقة الرسومات بجهد أقل). إيقاف: المضاعف كما اخترته.',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive (غالبًا ما تتم مزامنة «سطح المكتب» و«المستندات») ومجلد Program Files يقفلان الملفات أو ينقلانها أثناء كتابة المنفذ لها.',
         'Online (SuperMedo Server)':
             'عبر الإنترنت (SuperMedo Server)',
-        'Online is on, but you are not signed in yet: sign in now':
-            'اللعب عبر الإنترنت مفعّل، لكنك لم تسجّل الدخول بعد: سجّل الدخول الآن',
-        'Online play':
-            'اللعب عبر الإنترنت',
         'Only a black screen':
             'شاشة سوداء فقط',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -2322,8 +2228,6 @@ WORLD = {
             'فتح أمن Windows',
         'Open it, press Ctrl + A, then Ctrl + C.':
             'افتحه، واضغط Ctrl + A، ثم Ctrl + C.',
-        'Open the Discord':
-            'فتح Discord',
         'Open the backups':
             'فتح النسخ الاحتياطية',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -2346,10 +2250,6 @@ WORLD = {
             'الخيارات',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             'الخوادم الأخرى (shadNet، SuperMedo) وكل الخيارات: صفحة «اللعب عبر الإنترنت». اللعب بدون إنترنت لا يحتاج إلى شيء: أزل علامة الاختيار.',
-        'Other versions':
-            'إصدارات أخرى',
-        'Other versions…':
-            'إصدارات أخرى…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             'أغلق التراكبات مثل MSI Afterburner وRivaTuner (RTSS): فهي تتدخل في تعريف الرسومات.',
         'Overclocked graphics card or memory: try the standard clocks.':
@@ -2380,12 +2280,6 @@ WORLD = {
             'بلاتينية',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             'تابع اللعب: تصبح اللعبة سلسة بمجرد رؤية المنطقة مرة واحدة. بعد تحديث التعريف يُعاد بناء الكاش.',
-        'Play online: messages, bloodstains, summons and co-op':
-            'العب عبر الإنترنت: الرسائل وبقع الدم والاستدعاء واللعب التعاوني',
-        'Play with':
-            'العب باستخدام',
-        'Play with others':
-            'العب مع الآخرين',
         'Playable at 1080p; 1440p with upscaling.':
             'قابل للعب بدقة 1080p؛ و1440p مع التكبير.',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -2488,8 +2382,6 @@ WORLD = {
             'تم الحفظ: {}',
         'Saves':
             'ملفات الحفظ',
-        'Saves & online':
-            'ملفات الحفظ والإنترنت',
         'Saves backed up: {}':
             'تم نسخ ملفات الحفظ: {}',
         'Your achievements from there came along: {} new here.':
@@ -2546,8 +2438,6 @@ WORLD = {
             'عرض السجل',
         'Show the settings one by one':
             'عرض كل إعداد على حدة',
-        'Sign in again':
-            'تسجيل الدخول مجددًا',
         'Sign in now? (No: play offline this time.)':
             'تسجيل الدخول الآن؟ (لا: العب بدون إنترنت هذه المرة.)',
         'Sign in with Discord':
@@ -2880,8 +2770,6 @@ WORLD = {
             'القيم',
         'Version 01.09: every community patch is available.':
             'الإصدار 01.09: كل رقع المجتمع متاحة.',
-        'Version {} is already installed.':
-            'الإصدار {} مثبّت بالفعل.',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             'الإصدار {}: تعمل اللعبة بـ 30 FPS فقط. انسخ كل محتويات التحديث 1.09 إلى هذا المجلد واستبدل الملفات.',
         'Vertical sensitivity':
@@ -2946,8 +2834,6 @@ WORLD = {
             'حاسوبك: {} · {}',
         'Your characters':
             'شخصياتك',
-        'Your characters and online play':
-            'شخصياتك واللعب عبر الإنترنت',
         'Your characters from other versions':
             'شخصياتك من إصدارات أخرى',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -3010,8 +2896,6 @@ WORLD = {
             'جارٍ فحص حاسوبك…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             'اختر ملف الحفظ الذي يبدأ منه (مجلد يحتوي SPRJ0005 أو ملفاته)',
-        'co-op test build':
-            'إصدار تجريبي للعب التعاوني',
         'crashed':
             'تعطّلت',
         'did not start':
@@ -3070,8 +2954,6 @@ WORLD = {
             'لم تُلعب في نافذة بعد',
         'not set':
             'غير محدد',
-        'not signed in ›':
-            'لم يتم تسجيل الدخول ›',
         'now':
             'الحالي',
         'now {} × {}':
@@ -3098,8 +2980,6 @@ WORLD = {
             'خادم shadNet',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet: خادم shadNet وحسابه. يستخدم SuperMedo Server حسابًا من supermedo.com.',
-        'signed in as {}':
-            'تم تسجيل الدخول باسم {}',
         'starting…':
             'جارٍ البدء…',
         'stopped: your input':
@@ -3144,17 +3024,11 @@ WORLD = {
             '{} · الإصدار {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}: ليس إصدارًا تجاريًا من Bloodborne. يشغّل المنفذ Bloodborne من أي منطقة، بما في ذلك إصدارات Game of the Year.',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• ملفات FSR 4 غير موجودة: يُستخدم FSR 3.1 مؤقتًا. انقر للتنزيل (30 MB)',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• لا يوجد حفظ بعد: انقل شخصيتك من إصدار آخر، أو ستنشئه اللعبة',
     },
     # ---- Spanish ----
     'es': {
-        ' (installed)':
-            ' (instalada)',
-        ' (latest)':
-            ' (más reciente)',
         '"Windows protected your PC"':
             '«Windows protegió su PC»',
         '(This scenario is not made for this kind of test.)':
@@ -3229,8 +3103,6 @@ WORLD = {
             'Usar una tecla, el ratón o un mando durante la prueba la termina.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Un nombre para esta copia. Enter lo guarda, Esc lo deja como estaba.',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            'Un servidor shadNet en su lugar, y todas las opciones: la página Jugar en línea. Sin conexión no necesita nada: desmárcalo.',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             '60 FPS estables con la mejor imagen que permita tu tarjeta gráfica.',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -3355,8 +3227,6 @@ WORLD = {
             'Jefe: Cleric Beast',
         'Bosses':
             'Jefes',
-        'Bring your saves along, and play with others.':
-            'Trae tus partidas y juega con otros.',
         'Bronze':
             'Bronce',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -3468,8 +3338,6 @@ WORLD = {
             'Cierra el juego.',
         'Close your browser and other programs while playing.':
             'Cierra el navegador y otros programas mientras juegas.',
-        'Co-op pool':
-            'Grupo cooperativo',
         'Combat':
             'Combate',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -3482,8 +3350,6 @@ WORLD = {
             'Prueba del mando',
         'Controls':
             'Controles',
-        'Copied: paste it into your message on Discord or in the forum.':
-            'Copiado: pégalo en tu mensaje en Discord o en el foro.',
         'Copy a summary':
             'Copiar un resumen',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -3504,8 +3370,6 @@ WORLD = {
             'No se pudo copiar la copia: {}',
         'Could not import the saves: {}':
             'No se pudieron importar las partidas: {}',
-        'Could not load the list of versions: {}':
-            'No se pudo cargar la lista de versiones: {}',
         'Could not move the backup to the Recycle Bin.':
             'No se pudo mover la copia a la Papelera.',
         'Could not put the backup back: {}':
@@ -3546,8 +3410,6 @@ WORLD = {
             'Listo. El informe muestra las imágenes una al lado de otra con sus FPS; la opción más rápida aquí: {} ({:.0f} FPS).',
         'Download page':
             'Página de descarga',
-        'Download the FSR 4 files now (about 30 MB)':
-            'Descargar ahora los archivos de FSR 4 (unos 30 MB)',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             'Arrastra un mod por su asa para cambiar el orden. Lo que está más abajo se carga después y gana en los conflictos.',
         'Driver notes':
@@ -3708,14 +3570,6 @@ WORLD = {
             'En el juego, Insert (teclado) o L3 + R3 (mando) abre el menú del port.',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             'En el juego, «{}» carga el último personaje con el que jugaste; «{}» en la pantalla de título los muestra todos.',
-        'Install':
-            'Instalar',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            'Instala otra versión del port, más nueva o más antigua (hasta la {}). Las partidas, los ajustes y los mods se conservan.',
-        'Install guide and FAQ on bbport.de':
-            'Guía de instalación y preguntas frecuentes en bbport.de',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            '¿Instalar ahora la versión anterior {}? El lanzador se cierra, la instala y se vuelve a abrir. Las partidas y los ajustes se conservan. Para quedarte en ella, desactiva «Buscar actualizaciones al abrir el lanzador».',
         'Installed: v{}':
             'Instalada: v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -3776,8 +3630,6 @@ WORLD = {
             'Deja la generación de fotogramas desactivada: necesita unos 60 FPS base y 12–16 GB de memoria de vídeo para funcionar bien.',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             'Menos estelas en personajes, ropa y armas; cuesta alrededor de un 5–10% de FPS.',
-        'Loading the list of versions…':
-            'Cargando la lista de versiones…',
         'Lock on / reset camera (R3)':
             'Fijar objetivo / centrar cámara (R3)',
         'Locked':
@@ -3788,11 +3640,6 @@ WORLD = {
             'Ajustado a tu PC',
         'Main monitor':
             'Monitor principal',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            'El port no incluye el juego, y no podemos dar archivos del juego ni ayudar a encontrarlos. '
-            'Pedirlos o compartirlos incumple la regla 2 del Discord de la comunidad y puede costarte un '
-            'baneo.',
         'Measure on this PC':
             'Medir en este PC',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -3894,8 +3741,6 @@ WORLD = {
             'Ningún ajuste alcanzó el objetivo; este fue el que más se acercó.',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             'Aún no hay trofeos. Aparecerán aquí en cuanto el juego los desbloquee.',
-        'No versions found.':
-            'No se encontraron versiones.',
         'None beaten yet':
             'Ninguno derrotado aún',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -3908,10 +3753,6 @@ WORLD = {
             'No recomendado',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             'Aún no grabada: alguien la recorre una vez en el juego (unos dos minutos, ida y vuelta) y después cada prueba reproduce exactamente eso.',
-        'Not signed in':
-            'Sin iniciar sesión',
-        'Not signed in yet':
-            'Aún no has iniciado sesión',
         'Not supported':
             'No compatible',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -3934,20 +3775,12 @@ WORLD = {
             'Sistema operativo',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             'Los vectores de movimiento de objetos cuestan alrededor de un 5–10% de FPS: activados a partir de «Recomendado».',
-        'On, sign-in still missing':
-            'Activado, falta iniciar sesión',
-        'On, signed in as {}':
-            'Activado, sesión iniciada como {}',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             'Activado: no más fotogramas de los que muestra la pantalla (un juego sin límite recibe menos fotogramas generados y la GPU trabaja menos). Desactivado: el multiplicador elegido.',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive (Escritorio y Documentos suelen estar sincronizados) y Archivos de programa bloquean o mueven archivos mientras el port los escribe.',
         'Online (SuperMedo Server)':
             'En línea (SuperMedo Server)',
-        'Online is on, but you are not signed in yet: sign in now':
-            'El juego en línea está activado, pero aún no has iniciado sesión: inicia sesión ahora',
-        'Online play':
-            'Juego en línea',
         'Only a black screen':
             'Solo una pantalla negra',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -3964,8 +3797,6 @@ WORLD = {
             'Abrir Seguridad de Windows',
         'Open it, press Ctrl + A, then Ctrl + C.':
             'Ábrela, pulsa Ctrl + A y luego Ctrl + C.',
-        'Open the Discord':
-            'Abrir el Discord',
         'Open the backups':
             'Abrir las copias',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -3988,10 +3819,6 @@ WORLD = {
             'Opciones',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             'Otros servidores (shadNet, SuperMedo) y todas las opciones: la página Juego en línea. Sin conexión no hace falta nada: desmárcalo.',
-        'Other versions':
-            'Otras versiones',
-        'Other versions…':
-            'Otras versiones…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             'Cierra superposiciones como MSI Afterburner y RivaTuner (RTSS): se enganchan al controlador gráfico.',
         'Overclocked graphics card or memory: try the standard clocks.':
@@ -4022,12 +3849,6 @@ WORLD = {
             'Platino',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             'Sigue jugando: todo va fluido en cuanto una zona se ha visto una vez. Tras actualizar el controlador, la caché se vuelve a generar.',
-        'Play online: messages, bloodstains, summons and co-op':
-            'Jugar en línea: mensajes, manchas de sangre, invocaciones y cooperativo',
-        'Play with':
-            'Jugar con',
-        'Play with others':
-            'Jugar con otros',
         'Playable at 1080p; 1440p with upscaling.':
             'Jugable a 1080p; 1440p con escalado.',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -4130,8 +3951,6 @@ WORLD = {
             'Guardado: {}',
         'Saves':
             'Partidas',
-        'Saves & online':
-            'Partidas y en línea',
         'Saves backed up: {}':
             'Partidas copiadas: {}',
         'Your achievements from there came along: {} new here.':
@@ -4188,8 +4007,6 @@ WORLD = {
             'Mostrar el registro',
         'Show the settings one by one':
             'Mostrar ajustes uno a uno',
-        'Sign in again':
-            'Volver a iniciar sesión',
         'Sign in now? (No: play offline this time.)':
             '¿Iniciar sesión ahora? (No: jugar sin conexión esta vez.)',
         'Sign in with Discord':
@@ -4523,8 +4340,6 @@ WORLD = {
             'Valores',
         'Version 01.09: every community patch is available.':
             'Versión 01.09: todos los parches de la comunidad están disponibles.',
-        'Version {} is already installed.':
-            'La versión {} ya está instalada.',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             'Versión {}: el juego solo va a 30 FPS. Copia todo el contenido de la actualización 1.09 en esta carpeta y reemplaza los archivos.',
         'Vertical sensitivity':
@@ -4589,8 +4404,6 @@ WORLD = {
             'Tu PC: {} · {}',
         'Your characters':
             'Tus personajes',
-        'Your characters and online play':
-            'Tus personajes y el juego en línea',
         'Your characters from other versions':
             'Tus personajes de otras versiones',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -4657,8 +4470,6 @@ WORLD = {
             'comprobando tu PC…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             'elige la partida desde la que empezar (una carpeta con SPRJ0005 o sus archivos)',
-        'co-op test build':
-            'versión de prueba cooperativa',
         'crashed':
             'se cerró de golpe',
         'did not start':
@@ -4717,8 +4528,6 @@ WORLD = {
             'aún no se ha jugado en ventana',
         'not set':
             'sin definir',
-        'not signed in ›':
-            'sin iniciar sesión ›',
         'now':
             'actual',
         'now {} × {}':
@@ -4745,8 +4554,6 @@ WORLD = {
             'Servidor shadNet',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet: un servidor shadNet y su cuenta. SuperMedo Server usa una cuenta de supermedo.com.',
-        'signed in as {}':
-            'sesión iniciada como {}',
         'starting…':
             'iniciando…',
         'stopped: your input':
@@ -4791,17 +4598,11 @@ WORLD = {
             '{} · versión {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}: no es una edición comercial de Bloodborne. El port ejecuta Bloodborne de cualquier región, también las ediciones Game of the Year.',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• Faltan los archivos de FSR 4: mientras tanto se usa FSR 3.1. Haz clic para descargarlos (30 MB)',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• Aún no hay partidas: trae tu personaje de otra versión o el juego las creará',
     },
     # ---- Portuguese (Brazil) ----
     'pt': {
-        ' (installed)':
-            ' (instalada)',
-        ' (latest)':
-            ' (mais recente)',
         '"Windows protected your PC"':
             '"O Windows protegeu o computador"',
         '(This scenario is not made for this kind of test.)':
@@ -4876,8 +4677,6 @@ WORLD = {
             'Usar uma tecla, o mouse ou um controle durante o teste o encerra.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Um nome para este backup. Enter salva, Esc deixa como estava.',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            'Um servidor shadNet em vez disso, e todas as opções: a página Jogar online. Offline não precisa de nada: desmarque.',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             '60 FPS estáveis com a melhor imagem que a sua placa de vídeo comporta.',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -5000,8 +4799,6 @@ WORLD = {
             'Chefe: Cleric Beast',
         'Bosses':
             'Chefes',
-        'Bring your saves along, and play with others.':
-            'Traga os seus saves e jogue com outros.',
         'Bronze':
             'Bronze',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -5113,8 +4910,6 @@ WORLD = {
             'Feche o jogo.',
         'Close your browser and other programs while playing.':
             'Feche o navegador e outros programas enquanto joga.',
-        'Co-op pool':
-            'Grupo de jogadores',
         'Combat':
             'Combate',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -5127,8 +4922,6 @@ WORLD = {
             'Teste de controle',
         'Controls':
             'Controles',
-        'Copied: paste it into your message on Discord or in the forum.':
-            'Copiado: cole na sua mensagem no Discord ou no fórum.',
         'Copy a summary':
             'Copiar um resumo',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -5149,8 +4942,6 @@ WORLD = {
             'Não foi possível copiar o backup: {}',
         'Could not import the saves: {}':
             'Não foi possível importar os saves: {}',
-        'Could not load the list of versions: {}':
-            'Não foi possível carregar a lista de versões: {}',
         'Could not move the backup to the Recycle Bin.':
             'Não foi possível mover o backup para a Lixeira.',
         'Could not put the backup back: {}':
@@ -5191,8 +4982,6 @@ WORLD = {
             'Pronto. O relatório mostra as imagens lado a lado com as taxas de quadros; a mais rápida aqui: {} ({:.0f} FPS).',
         'Download page':
             'Página de download',
-        'Download the FSR 4 files now (about 30 MB)':
-            'Baixar os arquivos do FSR 4 agora (cerca de 30 MB)',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             'Arraste um mod pela alça para mudar a ordem. Quem está mais abaixo carrega depois e vence os conflitos.',
         'Driver notes':
@@ -5353,14 +5142,6 @@ WORLD = {
             'No jogo, Insert (teclado) ou L3 + R3 (controle) abre o menu do port.',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             'No jogo, "{}" carrega o último personagem que você jogou; "{}" na tela de título mostra todos.',
-        'Install':
-            'Instalar',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            'Instalar outra versão do port, mais nova ou mais antiga (até a {}). Saves, configurações e mods são mantidos.',
-        'Install guide and FAQ on bbport.de':
-            'Guia de instalação e FAQ no bbport.de',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            'Instalar agora a versão mais antiga {}? O launcher fecha, instala a versão e abre de novo. Saves e configurações são mantidos. Para continuar nela, desligue "Procurar atualizações ao abrir o launcher".',
         'Installed: v{}':
             'Instalada: v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -5421,8 +5202,6 @@ WORLD = {
             'Deixe a geração de quadros desligada: ela precisa de cerca de 60 FPS base e de 12–16 GB de memória de vídeo para funcionar bem.',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             'Menos rastros em personagens, roupas e armas; custa cerca de 5–10% de FPS.',
-        'Loading the list of versions…':
-            'Carregando a lista de versões…',
         'Lock on / reset camera (R3)':
             'Travar alvo / centralizar câmera (R3)',
         'Locked':
@@ -5433,11 +5212,6 @@ WORLD = {
             'Ajustado para o seu PC',
         'Main monitor':
             'Monitor principal',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            'O port não vem com o jogo, e não podemos distribuir arquivos do jogo nem ajudar a encontrá-los. '
-            'Pedi-los ou compartilhá-los viola a regra 2 do Discord da comunidade e pode resultar em '
-            'banimento.',
         'Measure on this PC':
             'Medir neste PC',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -5538,8 +5312,6 @@ WORLD = {
             'Nenhuma configuração manteve o objetivo; esta foi a que chegou mais perto.',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             'Nenhum troféu ainda. Eles aparecem aqui assim que o jogo os desbloquear.',
-        'No versions found.':
-            'Nenhuma versão encontrada.',
         'None beaten yet':
             'Nenhum derrotado ainda',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -5552,10 +5324,6 @@ WORLD = {
             'Não recomendado',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             'Ainda não gravado: alguém o percorre uma vez no jogo (cerca de dois minutos, ida e volta) e depois cada teste reproduz exatamente isso.',
-        'Not signed in':
-            'Não conectado',
-        'Not signed in yet':
-            'Ainda não conectado',
         'Not supported':
             'Não suportado',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -5578,20 +5346,12 @@ WORLD = {
             'Sistema operacional',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             'Os vetores de movimento de objetos custam cerca de 5–10% de FPS: ligados a partir de "Recomendado".',
-        'On, sign-in still missing':
-            'Ligado, falta fazer login',
-        'On, signed in as {}':
-            'Ligado, conectado como {}',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             'Ligado: não mais quadros do que a tela mostra (um jogo sem limite recebe menos quadros gerados, e a GPU trabalha menos). Desligado: o multiplicador escolhido.',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'O OneDrive (Área de Trabalho e Documentos costumam ser sincronizados) e Arquivos de Programas bloqueiam ou movem arquivos enquanto o port os grava.',
         'Online (SuperMedo Server)':
             'Online (SuperMedo Server)',
-        'Online is on, but you are not signed in yet: sign in now':
-            'O online está ligado, mas você ainda não fez login: entrar agora',
-        'Online play':
-            'Jogo online',
         'Only a black screen':
             'Só uma tela preta',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -5608,8 +5368,6 @@ WORLD = {
             'Abrir Segurança do Windows',
         'Open it, press Ctrl + A, then Ctrl + C.':
             'Abra-a, pressione Ctrl + A e depois Ctrl + C.',
-        'Open the Discord':
-            'Abrir o Discord',
         'Open the backups':
             'Abrir os backups',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -5632,10 +5390,6 @@ WORLD = {
             'Opções',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             'Outros servidores (shadNet, SuperMedo) e todas as opções: a página Jogo online. Offline não precisa de nada: desmarque.',
-        'Other versions':
-            'Outras versões',
-        'Other versions…':
-            'Outras versões…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             'Feche sobreposições como MSI Afterburner e RivaTuner (RTSS): elas se acoplam ao driver de vídeo.',
         'Overclocked graphics card or memory: try the standard clocks.':
@@ -5666,12 +5420,6 @@ WORLD = {
             'Platina',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             'Continue jogando: fica fluido assim que uma área já foi vista. Após uma atualização de driver, o cache é recriado.',
-        'Play online: messages, bloodstains, summons and co-op':
-            'Jogar online: mensagens, manchas de sangue, invocações e cooperativo',
-        'Play with':
-            'Jogar com',
-        'Play with others':
-            'Jogar com outros',
         'Playable at 1080p; 1440p with upscaling.':
             'Jogável em 1080p; 1440p com upscaling.',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -5774,8 +5522,6 @@ WORLD = {
             'Salvo: {}',
         'Saves':
             'Saves',
-        'Saves & online':
-            'Saves e online',
         'Saves backed up: {}':
             'Backup dos saves feito: {}',
         'Your achievements from there came along: {} new here.':
@@ -5832,8 +5578,6 @@ WORLD = {
             'Mostrar o registro',
         'Show the settings one by one':
             'Mostrar cada configuração',
-        'Sign in again':
-            'Entrar de novo',
         'Sign in now? (No: play offline this time.)':
             'Entrar agora? (Não: jogar offline desta vez.)',
         'Sign in with Discord':
@@ -6164,8 +5908,6 @@ WORLD = {
             'Valores',
         'Version 01.09: every community patch is available.':
             'Versão 01.09: todos os patches da comunidade estão disponíveis.',
-        'Version {} is already installed.':
-            'A versão {} já está instalada.',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             'Versão {}: o jogo roda só a 30 FPS. Copie tudo da atualização 1.09 para esta pasta e substitua os arquivos.',
         'Vertical sensitivity':
@@ -6228,8 +5970,6 @@ WORLD = {
             'Seu PC: {} · {}',
         'Your characters':
             'Seus personagens',
-        'Your characters and online play':
-            'Seus personagens e o jogo online',
         'Your characters from other versions':
             'Seus personagens de outras versões',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -6296,8 +6036,6 @@ WORLD = {
             'verificando o seu PC…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             'escolha o save de partida (uma pasta com SPRJ0005 ou os arquivos dele)',
-        'co-op test build':
-            'versão de teste do cooperativo',
         'crashed':
             'travou',
         'did not start':
@@ -6356,8 +6094,6 @@ WORLD = {
             'ainda não jogado em janela',
         'not set':
             'não definido',
-        'not signed in ›':
-            'não conectado ›',
         'now':
             'atual',
         'now {} × {}':
@@ -6384,8 +6120,6 @@ WORLD = {
             'Servidor shadNet',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet: um servidor shadNet e a conta dele. O SuperMedo Server usa uma conta do supermedo.com.',
-        'signed in as {}':
-            'conectado como {}',
         'starting…':
             'iniciando…',
         'stopped: your input':
@@ -6430,17 +6164,11 @@ WORLD = {
             '{} · versão {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}: não é uma edição comercial do Bloodborne. O port roda o Bloodborne de qualquer região, inclusive as edições Game of the Year.',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• Faltam os arquivos do FSR 4: por enquanto usa-se FSR 3.1. Clique para baixar (30 MB)',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• Nenhum save ainda: traga o seu personagem de outra versão, ou o jogo vai criá-los',
     },
     # ---- French ----
     'fr': {
-        ' (installed)':
-            ' (installée)',
-        ' (latest)':
-            ' (dernière)',
         '"Windows protected your PC"':
             '« Windows a protégé votre ordinateur »',
         '(This scenario is not made for this kind of test.)':
@@ -6515,8 +6243,6 @@ WORLD = {
             'Une touche, la souris ou une manette utilisée pendant le test l’arrête.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             "Un nom pour cette copie. Entrée l'enregistre, Échap laisse tout comme avant.",
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            'Un serveur shadNet à la place, et toutes les options : la page Jeu en ligne. Hors ligne, rien à faire : décochez.',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             '60 FPS stables avec la meilleure image que votre carte graphique peut offrir.',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -6641,8 +6367,6 @@ WORLD = {
             'Boss : Cleric Beast',
         'Bosses':
             'Boss',
-        'Bring your saves along, and play with others.':
-            'Importez vos sauvegardes et jouez avec d’autres.',
         'Bronze':
             'Bronze',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -6754,8 +6478,6 @@ WORLD = {
             'Fermez le jeu.',
         'Close your browser and other programs while playing.':
             'Fermez votre navigateur et les autres programmes pendant que vous jouez.',
-        'Co-op pool':
-            'Pool de coopération',
         'Combat':
             'Combat',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -6768,8 +6490,6 @@ WORLD = {
             'Test de manette',
         'Controls':
             'Commandes',
-        'Copied: paste it into your message on Discord or in the forum.':
-            'Copié : collez-le dans votre message sur Discord ou sur le forum.',
         'Copy a summary':
             'Copier un résumé',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -6790,8 +6510,6 @@ WORLD = {
             'Impossible de copier la copie : {}',
         'Could not import the saves: {}':
             'Impossible d’importer les sauvegardes : {}',
-        'Could not load the list of versions: {}':
-            'Impossible de charger la liste des versions : {}',
         'Could not move the backup to the Recycle Bin.':
             'Impossible de mettre la copie dans la Corbeille.',
         'Could not put the backup back: {}':
@@ -6832,8 +6550,6 @@ WORLD = {
             'Terminé. Le rapport montre les images côte à côte avec les fréquences d’images ; le plus rapide ici : {} ({:.0f} FPS).',
         'Download page':
             'Téléchargement',
-        'Download the FSR 4 files now (about 30 MB)':
-            'Télécharger les fichiers FSR 4 maintenant (environ 30 Mo)',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             'Faites glisser un mod par sa poignée pour changer l’ordre. Plus bas dans la liste, il se charge plus tard et l’emporte en cas de conflit.',
         'Driver notes':
@@ -6994,14 +6710,6 @@ WORLD = {
             'En jeu, Inser (clavier) ou L3 + R3 (manette) ouvre le menu du portage.',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             'Dans le jeu, « {} » charge le dernier personnage joué ; « {} » sur l’écran titre les affiche tous.',
-        'Install':
-            'Installer',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            'Installer une autre version du portage, plus récente ou plus ancienne (jusqu’à la {}). Les sauvegardes, les réglages et les mods sont conservés.',
-        'Install guide and FAQ on bbport.de':
-            'Guide d’installation et FAQ sur bbport.de',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            'Installer maintenant l’ancienne version {} ? Le lanceur se ferme, l’installe et se rouvre. Les sauvegardes et les réglages sont conservés. Pour rester sur cette version, désactivez « Rechercher les mises à jour à l’ouverture du lanceur ».',
         'Installed: v{}':
             'Version installée : v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -7062,8 +6770,6 @@ WORLD = {
             'Laissez la génération d’images désactivée : elle nécessite environ 60 FPS de base et 12–16 Go de mémoire vidéo pour bien fonctionner.',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             'Moins de traînées sur les personnages, vêtements et armes ; coûte environ 5–10 % de FPS.',
-        'Loading the list of versions…':
-            'Chargement de la liste des versions…',
         'Lock on / reset camera (R3)':
             'Verrouiller / réinitialiser la caméra (R3)',
         'Locked':
@@ -7074,11 +6780,6 @@ WORLD = {
             'Adapté à votre PC',
         'Main monitor':
             'Moniteur principal',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            'Le port ne contient pas le jeu, et nous ne pouvons ni fournir les fichiers du jeu ni aider à '
-            'les trouver. Les demander ou les partager enfreint la règle 2 du Discord de la communauté et '
-            'peut entraîner un bannissement.',
         'Measure on this PC':
             'Mesurer sur ce PC',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -7180,8 +6881,6 @@ WORLD = {
             'Aucun réglage n’a tenu l’objectif ; celui-ci s’en est le plus approché.',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             'Pas encore de trophées. Ils apparaissent ici dès que le jeu les débloque.',
-        'No versions found.':
-            'Aucune version trouvée.',
         'None beaten yet':
             'Aucun vaincu pour l’instant',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -7194,10 +6893,6 @@ WORLD = {
             'Non recommandé',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             'Pas encore enregistré : quelqu’un le parcourt une fois dans le jeu (environ deux minutes, aller et retour), puis chaque test rejoue exactement cela.',
-        'Not signed in':
-            'Non connecté',
-        'Not signed in yet':
-            'Pas encore connecté',
         'Not supported':
             'Non pris en charge',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -7220,20 +6915,12 @@ WORLD = {
             'Système d’exploitation',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             'Les vecteurs de mouvement des objets coûtent environ 5–10 % de FPS : activés à partir de « Recommandé ».',
-        'On, sign-in still missing':
-            'Activé, connexion manquante',
-        'On, signed in as {}':
-            'Activé, connecté en tant que {}',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             'Activé : pas plus d’images que l’écran n’en affiche (un jeu non limité reçoit moins d’images générées, et le GPU travaille moins). Désactivé : le multiplicateur tel que choisi.',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive (le Bureau et les Documents sont souvent synchronisés) et Program Files verrouillent ou déplacent des fichiers pendant que le portage les écrit.',
         'Online (SuperMedo Server)':
             'En ligne (SuperMedo Server)',
-        'Online is on, but you are not signed in yet: sign in now':
-            'Le jeu en ligne est activé, mais vous n’êtes pas encore connecté : connectez-vous maintenant',
-        'Online play':
-            'Jeu en ligne',
         'Only a black screen':
             'Seulement un écran noir',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -7250,8 +6937,6 @@ WORLD = {
             'Ouvrir Sécurité Windows',
         'Open it, press Ctrl + A, then Ctrl + C.':
             'Ouvrez-le, appuyez sur Ctrl + A, puis sur Ctrl + C.',
-        'Open the Discord':
-            'Ouvrir le Discord',
         'Open the backups':
             'Ouvrir les copies',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -7274,10 +6959,6 @@ WORLD = {
             'Options',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             'Autres serveurs (shadNet, SuperMedo) et toutes les options : la page Jeu en ligne. Le mode hors ligne ne demande rien : décochez la case.',
-        'Other versions':
-            'Autres versions',
-        'Other versions…':
-            'Autres versions…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             'Fermez les overlays comme MSI Afterburner et RivaTuner (RTSS) : ils se greffent sur le pilote '
             'graphique.',
@@ -7309,12 +6990,6 @@ WORLD = {
             'Platine',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             'Continuez à jouer : tout devient fluide dès qu’une zone a été vue une fois. Après une mise à jour du pilote, le cache est reconstruit.',
-        'Play online: messages, bloodstains, summons and co-op':
-            'Jouer en ligne : messages, taches de sang, invocations et coopération',
-        'Play with':
-            'Jouer avec',
-        'Play with others':
-            'Jouer avec d’autres',
         'Playable at 1080p; 1440p with upscaling.':
             'Jouable en 1080p ; en 1440p avec upscaling.',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -7417,8 +7092,6 @@ WORLD = {
             'Enregistré : {}',
         'Saves':
             'Sauvegardes',
-        'Saves & online':
-            'Sauvegardes et en ligne',
         'Saves backed up: {}':
             'Sauvegardes copiées : {}',
         'Your achievements from there came along: {} new here.':
@@ -7475,8 +7148,6 @@ WORLD = {
             'Afficher le journal',
         'Show the settings one by one':
             'Afficher les réglages un par un',
-        'Sign in again':
-            'Se reconnecter',
         'Sign in now? (No: play offline this time.)':
             'Se connecter maintenant ? (Non : jouer hors ligne cette fois.)',
         'Sign in with Discord':
@@ -7811,8 +7482,6 @@ WORLD = {
             'Valeurs',
         'Version 01.09: every community patch is available.':
             'Version 01.09 : tous les patchs de la communauté sont disponibles.',
-        'Version {} is already installed.':
-            'La version {} est déjà installée.',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             'Version {} : le jeu tourne seulement à 30 FPS. Copiez tout le contenu de la mise à jour 1.09 dans ce dossier et remplacez les fichiers.',
         'Vertical sensitivity':
@@ -7877,8 +7546,6 @@ WORLD = {
             'Votre PC : {} · {}',
         'Your characters':
             'Vos personnages',
-        'Your characters and online play':
-            'Vos personnages et le jeu en ligne',
         'Your characters from other versions':
             'Vos personnages d’autres versions',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -7945,8 +7612,6 @@ WORLD = {
             'vérification de votre PC…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             'choisissez la sauvegarde de départ (un dossier avec SPRJ0005 ou ses fichiers)',
-        'co-op test build':
-            'version de test de la coopération',
         'crashed':
             'planté',
         'did not start':
@@ -8005,8 +7670,6 @@ WORLD = {
             'pas encore joué en fenêtre',
         'not set':
             'non défini',
-        'not signed in ›':
-            'non connecté ›',
         'now':
             'actuel',
         'now {} × {}':
@@ -8033,8 +7696,6 @@ WORLD = {
             'Serveur shadNet',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet : un serveur shadNet et son compte. SuperMedo Server utilise un compte de supermedo.com.',
-        'signed in as {}':
-            'connecté en tant que {}',
         'starting…':
             'démarrage…',
         'stopped: your input':
@@ -8079,17 +7740,11 @@ WORLD = {
             '{} · version {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{} : ce n’est pas une édition commerciale de Bloodborne. Le portage lance Bloodborne de toutes les régions, les éditions Game of the Year comprises.',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• Fichiers FSR 4 manquants : FSR 3.1 est utilisé en attendant. Cliquez pour télécharger (30 Mo)',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• Pas encore de sauvegarde : importez votre personnage d’une autre version, ou le jeu les créera',
     },
     # ---- Italian ----
     'it': {
-        ' (installed)':
-            ' (installata)',
-        ' (latest)':
-            ' (più recente)',
         '"Windows protected your PC"':
             '"Windows ha protetto il PC"',
         '(This scenario is not made for this kind of test.)':
@@ -8164,8 +7819,6 @@ WORLD = {
             'Un tasto, il mouse o un controller usato durante il test lo interrompe.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Un nome per questo backup. Invio lo salva, Esc lascia tutto com’era.',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            'Un server shadNet invece, e tutte le opzioni: la pagina Gioco online. Offline non serve nulla: togli la spunta.',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             '60 FPS stabili con la migliore immagine che la tua scheda video può permettersi.',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -8290,8 +7943,6 @@ WORLD = {
             'Boss: Cleric Beast',
         'Bosses':
             'Boss',
-        'Bring your saves along, and play with others.':
-            'Porta con te i tuoi salvataggi e gioca con gli altri.',
         'Bronze':
             'Bronzo',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -8403,8 +8054,6 @@ WORLD = {
             'Chiudi il gioco.',
         'Close your browser and other programs while playing.':
             'Chiudi il browser e gli altri programmi mentre giochi.',
-        'Co-op pool':
-            'Pool cooperativo',
         'Combat':
             'Combattimento',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -8417,8 +8066,6 @@ WORLD = {
             'Test del controller',
         'Controls':
             'Comandi',
-        'Copied: paste it into your message on Discord or in the forum.':
-            'Copiato: incollalo nel tuo messaggio su Discord o nel forum.',
         'Copy a summary':
             'Copia un riepilogo',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -8439,8 +8086,6 @@ WORLD = {
             'Impossibile copiare il backup: {}',
         'Could not import the saves: {}':
             'Impossibile importare i salvataggi: {}',
-        'Could not load the list of versions: {}':
-            'Impossibile caricare l’elenco delle versioni: {}',
         'Could not move the backup to the Recycle Bin.':
             'Impossibile spostare il backup nel Cestino.',
         'Could not put the backup back: {}':
@@ -8481,8 +8126,6 @@ WORLD = {
             'Fatto. Il rapporto mostra le immagini affiancate con le frequenze fotogrammi; la più veloce qui: {} ({:.0f} FPS).',
         'Download page':
             'Pagina di download',
-        'Download the FSR 4 files now (about 30 MB)':
-            'Scarica ora i file di FSR 4 (circa 30 MB)',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             'Trascina una mod dalla sua maniglia per cambiare l’ordine. Più in basso nell’elenco si carica dopo e vince i conflitti.',
         'Driver notes':
@@ -8643,14 +8286,6 @@ WORLD = {
             'Nel gioco, Ins (tastiera) o L3 + R3 (controller) apre il menu del port.',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             'Nel gioco, «{}» carica l’ultimo personaggio usato; «{}» nella schermata del titolo li mostra tutti.',
-        'Install':
-            'Installa',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            'Installa un’altra versione del port, più recente o più vecchia (fino alla {}). Salvataggi, impostazioni e mod vengono mantenuti.',
-        'Install guide and FAQ on bbport.de':
-            'Guida all’installazione e FAQ su bbport.de',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            'Installare ora la versione precedente {}? Il launcher si chiude, la installa e si riapre. Salvataggi e impostazioni vengono mantenuti. Per restare su questa versione, disattiva "Cerca aggiornamenti all’apertura del launcher".',
         'Installed: v{}':
             'Installata: v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -8711,8 +8346,6 @@ WORLD = {
             'Lascia disattivata la generazione di fotogrammi: per funzionare bene richiede circa 60 FPS di base e 12–16 GB di memoria video.',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             'Meno scie su personaggi, abiti e armi; costa circa il 5–10% di FPS.',
-        'Loading the list of versions…':
-            'Caricamento dell’elenco delle versioni…',
         'Lock on / reset camera (R3)':
             'Aggancia il bersaglio / ripristina la telecamera (R3)',
         'Locked':
@@ -8723,11 +8356,6 @@ WORLD = {
             'Su misura per il tuo PC',
         'Main monitor':
             'Monitor principale',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            'Il port non include il gioco, e non possiamo distribuire i file del gioco né aiutare a '
-            'trovarli. Chiederli o condividerli viola la regola 2 del Discord della community e può portare '
-            'a un ban.',
         'Measure on this PC':
             'Misura su questo PC',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -8829,8 +8457,6 @@ WORLD = {
             'Nessuna impostazione ha raggiunto l’obiettivo; questa ci è andata più vicino.',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             'Ancora nessun trofeo. Compaiono qui appena il gioco li sblocca.',
-        'No versions found.':
-            'Nessuna versione trovata.',
         'None beaten yet':
             'Nessuno sconfitto finora',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -8843,10 +8469,6 @@ WORLD = {
             'Sconsigliato',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             'Non ancora registrato: qualcuno lo percorre una volta nel gioco (circa due minuti, andata e ritorno), poi ogni test riproduce esattamente quello.',
-        'Not signed in':
-            'Accesso non effettuato',
-        'Not signed in yet':
-            'Accesso non ancora effettuato',
         'Not supported':
             'Non supportato',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -8869,20 +8491,12 @@ WORLD = {
             'Sistema operativo',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             'I vettori di movimento degli oggetti costano circa il 5–10% di FPS: attivi da "Consigliato".',
-        'On, sign-in still missing':
-            'Attivo, manca ancora l’accesso',
-        'On, signed in as {}':
-            'Attivo, accesso effettuato come {}',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             'Attivo: non più fotogrammi di quanti ne mostra lo schermo (un gioco senza limite riceve meno fotogrammi generati e la GPU lavora meno). Disattivo: il moltiplicatore scelto.',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive (Desktop e Documenti sono spesso sincronizzati) e Programmi bloccano o spostano i file mentre il port li scrive.',
         'Online (SuperMedo Server)':
             'Online (SuperMedo Server)',
-        'Online is on, but you are not signed in yet: sign in now':
-            'Il gioco online è attivo, ma non hai ancora effettuato l’accesso: accedi ora',
-        'Online play':
-            'Gioco online',
         'Only a black screen':
             'Solo uno schermo nero',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -8899,8 +8513,6 @@ WORLD = {
             'Apri Sicurezza di Windows',
         'Open it, press Ctrl + A, then Ctrl + C.':
             'Aprila, premi Ctrl + A, poi Ctrl + C.',
-        'Open the Discord':
-            'Apri il Discord',
         'Open the backups':
             'Apri i backup',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -8923,10 +8535,6 @@ WORLD = {
             'Opzioni',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             'Altri server (shadNet, SuperMedo) e tutte le opzioni: la pagina Gioco online. Offline non serve nulla: togli la spunta.',
-        'Other versions':
-            'Altre versioni',
-        'Other versions…':
-            'Altre versioni…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             'Chiudi gli overlay come MSI Afterburner e RivaTuner (RTSS): si agganciano al driver video.',
         'Overclocked graphics card or memory: try the standard clocks.':
@@ -8957,12 +8565,6 @@ WORLD = {
             'Platino',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             'Continua a giocare: diventa fluido dopo che un’area è stata vista una volta. Dopo un aggiornamento del driver la cache viene ricreata.',
-        'Play online: messages, bloodstains, summons and co-op':
-            'Gioca online: messaggi, macchie di sangue, evocazioni e cooperativa',
-        'Play with':
-            'Gioca con',
-        'Play with others':
-            'Gioca con gli altri',
         'Playable at 1080p; 1440p with upscaling.':
             'Giocabile a 1080p; a 1440p con upscaling.',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -9065,8 +8667,6 @@ WORLD = {
             'Salvato: {}',
         'Saves':
             'Salvataggi',
-        'Saves & online':
-            'Salvataggi e online',
         'Saves backed up: {}':
             'Backup dei salvataggi fatto: {}',
         'Your achievements from there came along: {} new here.':
@@ -9123,8 +8723,6 @@ WORLD = {
             'Mostra il registro',
         'Show the settings one by one':
             'Mostra le impostazioni una a una',
-        'Sign in again':
-            'Accedi di nuovo',
         'Sign in now? (No: play offline this time.)':
             'Accedere ora? (No: questa volta gioca offline.)',
         'Sign in with Discord':
@@ -9458,8 +9056,6 @@ WORLD = {
             'Valori',
         'Version 01.09: every community patch is available.':
             'Versione 01.09: tutte le patch della community sono disponibili.',
-        'Version {} is already installed.':
-            'La versione {} è già installata.',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             'Versione {}: il gioco gira solo a 30 FPS. Copia tutto dall’aggiornamento 1.09 in questa cartella e sostituisci i file.',
         'Vertical sensitivity':
@@ -9524,8 +9120,6 @@ WORLD = {
             'Il tuo PC: {} · {}',
         'Your characters':
             'I tuoi personaggi',
-        'Your characters and online play':
-            'I tuoi personaggi e il gioco online',
         'Your characters from other versions':
             'I tuoi personaggi da altre versioni',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -9592,8 +9186,6 @@ WORLD = {
             'verifica del tuo PC…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             'scegli il salvataggio da cui partire (una cartella con SPRJ0005 o i suoi file)',
-        'co-op test build':
-            'build di test cooperativa',
         'crashed':
             'andato in crash',
         'did not start':
@@ -9652,8 +9244,6 @@ WORLD = {
             'non ancora giocato in finestra',
         'not set':
             'non impostato',
-        'not signed in ›':
-            'accesso non effettuato ›',
         'now':
             'attuale',
         'now {} × {}':
@@ -9680,8 +9270,6 @@ WORLD = {
             'Server shadNet',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet: un server shadNet e il suo account. SuperMedo Server usa un account di supermedo.com.',
-        'signed in as {}':
-            'accesso effettuato come {}',
         'starting…':
             'avvio…',
         'stopped: your input':
@@ -9726,17 +9314,11 @@ WORLD = {
             '{} · versione {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}: non è un’edizione commerciale di Bloodborne. Il port avvia Bloodborne di ogni regione, anche le edizioni Game of the Year.',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• Mancano i file di FSR 4: nel frattempo si usa FSR 3.1. Fai clic per scaricarli (30 MB)',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• Ancora nessun salvataggio: porta il tuo personaggio da un’altra versione, oppure il gioco li creerà',
     },
     # ---- Polish ----
     'pl': {
-        ' (installed)':
-            ' (zainstalowana)',
-        ' (latest)':
-            ' (najnowsza)',
         '"Windows protected your PC"':
             '„System Windows ochronił ten komputer”',
         '(This scenario is not made for this kind of test.)':
@@ -9811,8 +9393,6 @@ WORLD = {
             'Klawisz, mysz lub kontroler użyte w trakcie testu przerywają go.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Nazwa tej kopii. Enter zapisuje, Esc zostawia wszystko bez zmian.',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            'Zamiast tego serwer shadNet i wszystkie opcje: strona Gra online. Tryb offline nie wymaga niczego: odznacz.',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             'Stałe 60 FPS z najlepszym obrazem, na jaki pozwala twoja karta graficzna.',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -9937,8 +9517,6 @@ WORLD = {
             'Boss: Cleric Beast',
         'Bosses':
             'Bossowie',
-        'Bring your saves along, and play with others.':
-            'Przenieś swoje zapisy i graj z innymi.',
         'Bronze':
             'Brąz',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -10050,8 +9628,6 @@ WORLD = {
             'Zamknij grę.',
         'Close your browser and other programs while playing.':
             'Podczas gry zamknij przeglądarkę i inne programy.',
-        'Co-op pool':
-            'Pula kooperacji',
         'Combat':
             'Walka',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -10064,8 +9640,6 @@ WORLD = {
             'Test kontrolera',
         'Controls':
             'Sterowanie',
-        'Copied: paste it into your message on Discord or in the forum.':
-            'Skopiowano: wklej to do swojej wiadomości na Discordzie lub na forum.',
         'Copy a summary':
             'Kopiuj podsumowanie',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -10086,8 +9660,6 @@ WORLD = {
             'Nie udało się skopiować kopii: {}',
         'Could not import the saves: {}':
             'Nie udało się zaimportować zapisów: {}',
-        'Could not load the list of versions: {}':
-            'Nie udało się wczytać listy wersji: {}',
         'Could not move the backup to the Recycle Bin.':
             'Nie udało się przenieść kopii do Kosza.',
         'Could not put the backup back: {}':
@@ -10128,8 +9700,6 @@ WORLD = {
             'Gotowe. Raport pokazuje obrazy obok siebie z liczbą klatek; najszybsze tutaj: {} ({:.0f} FPS).',
         'Download page':
             'Strona pobierania',
-        'Download the FSR 4 files now (about 30 MB)':
-            'Pobierz teraz pliki FSR 4 (ok. 30 MB)',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             'Przeciągnij mod za uchwyt, aby zmienić kolejność. Niżej na liście ładuje się później i wygrywa konflikty.',
         'Driver notes':
@@ -10290,14 +9860,6 @@ WORLD = {
             'W grze Insert (klawiatura) lub L3 + R3 (kontroler) otwiera menu portu.',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             'W grze „{}” wczytuje postać, którą grano ostatnio; „{}” na ekranie tytułowym pokazuje wszystkie.',
-        'Install':
-            'Zainstaluj',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            'Zainstaluj inną wersję portu, nowszą lub starszą (aż do {}). Zapisy, ustawienia i mody zostaną zachowane.',
-        'Install guide and FAQ on bbport.de':
-            'Instrukcja instalacji i FAQ na bbport.de',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            'Zainstalować teraz starszą wersję {}? Launcher zamknie się, zainstaluje ją i otworzy ponownie. Zapisy i ustawienia zostaną zachowane. Aby na niej pozostać, wyłącz „Sprawdzaj aktualizacje przy otwieraniu launchera”.',
         'Installed: v{}':
             'Zainstalowana: v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -10358,8 +9920,6 @@ WORLD = {
             'Pozostaw generowanie klatek wyłączone: do dobrego działania potrzebuje ok. 60 bazowych FPS i 12–16 GB pamięci wideo.',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             'Mniej smużenia na postaciach, ubraniach i broni; kosztuje około 5–10% FPS.',
-        'Loading the list of versions…':
-            'Wczytywanie listy wersji…',
         'Lock on / reset camera (R3)':
             'Namierzanie / reset kamery (R3)',
         'Locked':
@@ -10370,10 +9930,6 @@ WORLD = {
             'Dopasowane do twojego PC',
         'Main monitor':
             'Monitor główny',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            'Port nie zawiera gry, a my nie możemy udostępniać plików gry ani pomagać ich szukać. Proszenie '
-            'o nie lub ich udostępnianie łamie zasadę 2 Discorda społeczności i może skończyć się banem.',
         'Measure on this PC':
             'Zmierz na tym PC',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -10474,8 +10030,6 @@ WORLD = {
             'Żadne ustawienie nie utrzymało celu; to było najbliżej.',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             'Brak trofeów. Pojawią się tutaj, gdy tylko gra je odblokuje.',
-        'No versions found.':
-            'Nie znaleziono wersji.',
         'None beaten yet':
             'Jeszcze żaden nie pokonany',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -10488,10 +10042,6 @@ WORLD = {
             'Niezalecane',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             'Jeszcze nie nagrana: ktoś raz przebiega ją w grze (około dwóch minut, tam i z powrotem), potem każdy test odtwarza dokładnie to.',
-        'Not signed in':
-            'Nie zalogowano',
-        'Not signed in yet':
-            'Jeszcze nie zalogowano',
         'Not supported':
             'Nieobsługiwane',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -10514,20 +10064,12 @@ WORLD = {
             'System operacyjny',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             'Wektory ruchu obiektów kosztują ok. 5–10% FPS: włączone od „Zalecane”.',
-        'On, sign-in still missing':
-            'Włączone, brak jeszcze logowania',
-        'On, signed in as {}':
-            'Włączone, zalogowano jako {}',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             'Wł.: nie więcej klatek, niż pokazuje ekran (gra bez limitu dostaje mniej wygenerowanych klatek, a GPU pracuje mniej). Wył.: mnożnik zgodnie z wyborem.',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive (Pulpit i Dokumenty są często synchronizowane) oraz Program Files blokują lub przenoszą pliki, gdy port je zapisuje.',
         'Online (SuperMedo Server)':
             'Online (SuperMedo Server)',
-        'Online is on, but you are not signed in yet: sign in now':
-            'Tryb online jest włączony, ale nie zalogowano: zaloguj się teraz',
-        'Online play':
-            'Gra online',
         'Only a black screen':
             'Tylko czarny ekran',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -10544,8 +10086,6 @@ WORLD = {
             'Otwórz Zabezpieczenia Windows',
         'Open it, press Ctrl + A, then Ctrl + C.':
             'Otwórz go, naciśnij Ctrl + A, a potem Ctrl + C.',
-        'Open the Discord':
-            'Otwórz Discord',
         'Open the backups':
             'Otwórz kopie zapasowe',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -10568,10 +10108,6 @@ WORLD = {
             'Opcje',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             'Inne serwery (shadNet, SuperMedo) i wszystkie opcje: strona „Gra online”. Tryb offline niczego nie wymaga: odznacz to pole.',
-        'Other versions':
-            'Inne wersje',
-        'Other versions…':
-            'Inne wersje…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             'Zamknij nakładki, takie jak MSI Afterburner i RivaTuner (RTSS): wpinają się w sterownik graficzny.',
         'Overclocked graphics card or memory: try the standard clocks.':
@@ -10602,12 +10138,6 @@ WORLD = {
             'Platyna',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             'Graj dalej: robi się płynnie, gdy dany obszar zostanie raz zobaczony. Po aktualizacji sterownika pamięć podręczna jest budowana od nowa.',
-        'Play online: messages, bloodstains, summons and co-op':
-            'Graj online: wiadomości, plamy krwi, przywołania i kooperacja',
-        'Play with':
-            'Graj z',
-        'Play with others':
-            'Graj z innymi',
         'Playable at 1080p; 1440p with upscaling.':
             'Grywalne w 1080p; 1440p ze skalowaniem.',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -10710,8 +10240,6 @@ WORLD = {
             'Zapisano: {}',
         'Saves':
             'Zapisy',
-        'Saves & online':
-            'Zapisy i online',
         'Saves backed up: {}':
             'Zapisy skopiowane: {}',
         'Your achievements from there came along: {} new here.':
@@ -10768,8 +10296,6 @@ WORLD = {
             'Pokaż dziennik',
         'Show the settings one by one':
             'Pokaż ustawienia po kolei',
-        'Sign in again':
-            'Zaloguj się ponownie',
         'Sign in now? (No: play offline this time.)':
             'Zalogować się teraz? (Nie: tym razem graj offline.)',
         'Sign in with Discord':
@@ -11102,8 +10628,6 @@ WORLD = {
             'Wartości',
         'Version 01.09: every community patch is available.':
             'Wersja 01.09: wszystkie łatki społeczności są dostępne.',
-        'Version {} is already installed.':
-            'Wersja {} jest już zainstalowana.',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             'Wersja {}: gra działa tylko w 30 FPS. Skopiuj całą zawartość aktualizacji 1.09 do tego folderu i zastąp pliki.',
         'Vertical sensitivity':
@@ -11168,8 +10692,6 @@ WORLD = {
             'Twój PC: {} · {}',
         'Your characters':
             'Twoje postacie',
-        'Your characters and online play':
-            'Twoje postacie i gra online',
         'Your characters from other versions':
             'Twoje postacie z innych wersji',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -11235,8 +10757,6 @@ WORLD = {
             'sprawdzanie twojego PC…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             'wybierz zapis startowy (folder z SPRJ0005 lub jego plikami)',
-        'co-op test build':
-            'testowa wersja kooperacji',
         'crashed':
             'awaria',
         'did not start':
@@ -11295,8 +10815,6 @@ WORLD = {
             'jeszcze nie grano w oknie',
         'not set':
             'nie ustawiono',
-        'not signed in ›':
-            'nie zalogowano ›',
         'now':
             'obecnie',
         'now {} × {}':
@@ -11323,8 +10841,6 @@ WORLD = {
             'Serwer shadNet',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet: serwer shadNet i konto na nim. SuperMedo Server używa konta z supermedo.com.',
-        'signed in as {}':
-            'zalogowano jako {}',
         'starting…':
             'uruchamianie…',
         'stopped: your input':
@@ -11369,17 +10885,11 @@ WORLD = {
             '{} · wersja {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}: to nie jest wydanie sklepowe Bloodborne. Port uruchamia Bloodborne z każdego regionu, także wydania Game of the Year.',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• Brak plików FSR 4: do tego czasu używany jest FSR 3.1. Kliknij, aby pobrać (30 MB)',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• Brak zapisów: przenieś swoją postać z innej wersji albo gra je utworzy',
     },
     # ---- Turkish ----
     'tr': {
-        ' (installed)':
-            ' (kurulu)',
-        ' (latest)':
-            ' (en yeni)',
         '"Windows protected your PC"':
             '"Windows bilgisayarınızı korudu"',
         '(This scenario is not made for this kind of test.)':
@@ -11454,8 +10964,6 @@ WORLD = {
             'Test sırasında bir tuş, fare veya kumanda kullanılırsa test sona erer.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Bu yedek için bir ad. Enter kaydeder, Esc her şeyi olduğu gibi bırakır.',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            'Bunun yerine bir shadNet sunucusu ve tüm seçenekler: Çevrimiçi oyun sayfası. Çevrimdışı için bir şey gerekmez: işareti kaldır.',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             'Ekran kartınızın kaldırabildiği en iyi görüntüyle sabit 60 FPS.',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -11580,8 +11088,6 @@ WORLD = {
             'Boss: Cleric Beast',
         'Bosses':
             'Boss’lar',
-        'Bring your saves along, and play with others.':
-            'Kayıtlarınızı getirin ve başkalarıyla oynayın.',
         'Bronze':
             'Bronz',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -11693,8 +11199,6 @@ WORLD = {
             'Oyunu kapat.',
         'Close your browser and other programs while playing.':
             'Oynarken tarayıcınızı ve diğer programları kapatın.',
-        'Co-op pool':
-            'Ortak oyun havuzu',
         'Combat':
             'Dövüş',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -11707,8 +11211,6 @@ WORLD = {
             'Kumanda testi',
         'Controls':
             'Kontroller',
-        'Copied: paste it into your message on Discord or in the forum.':
-            'Kopyalandı: Discord’daki veya forumdaki mesajınıza yapıştırın.',
         'Copy a summary':
             'Özeti kopyala',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -11729,8 +11231,6 @@ WORLD = {
             'Yedek kopyalanamadı: {}',
         'Could not import the saves: {}':
             'Kayıtlar içe aktarılamadı: {}',
-        'Could not load the list of versions: {}':
-            'Sürüm listesi yüklenemedi: {}',
         'Could not move the backup to the Recycle Bin.':
             'Yedek Geri Dönüşüm Kutusu’na taşınamadı.',
         'Could not put the backup back: {}':
@@ -11771,8 +11271,6 @@ WORLD = {
             'Bitti. Rapor, görüntüleri kare hızlarıyla yan yana gösterir; buradaki en hızlısı: {} ({:.0f} FPS).',
         'Download page':
             'İndirme sayfası',
-        'Download the FSR 4 files now (about 30 MB)':
-            'FSR 4 dosyalarını şimdi indir (yaklaşık 30 MB)',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             'Sırayı değiştirmek için bir modu tutamağından sürükle. Listede daha aşağıdaki daha sonra yüklenir ve çakışmalarda kazanır.',
         'Driver notes':
@@ -11933,14 +11431,6 @@ WORLD = {
             'Oyunda Insert (klavye) veya L3 + R3 (kumanda) portun menüsünü açar.',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             'Oyunda “{}” en son oynadığın karakteri yükler; başlık ekranındaki “{}” hepsini listeler.',
-        'Install':
-            'Kur',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            'Portun daha yeni veya daha eski başka bir sürümünü kurun ({} sürümüne kadar geri). Kayıtlar, ayarlar ve modlar korunur.',
-        'Install guide and FAQ on bbport.de':
-            'bbport.de’de kurulum rehberi ve SSS',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            'Eski sürüm {} şimdi kurulsun mu? Başlatıcı kapanır, sürümü kurar ve yeniden açılır. Kayıtlar ve ayarlar korunur. Bu sürümde kalmak için "Başlatıcı açılırken güncellemeleri denetle" seçeneğini kapatın.',
         'Installed: v{}':
             'Kurulu: v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -12001,8 +11491,6 @@ WORLD = {
             'Kare oluşturmayı kapalı bırakın: iyi çalışması için yaklaşık 60 temel FPS ve 12–16 GB video belleği gerekir.',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             'Karakterlerde, kıyafetlerde ve silahlarda daha az iz; yaklaşık %5–10 FPS’e mal olur.',
-        'Loading the list of versions…':
-            'Sürüm listesi yükleniyor…',
         'Lock on / reset camera (R3)':
             'Hedefe kilitlen / kamerayı sıfırla (R3)',
         'Locked':
@@ -12013,11 +11501,6 @@ WORLD = {
             'Bilgisayarınıza göre ayarlandı',
         'Main monitor':
             'Ana monitör',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            'Port oyunla birlikte gelmez; oyun dosyalarını veremeyiz ve bulmaya da yardım edemeyiz. Bunları '
-            'istemek veya paylaşmak topluluk Discord’unun 2. kuralını ihlal eder ve yasaklanmanıza yol '
-            'açabilir.',
         'Measure on this PC':
             'Bu bilgisayarda ölç',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -12118,8 +11601,6 @@ WORLD = {
             'Hiçbir ayar hedefi tutturamadı; en yakın olan bu.',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             'Henüz kupa yok. Oyun kupaların kilidini açtığı anda burada görünürler.',
-        'No versions found.':
-            'Sürüm bulunamadı.',
         'None beaten yet':
             'Henüz hiçbiri yenilmedi',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -12132,10 +11613,6 @@ WORLD = {
             'Önerilmez',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             'Henüz kaydedilmedi: biri oyunda bir kez koşar (yaklaşık iki dakika, gidiş ve dönüş), ardından her test tam olarak bunu tekrar oynatır.',
-        'Not signed in':
-            'Oturum açılmadı',
-        'Not signed in yet':
-            'Henüz oturum açılmadı',
         'Not supported':
             'Desteklenmiyor',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -12158,20 +11635,12 @@ WORLD = {
             'İşletim sistemi',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             'Nesne hareket vektörleri yaklaşık %5–10 FPS’e mal olur: "Önerilen" seviyesinden itibaren açık.',
-        'On, sign-in still missing':
-            'Açık, oturum henüz açılmadı',
-        'On, signed in as {}':
-            'Açık, {} olarak oturum açıldı',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             'Açık: ekranın gösterebileceğinden fazla kare yok (sınırsız çalışan bir oyun daha az oluşturulan kare alır ve GPU daha az çalışır). Kapalı: seçilen çarpan.',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive (Masaüstü ve Belgeler çoğu zaman eşitlenir) ve Program Files, port dosyaları yazarken onları kilitler veya taşır.',
         'Online (SuperMedo Server)':
             'Çevrim içi (SuperMedo Server)',
-        'Online is on, but you are not signed in yet: sign in now':
-            'Çevrim içi açık ama henüz oturum açmadınız: şimdi oturum açın',
-        'Online play':
-            'Çevrim içi oyun',
         'Only a black screen':
             'Yalnızca siyah ekran',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -12188,8 +11657,6 @@ WORLD = {
             'Windows Güvenliği’ni aç',
         'Open it, press Ctrl + A, then Ctrl + C.':
             'Klasörü açın, Ctrl + A’ya, ardından Ctrl + C’ye basın.',
-        'Open the Discord':
-            'Discord’u aç',
         'Open the backups':
             'Yedekleri aç',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -12212,10 +11679,6 @@ WORLD = {
             'Seçenekler',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             'Diğer sunucular (shadNet, SuperMedo) ve tüm seçenekler: Çevrim içi oyun sayfası. Çevrim dışı için hiçbir şey gerekmez: işareti kaldırın.',
-        'Other versions':
-            'Diğer sürümler',
-        'Other versions…':
-            'Diğer sürümler…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             'MSI Afterburner ve RivaTuner (RTSS) gibi katmanları kapatın: ekran kartı sürücüsüne müdahale ederler.',
         'Overclocked graphics card or memory: try the standard clocks.':
@@ -12246,12 +11709,6 @@ WORLD = {
             'Platin',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             'Oynamaya devam edin: bir bölge bir kez görüldükten sonra akıcılaşır. Sürücü güncellemesinden sonra önbellek yeniden oluşturulur.',
-        'Play online: messages, bloodstains, summons and co-op':
-            'Çevrim içi oyna: mesajlar, kan lekeleri, çağırmalar ve ortak oyun',
-        'Play with':
-            'Oynanacak sunucu',
-        'Play with others':
-            'Başkalarıyla oyna',
         'Playable at 1080p; 1440p with upscaling.':
             '1080p’de oynanabilir; ölçeklemeyle 1440p.',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -12354,8 +11811,6 @@ WORLD = {
             'Kaydedildi: {}',
         'Saves':
             'Kayıtlar',
-        'Saves & online':
-            'Kayıtlar ve çevrim içi',
         'Saves backed up: {}':
             'Kayıtlar yedeklendi: {}',
         'Your achievements from there came along: {} new here.':
@@ -12412,8 +11867,6 @@ WORLD = {
             'Günlüğü göster',
         'Show the settings one by one':
             'Ayarları tek tek göster',
-        'Sign in again':
-            'Yeniden oturum aç',
         'Sign in now? (No: play offline this time.)':
             'Şimdi oturum açılsın mı? (Hayır: bu sefer çevrim dışı oyna.)',
         'Sign in with Discord':
@@ -12747,8 +12200,6 @@ WORLD = {
             'Değerler',
         'Version 01.09: every community patch is available.':
             'Sürüm 01.09: tüm topluluk yamaları kullanılabilir.',
-        'Version {} is already installed.':
-            '{} sürümü zaten kurulu.',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             'Sürüm {}: oyun yalnızca 30 FPS’te çalışır. 1.09 güncellemesindeki her şeyi bu klasöre kopyalayın ve dosyaları değiştirin.',
         'Vertical sensitivity':
@@ -12813,8 +12264,6 @@ WORLD = {
             'Bilgisayarınız: {} · {}',
         'Your characters':
             'Karakterlerin',
-        'Your characters and online play':
-            'Karakterleriniz ve çevrim içi oyun',
         'Your characters from other versions':
             'Diğer sürümlerdeki karakterleriniz',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -12880,8 +12329,6 @@ WORLD = {
             'bilgisayarınız kontrol ediliyor…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             'başlangıç kaydını seçin (SPRJ0005 veya dosyalarını içeren bir klasör)',
-        'co-op test build':
-            'ortak oyun test sürümü',
         'crashed':
             'çöktü',
         'did not start':
@@ -12940,8 +12387,6 @@ WORLD = {
             'henüz pencerede oynanmadı',
         'not set':
             'ayarlanmadı',
-        'not signed in ›':
-            'oturum açılmadı ›',
         'now':
             'şu anki',
         'now {} × {}':
@@ -12968,8 +12413,6 @@ WORLD = {
             'shadNet sunucusu',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet: bir shadNet sunucusu ve hesabı. SuperMedo Server, supermedo.com hesabı kullanır.',
-        'signed in as {}':
-            '{} olarak oturum açıldı',
         'starting…':
             'başlatılıyor…',
         'stopped: your input':
@@ -13014,17 +12457,11 @@ WORLD = {
             '{} · sürüm {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}: Bloodborne’un bir perakende baskısı değil. Port, Game of the Year baskıları dahil her bölgenin Bloodborne’unu çalıştırır.',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• FSR 4 dosyaları eksik: bu arada FSR 3.1 kullanılıyor. İndirmek için tıklayın (30 MB)',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• Henüz kayıt yok: karakterinizi başka bir sürümden getirin ya da oyun kayıtları oluşturacak',
     },
     # ---- Chinese (Simplified) ----
     'zh': {
-        ' (installed)':
-            '（已安装）',
-        ' (latest)':
-            '（最新）',
         '"Windows protected your PC"':
             '“Windows 已保护你的电脑”',
         '(This scenario is not made for this kind of test.)':
@@ -13099,8 +12536,6 @@ WORLD = {
             '测试期间使用按键、鼠标或手柄会使测试结束。',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             '为此备份命名。按 Enter 保存，按 Esc 保持不变。',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            '改用 shadNet 服务器及全部选项：见“在线游玩”页面。离线游玩无需任何操作：取消勾选即可。',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             '稳定 60 FPS，并在显卡能力范围内提供最佳画面。',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -13222,8 +12657,6 @@ WORLD = {
             'Boss：圣职者野兽',
         'Bosses':
             'Boss',
-        'Bring your saves along, and play with others.':
-            '带上你的存档，与其他玩家一起游玩。',
         'Bronze':
             '铜奖杯',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -13332,8 +12765,6 @@ WORLD = {
             '关闭游戏。',
         'Close your browser and other programs while playing.':
             '游玩时请关闭浏览器和其他程序。',
-        'Co-op pool':
-            '合作匹配池',
         'Combat':
             '战斗',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -13346,8 +12777,6 @@ WORLD = {
             '手柄测试',
         'Controls':
             '操作',
-        'Copied: paste it into your message on Discord or in the forum.':
-            '已复制：请将其粘贴到你在 Discord 或论坛中的消息里。',
         'Copy a summary':
             '复制摘要',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -13368,8 +12797,6 @@ WORLD = {
             '无法复制备份：{}',
         'Could not import the saves: {}':
             '无法导入存档：{}',
-        'Could not load the list of versions: {}':
-            '无法加载版本列表：{}',
         'Could not move the backup to the Recycle Bin.':
             '无法将备份移到回收站。',
         'Could not put the backup back: {}':
@@ -13410,8 +12837,6 @@ WORLD = {
             '完成。报告会并排显示各画面及其帧率；这里最快的是：{}（{:.0f} FPS）。',
         'Download page':
             '下载页面',
-        'Download the FSR 4 files now (about 30 MB)':
-            '立即下载 FSR 4 文件（约 30 MB）',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             '拖动模组左侧的手柄可调整顺序。列表中越靠下越晚加载，冲突时优先生效。',
         'Driver notes':
@@ -13572,14 +12997,6 @@ WORLD = {
             '在游戏中，按 Insert（键盘）或 L3 + R3（手柄）可打开移植版菜单。',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             '在游戏中，“{}”会载入你上次游玩的角色；标题画面的“{}”会列出所有角色。',
-        'Install':
-            '安装',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            '安装移植版的其他版本，可以更新也可以更旧（最早到 {}）。存档、设置和模组都会保留。',
-        'Install guide and FAQ on bbport.de':
-            'bbport.de 上的安装指南和常见问题',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            '现在安装旧版本 {} 吗？启动器会关闭，安装该版本后重新打开。存档和设置都会保留。如果想一直使用该版本，请关闭“打开启动器时检查更新”。',
         'Installed: v{}':
             '已安装：v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -13639,8 +13056,6 @@ WORLD = {
             '请关闭帧生成：它需要约 60 FPS 的基础帧率和 12–16 GB 显存才能良好运行。',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             '减少角色、服装和武器上的拖影；约损失 5–10% 帧率。',
-        'Loading the list of versions…':
-            '正在加载版本列表…',
         'Lock on / reset camera (R3)':
             '锁定 / 重置镜头（R3）',
         'Locked':
@@ -13651,9 +13066,6 @@ WORLD = {
             '为你的电脑定制',
         'Main monitor':
             '主显示器',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            '移植版不包含游戏，我们不能提供游戏文件，也不能帮任何人寻找。索要或分享游戏文件违反社区 Discord 第 2 条规则，可能会被封禁。',
         'Measure on this PC':
             '在这台电脑上测量',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -13754,8 +13166,6 @@ WORLD = {
             '没有任何设置达到目标；这个最接近。',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             '还没有奖杯。游戏解锁奖杯后会立即显示在这里。',
-        'No versions found.':
-            '未找到任何版本。',
         'None beaten yet':
             '尚未击败任何 Boss',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -13768,10 +13178,6 @@ WORLD = {
             '不推荐',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             '尚未录制：有人在游戏中跑一次（约两分钟，往返），之后每次测试都会完全照此重放。',
-        'Not signed in':
-            '未登录',
-        'Not signed in yet':
-            '尚未登录',
         'Not supported':
             '不支持',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -13794,20 +13200,12 @@ WORLD = {
             '操作系统',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             '物体运动矢量约损失 5–10% 帧率：从“推荐”档起开启。',
-        'On, sign-in still missing':
-            '已开启，尚未登录',
-        'On, signed in as {}':
-            '已开启，已登录为 {}',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             '开启：帧数不超过显示器能显示的数量（不限帧的游戏会获得较少的生成帧，GPU 负载也更低）。关闭：按所选倍数生成。',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive（桌面和文档通常会被同步）和 Program Files 会在移植版写入文件时锁定或移动文件。',
         'Online (SuperMedo Server)':
             '在线（SuperMedo 服务器）',
-        'Online is on, but you are not signed in yet: sign in now':
-            '在线已开启，但你尚未登录：立即登录',
-        'Online play':
-            '在线游玩',
         'Only a black screen':
             '只有黑屏',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -13824,8 +13222,6 @@ WORLD = {
             '打开 Windows 安全中心',
         'Open it, press Ctrl + A, then Ctrl + C.':
             '打开它，按 Ctrl + A，然后按 Ctrl + C。',
-        'Open the Discord':
-            '打开 Discord',
         'Open the backups':
             '打开备份',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -13848,10 +13244,6 @@ WORLD = {
             '选项',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             '其他服务器（shadNet、SuperMedo）和所有选项：见“在线游玩”页面。离线游玩无需任何设置：取消勾选即可。',
-        'Other versions':
-            '其他版本',
-        'Other versions…':
-            '其他版本…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             '关闭 MSI Afterburner 和 RivaTuner（RTSS）等叠加层：它们会挂接到显卡驱动中。',
         'Overclocked graphics card or memory: try the standard clocks.':
@@ -13882,12 +13274,6 @@ WORLD = {
             '白金奖杯',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             '继续玩即可：一个区域加载过一次后就会变流畅。驱动更新后会重新构建缓存。',
-        'Play online: messages, bloodstains, summons and co-op':
-            '在线游玩：留言、血迹、召唤与合作',
-        'Play with':
-            '游玩设备',
-        'Play with others':
-            '与其他玩家一起玩',
         'Playable at 1080p; 1440p with upscaling.':
             '可在 1080p 下游玩；借助超分辨率可达 1440p。',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -13990,8 +13376,6 @@ WORLD = {
             '已保存：{}',
         'Saves':
             '存档',
-        'Saves & online':
-            '存档与在线',
         'Saves backed up: {}':
             '存档已备份：{}',
         'Your achievements from there came along: {} new here.':
@@ -14048,8 +13432,6 @@ WORLD = {
             '显示日志',
         'Show the settings one by one':
             '逐项显示设置',
-        'Sign in again':
-            '重新登录',
         'Sign in now? (No: play offline this time.)':
             '现在登录吗？（否：本次离线游玩。）',
         'Sign in with Discord':
@@ -14372,8 +13754,6 @@ WORLD = {
             '数值',
         'Version 01.09: every community patch is available.':
             '版本 01.09：所有社区补丁均可用。',
-        'Version {} is already installed.':
-            '版本 {} 已安装。',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             '版本 {}：游戏只能以 30 FPS 运行。请将 1.09 更新中的所有内容复制到此文件夹并替换文件。',
         'Vertical sensitivity':
@@ -14438,8 +13818,6 @@ WORLD = {
             '你的电脑：{} · {}',
         'Your characters':
             '你的角色',
-        'Your characters and online play':
-            '你的角色和在线游玩',
         'Your characters from other versions':
             '来自其他版本的角色',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -14503,8 +13881,6 @@ WORLD = {
             '正在检查你的电脑…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             '选择起始存档（包含 SPRJ0005 或其文件的文件夹）',
-        'co-op test build':
-            '合作测试版',
         'crashed':
             '崩溃',
         'did not start':
@@ -14563,8 +13939,6 @@ WORLD = {
             '尚未以窗口模式游玩',
         'not set':
             '未设置',
-        'not signed in ›':
-            '未登录 ›',
         'now':
             '当前',
         'now {} × {}':
@@ -14591,8 +13965,6 @@ WORLD = {
             'shadNet 服务器',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet：shadNet 服务器及其账户。SuperMedo 服务器使用 supermedo.com 的账户。',
-        'signed in as {}':
-            '已登录为 {}',
         'starting…':
             '正在启动…',
         'stopped: your input':
@@ -14637,17 +14009,11 @@ WORLD = {
             '{} · 版本 {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}：这不是 Bloodborne 的零售版本。本移植版可运行任何地区的 Bloodborne，包括年度版。',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• 缺少 FSR 4 文件：暂时使用 FSR 3.1。点击下载（30 MB）',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• 暂无存档：从其他版本导入你的角色，或由游戏创建',
     },
     # ---- Japanese ----
     'ja': {
-        ' (installed)':
-            '（インストール済み）',
-        ' (latest)':
-            '（最新）',
         '"Windows protected your PC"':
             '「Windows によって PC が保護されました」',
         '(This scenario is not made for this kind of test.)':
@@ -14722,8 +14088,6 @@ WORLD = {
             'テスト中にキー、マウス、コントローラーを使うとテストは終了します。',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'このバックアップの名前。Enter で確定、Esc で元のまま。',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            '代わりに shadNet サーバーとすべての設定：「オンラインプレイ」ページ。オフラインなら何も不要です。チェックを外してください。',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             'グラフィックカードの余力の範囲で最高の画質を保ち、安定した 60 FPS で動作します。',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -14845,8 +14209,6 @@ WORLD = {
             'ボス：聖職者の獣',
         'Bosses':
             'ボス',
-        'Bring your saves along, and play with others.':
-            'セーブデータを引き継いで、ほかのプレイヤーと遊びましょう。',
         'Bronze':
             'ブロンズ',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -14955,8 +14317,6 @@ WORLD = {
             'ゲームを終了してください。',
         'Close your browser and other programs while playing.':
             'プレイ中はブラウザーやその他のプログラムを閉じてください。',
-        'Co-op pool':
-            '協力プレイの接続先',
         'Combat':
             '戦闘',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -14969,8 +14329,6 @@ WORLD = {
             'コントローラーテスト',
         'Controls':
             '操作設定',
-        'Copied: paste it into your message on Discord or in the forum.':
-            'コピーしました：Discord やフォーラムのメッセージに貼り付けてください。',
         'Copy a summary':
             '概要をコピー',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -14991,8 +14349,6 @@ WORLD = {
             'バックアップをコピーできませんでした：{}',
         'Could not import the saves: {}':
             'セーブデータをインポートできませんでした：{}',
-        'Could not load the list of versions: {}':
-            'バージョン一覧を読み込めませんでした：{}',
         'Could not move the backup to the Recycle Bin.':
             'バックアップをごみ箱に移動できませんでした。',
         'Could not put the backup back: {}':
@@ -15033,8 +14389,6 @@ WORLD = {
             '完了しました。レポートに画像とフレームレートが並べて表示されます。最速：{}（{:.0f} FPS）。',
         'Download page':
             'ダウンロードページ',
-        'Download the FSR 4 files now (about 30 MB)':
-            'FSR 4 ファイルを今すぐダウンロード（約 30 MB）',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             'MOD をつまみ部分でドラッグすると順番を変えられます。リストの下にあるものほど後に読み込まれ、競合時に優先されます。',
         'Driver notes':
@@ -15195,14 +14549,6 @@ WORLD = {
             'ゲーム中に Insert（キーボード）または L3 + R3（コントローラー）を押すと、移植版メニューが開きます。',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             'ゲーム内では「{}」で最後に遊んだキャラクターを読み込み、タイトル画面の「{}」ですべてのキャラクターを表示します。',
-        'Install':
-            'インストール',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            '移植版の別のバージョン（新しいもの、または {} までの古いもの）をインストールします。セーブデータ、設定、MOD はそのまま残ります。',
-        'Install guide and FAQ on bbport.de':
-            'bbport.de のインストールガイドと FAQ',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            '古いバージョン {} を今すぐインストールしますか？ランチャーが閉じてインストールを行い、再び起動します。セーブデータと設定はそのまま残ります。このバージョンを使い続けるには、「ランチャー起動時に更新を確認」をオフにしてください。',
         'Installed: v{}':
             'インストール済み：v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -15262,8 +14608,6 @@ WORLD = {
             'フレーム生成はオフのままにしてください：効果的に動作させるには、約 60 のベース FPS と 12–16 GB のビデオメモリが必要です。',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             'キャラクター・衣服・武器の残像を減らします。FPS が約 5–10% 下がります。',
-        'Loading the list of versions…':
-            'バージョン一覧を読み込み中…',
         'Lock on / reset camera (R3)':
             'ロックオン / カメラリセット (R3)',
         'Locked':
@@ -15274,9 +14618,6 @@ WORLD = {
             'この PC 向けに設定済み',
         'Main monitor':
             'メインモニター',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            'この移植版にゲームは含まれていません。ゲームファイルの配布や入手の手助けはできません。要求や共有はコミュニティ Discord のルール 2 に違反し、BAN の対象になります。',
         'Measure on this PC':
             'この PC で測定',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -15377,8 +14718,6 @@ WORLD = {
             '目標を維持できた設定はありませんでした。これが最も近い結果です。',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             'トロフィーはまだありません。ゲームで獲得するとすぐにここに表示されます。',
-        'No versions found.':
-            'バージョンが見つかりません。',
         'None beaten yet':
             'まだ撃破なし',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -15391,10 +14730,6 @@ WORLD = {
             '非推奨',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             'まだ記録されていません：誰かが一度ゲーム内で走ります（約 2 分、往復）。その後はどのテストもそれをそのまま再生します。',
-        'Not signed in':
-            '未サインイン',
-        'Not signed in yet':
-            'まだサインインしていません',
         'Not supported':
             '非対応',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -15417,20 +14752,12 @@ WORLD = {
             'OS',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             'オブジェクトのモーションベクトルは FPS が約 5–10% 下がるため、「推奨」からオンにします。',
-        'On, sign-in still missing':
-            'オン（未サインイン）',
-        'On, signed in as {}':
-            'オン（{} としてサインイン中）',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             'オン：ディスプレイが表示できる以上のフレームは作りません（上限なしのゲームでは生成フレームが減り、GPU の負荷も下がります）。オフ：選択した倍率のまま。',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive（デスクトップやドキュメントは同期されていることが多い）や Program Files は、移植版がファイルを書き込んでいる最中にロックしたり移動したりします。',
         'Online (SuperMedo Server)':
             'オンライン（SuperMedo Server）',
-        'Online is on, but you are not signed in yet: sign in now':
-            'オンラインがオンですが、まだサインインしていません：今すぐサインイン',
-        'Online play':
-            'オンラインプレイ',
         'Only a black screen':
             '黒い画面しか表示されない',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -15447,8 +14774,6 @@ WORLD = {
             'Windows セキュリティを開く',
         'Open it, press Ctrl + A, then Ctrl + C.':
             'フォルダーを開き、Ctrl + A、続けて Ctrl + C を押します。',
-        'Open the Discord':
-            'Discord を開く',
         'Open the backups':
             'バックアップを開く',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -15471,10 +14796,6 @@ WORLD = {
             'オプション',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             'その他のサーバー（shadNet、SuperMedo）とすべての項目：「オンラインプレイ」ページ。オフラインなら何も必要ありません。チェックを外してください。',
-        'Other versions':
-            'ほかのバージョン',
-        'Other versions…':
-            'ほかのバージョン…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             'MSI Afterburner や RivaTuner（RTSS）などのオーバーレイを閉じてください。グラフィックドライバーに介入します。',
         'Overclocked graphics card or memory: try the standard clocks.':
@@ -15505,12 +14826,6 @@ WORLD = {
             'プラチナ',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             'そのままプレイを続けてください。一度表示したエリアはなめらかになります。ドライバーを更新するとキャッシュは作り直されます。',
-        'Play online: messages, bloodstains, summons and co-op':
-            'オンラインでプレイ：メッセージ、血痕、召喚、協力プレイ',
-        'Play with':
-            '接続先',
-        'Play with others':
-            'ほかのプレイヤーと遊ぶ',
         'Playable at 1080p; 1440p with upscaling.':
             '1080p でプレイ可能。アップスケーリングを使えば 1440p。',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -15613,8 +14928,6 @@ WORLD = {
             '保存しました：{}',
         'Saves':
             'セーブデータ',
-        'Saves & online':
-            'セーブデータとオンライン',
         'Saves backed up: {}':
             'セーブデータをバックアップしました：{}',
         'Your achievements from there came along: {} new here.':
@@ -15671,8 +14984,6 @@ WORLD = {
             'ログを表示',
         'Show the settings one by one':
             '設定を個別に表示',
-        'Sign in again':
-            '再度サインイン',
         'Sign in now? (No: play offline this time.)':
             '今すぐサインインしますか？（いいえ：今回はオフラインでプレイ）',
         'Sign in with Discord':
@@ -15996,8 +15307,6 @@ WORLD = {
             '値',
         'Version 01.09: every community patch is available.':
             'バージョン 01.09：すべてのコミュニティパッチを使用できます。',
-        'Version {} is already installed.':
-            'バージョン {} はすでにインストールされています。',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             'バージョン {}：ゲームは 30 FPS でしか動作しません。1.09 アップデートの中身をすべてこのフォルダーにコピーし、ファイルを置き換えてください。',
         'Vertical sensitivity':
@@ -16062,8 +15371,6 @@ WORLD = {
             'あなたの PC：{} · {}',
         'Your characters':
             'あなたのキャラクター',
-        'Your characters and online play':
-            'キャラクターとオンラインプレイ',
         'Your characters from other versions':
             '他のバージョンのキャラクター',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -16128,8 +15435,6 @@ WORLD = {
             'PC を確認中…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             '開始するセーブデータを選択（SPRJ0005 またはその中のファイルがあるフォルダー）',
-        'co-op test build':
-            '協力プレイ テストビルド',
         'crashed':
             'クラッシュ',
         'did not start':
@@ -16188,8 +15493,6 @@ WORLD = {
             'まだウィンドウでプレイしていません',
         'not set':
             '未設定',
-        'not signed in ›':
-            '未サインイン ›',
         'now':
             '現在',
         'now {} × {}':
@@ -16216,8 +15519,6 @@ WORLD = {
             'shadNet サーバー',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet：shadNet サーバーとそのアカウント。SuperMedo Server では supermedo.com のアカウントを使用します。',
-        'signed in as {}':
-            '{} としてサインイン中',
         'starting…':
             '起動中…',
         'stopped: your input':
@@ -16262,17 +15563,11 @@ WORLD = {
             '{} · バージョン {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}：Bloodborne の製品版ではありません。移植版はすべての地域の Bloodborne（Game of the Year Edition を含む）を実行できます。',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• FSR 4 ファイルがありません：当面は FSR 3.1 を使用します。クリックでダウンロード（30 MB）',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• セーブデータはまだありません：別のバージョンからキャラクターを引き継ぐか、ゲームに作成させてください',
     },
     # ---- Korean ----
     'ko': {
-        ' (installed)':
-            ' (설치됨)',
-        ' (latest)':
-            ' (최신)',
         '"Windows protected your PC"':
             '"Windows의 PC 보호"',
         '(This scenario is not made for this kind of test.)':
@@ -16347,8 +15642,6 @@ WORLD = {
             '테스트 중 키, 마우스 또는 컨트롤러를 사용하면 테스트가 끝납니다.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             '이 백업의 이름입니다. Enter로 저장, Esc로 그대로 둡니다.',
-        'A shadNet server instead, and every option: the Online play page. Offline needs nothing: untick it.':
-            '대신 shadNet 서버와 모든 옵션: 온라인 플레이 페이지. 오프라인은 필요 없음: 체크를 해제하세요.',
         'A steady 60 FPS with the best picture your graphics card has room for.':
             '그래픽 카드가 감당할 수 있는 최고의 화질로 안정적인 60 FPS.',
         'A stick direction can only be bound to a key, not a mouse button.':
@@ -16471,8 +15764,6 @@ WORLD = {
             '보스: 성직자 짐승',
         'Bosses':
             '보스',
-        'Bring your saves along, and play with others.':
-            '세이브를 가져오고, 다른 플레이어와 함께 플레이하세요.',
         'Bronze':
             '브론즈',
         "But the game's memory grew by {:.1f} GB: see the report.":
@@ -16581,8 +15872,6 @@ WORLD = {
             '게임을 닫으세요.',
         'Close your browser and other programs while playing.':
             '플레이하는 동안에는 브라우저와 다른 프로그램을 닫으세요.',
-        'Co-op pool':
-            '플레이어 풀',
         'Combat':
             '전투',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
@@ -16595,8 +15884,6 @@ WORLD = {
             '컨트롤러 테스트',
         'Controls':
             '조작',
-        'Copied: paste it into your message on Discord or in the forum.':
-            '복사했습니다: Discord나 포럼 메시지에 붙여 넣으세요.',
         'Copy a summary':
             '요약 복사',
         'Copy eboot.bin from it into your game folder (Game & language > Game folder) and replace the old one. Make sure it is that folder, not another copy of the game.':
@@ -16617,8 +15904,6 @@ WORLD = {
             '백업을 복사할 수 없습니다: {}',
         'Could not import the saves: {}':
             '세이브를 가져올 수 없습니다: {}',
-        'Could not load the list of versions: {}':
-            '버전 목록을 불러올 수 없습니다: {}',
         'Could not move the backup to the Recycle Bin.':
             '백업을 휴지통으로 옮길 수 없습니다.',
         'Could not put the backup back: {}':
@@ -16659,8 +15944,6 @@ WORLD = {
             '완료. 보고서에서 화면과 프레임 속도를 나란히 비교할 수 있습니다. 여기서 가장 빠른 설정: {} ({:.0f} FPS).',
         'Download page':
             '다운로드 페이지',
-        'Download the FSR 4 files now (about 30 MB)':
-            '지금 FSR 4 파일 다운로드 (약 30 MB)',
         'Drag a mod by its grip to change the order. Lower in the list loads later and wins conflicts.':
             '모드의 손잡이를 끌어 순서를 바꾸세요. 목록에서 아래에 있을수록 나중에 로드되며 충돌 시 우선합니다.',
         'Driver notes':
@@ -16821,14 +16104,6 @@ WORLD = {
             '게임 중에 Insert (키보드) 또는 L3 + R3 (컨트롤러)를 누르면 포트 메뉴가 열립니다.',
         'In the game, {} loads the character you played last; {} on the title screen lists all of them.':
             '게임에서 "{}"는 마지막으로 플레이한 캐릭터를 불러오고, 타이틀 화면의 "{}"는 모든 캐릭터를 보여 줍니다.',
-        'Install':
-            '설치',
-        'Install another version of the port, newer or older (back to {}). Saves, settings and mods are kept.':
-            '포트의 다른 버전을 설치합니다. 최신 버전이나 이전 버전 ({}까지)을 설치할 수 있습니다. 세이브, 설정, 모드는 유지됩니다.',
-        'Install guide and FAQ on bbport.de':
-            'bbport.de의 설치 가이드 및 FAQ',
-        'Install the older version {} now? The launcher closes, installs it and opens again. Saves and settings are kept. To stay on it, switch off "Check for updates when the launcher opens".':
-            '이전 버전 {}을(를) 지금 설치할까요? 런처가 닫히고, 설치한 뒤 다시 열립니다. 세이브와 설정은 유지됩니다. 이 버전을 계속 쓰려면 "런처를 열 때 업데이트 확인"을 끄세요.',
         'Installed: v{}':
             '설치됨: v{}',
         'Integrated graphics share your RAM: 16 GB or more is a must.':
@@ -16888,8 +16163,6 @@ WORLD = {
             '프레임 생성은 끄세요: 제대로 작동하려면 기본 FPS 약 60과 비디오 메모리 12–16 GB가 필요합니다.',
         'Less ghosting on characters, cloth and weapons; costs about 5–10% FPS.':
             '캐릭터, 옷, 무기의 잔상이 줄어듭니다. FPS가 약 5–10% 감소합니다.',
-        'Loading the list of versions…':
-            '버전 목록 불러오는 중…',
         'Lock on / reset camera (R3)':
             '록온 / 카메라 초기화 (R3)',
         'Locked':
@@ -16900,10 +16173,6 @@ WORLD = {
             'PC에 맞춤',
         'Main monitor':
             '주 모니터',
-        "The port does not come with the game, and we can't give out game files or help anyone find them. "
-        'Asking for them or sharing them breaks rule 2 of the community Discord and can get you banned.':
-            '포트에는 게임이 포함되어 있지 않으며, 게임 파일을 제공하거나 찾는 것을 도와드릴 수 없습니다. 요청하거나 공유하면 커뮤니티 Discord 규칙 2를 위반하며 차단될 수 '
-            '있습니다.',
         'Measure on this PC':
             '이 PC에서 측정',
         'Measuring takes 2 to 10 minutes: the game starts a few times by itself from your last save, on a copy of it.':
@@ -17004,8 +16273,6 @@ WORLD = {
             '목표를 유지한 설정이 없습니다. 이 설정이 가장 근접했습니다.',
         'No trophies yet. They appear here as soon as the game unlocks them.':
             '아직 트로피가 없습니다. 게임에서 트로피를 획득하면 바로 여기에 표시됩니다.',
-        'No versions found.':
-            '버전을 찾을 수 없습니다.',
         'None beaten yet':
             '아직 처치한 보스 없음',
         'Normal: the port builds its shader cache the first time it sees each effect. It is kept for the next starts.':
@@ -17018,10 +16285,6 @@ WORLD = {
             '권장하지 않음',
         'Not recorded yet: someone runs it once in the game (about two minutes, and back), then every test replays exactly that.':
             '아직 녹화되지 않음: 누군가 게임에서 한 번 달립니다(약 2분, 왕복). 그 후 모든 테스트가 정확히 그대로 재생합니다.',
-        'Not signed in':
-            '로그인 안 됨',
-        'Not signed in yet':
-            '아직 로그인 안 됨',
         'Not supported':
             '지원되지 않음',
         'Not supported: no Vulkan 1.3 driver for this card.':
@@ -17044,20 +16307,12 @@ WORLD = {
             '운영체제',
         'Object motion vectors cost about 5–10% FPS: on from "Recommended".':
             '오브젝트 모션 벡터는 FPS를 약 5–10% 소모합니다: "권장"부터 켬.',
-        'On, sign-in still missing':
-            '켬, 아직 로그인 안 됨',
-        'On, signed in as {}':
-            '켬, {}(으)로 로그인됨',
         'On: no more frames than the display shows (an uncapped game gets fewer generated frames, and the GPU does less). Off: the multiplier as chosen.':
             '켬: 디스플레이가 표시할 수 있는 것보다 많은 프레임을 만들지 않습니다 (제한 없는 게임은 생성 프레임이 줄고 GPU 부담도 줄어듭니다). 끔: 선택한 배수 그대로.',
         'OneDrive (Desktop and Documents often are synced) and Program Files lock or move files while the port writes them.':
             'OneDrive (바탕 화면과 문서가 동기화되는 경우가 많음)와 Program Files는 포트가 파일을 쓰는 동안 파일을 잠그거나 옮깁니다.',
         'Online (SuperMedo Server)':
             '온라인 (SuperMedo Server)',
-        'Online is on, but you are not signed in yet: sign in now':
-            '온라인이 켜져 있지만 아직 로그인하지 않았습니다: 지금 로그인',
-        'Online play':
-            '온라인 플레이',
         'Only a black screen':
             '검은 화면만 보임',
         'Only one character is affected: under Your characters, open its earlier states and put back just that one.':
@@ -17074,8 +16329,6 @@ WORLD = {
             'Windows 보안 열기',
         'Open it, press Ctrl + A, then Ctrl + C.':
             '폴더를 열고 Ctrl + A, Ctrl + C를 차례로 누르세요.',
-        'Open the Discord':
-            'Discord 열기',
         'Open the backups':
             '백업 열기',
         'Open the base game folder (the one with dvdroot_ps4), press Ctrl + V and choose Replace the files in the destination.':
@@ -17098,10 +16351,6 @@ WORLD = {
             '옵션',
         'Other servers (shadNet, SuperMedo) and every option: the Online play page. Offline needs nothing: untick it.':
             '다른 서버 (shadNet, SuperMedo)와 모든 옵션: 온라인 플레이 페이지. 오프라인은 필요한 것이 없습니다: 체크를 해제하세요.',
-        'Other versions':
-            '다른 버전',
-        'Other versions…':
-            '다른 버전…',
         'Close overlays such as MSI Afterburner and RivaTuner (RTSS): they hook into the graphics driver.':
             'MSI Afterburner, RivaTuner(RTSS) 같은 오버레이를 닫으세요. 그래픽 드라이버에 끼어듭니다.',
         'Overclocked graphics card or memory: try the standard clocks.':
@@ -17132,12 +16381,6 @@ WORLD = {
             '플래티넘',
         'Play on: it gets smooth once an area has been seen. After a driver update the cache is built again.':
             '그냥 계속 플레이하세요: 한 번 본 지역은 부드러워집니다. 드라이버를 업데이트하면 캐시를 다시 만듭니다.',
-        'Play online: messages, bloodstains, summons and co-op':
-            '온라인으로 플레이: 메시지, 혈흔, 소환, 협동',
-        'Play with':
-            '함께 플레이',
-        'Play with others':
-            '다른 플레이어와 플레이',
         'Playable at 1080p; 1440p with upscaling.':
             '1080p에서 플레이 가능, 업스케일링으로 1440p.',
         'Playable at 720p–1080p at about 30 FPS.':
@@ -17240,8 +16483,6 @@ WORLD = {
             '저장됨: {}',
         'Saves':
             '세이브',
-        'Saves & online':
-            '세이브 및 온라인',
         'Saves backed up: {}':
             '세이브를 백업했습니다: {}',
         'Your achievements from there came along: {} new here.':
@@ -17298,8 +16539,6 @@ WORLD = {
             '로그 보기',
         'Show the settings one by one':
             '설정 하나씩 보기',
-        'Sign in again':
-            '다시 로그인',
         'Sign in now? (No: play offline this time.)':
             '지금 로그인할까요? (아니요: 이번에는 오프라인으로 플레이)',
         'Sign in with Discord':
@@ -17623,8 +16862,6 @@ WORLD = {
             '값',
         'Version 01.09: every community patch is available.':
             '버전 01.09: 모든 커뮤니티 패치 사용 가능.',
-        'Version {} is already installed.':
-            '버전 {}은(는) 이미 설치되어 있습니다.',
         'Version {}: the game runs at 30 FPS only. Copy everything from the 1.09 update into this folder and replace the files.':
             '버전 {}: 게임이 30 FPS로만 실행됩니다. 1.09 업데이트의 모든 파일을 이 폴더에 복사하고 파일을 덮어쓰세요.',
         'Vertical sensitivity':
@@ -17689,8 +16926,6 @@ WORLD = {
             '내 PC: {} · {}',
         'Your characters':
             '내 캐릭터',
-        'Your characters and online play':
-            '캐릭터와 온라인 플레이',
         'Your characters from other versions':
             '다른 버전의 캐릭터',
         'Your characters, their backups and the trophies. Empty: {}.':
@@ -17754,8 +16989,6 @@ WORLD = {
             'PC 확인 중…',
         'choose the save to start from (a folder with SPRJ0005 or its files)':
             '시작할 세이브를 선택하세요 (SPRJ0005 또는 그 파일이 있는 폴더)',
-        'co-op test build':
-            '협동 테스트 빌드',
         'crashed':
             '충돌',
         'did not start':
@@ -17814,8 +17047,6 @@ WORLD = {
             '아직 창 모드로 플레이하지 않음',
         'not set':
             '설정 안 됨',
-        'not signed in ›':
-            '로그인 안 됨 ›',
         'now':
             '현재',
         'now {} × {}':
@@ -17842,8 +17073,6 @@ WORLD = {
             'shadNet 서버',
         'shadNet: a shadNet server and its account. SuperMedo Server uses an account from supermedo.com.':
             'shadNet: shadNet 서버와 그 계정. SuperMedo Server는 supermedo.com 계정을 사용합니다.',
-        'signed in as {}':
-            '{}(으)로 로그인됨',
         'starting…':
             '시작 중…',
         'stopped: your input':
@@ -17888,8 +17117,6 @@ WORLD = {
             '{} · 버전 {}',
         '{}: not a retail release of Bloodborne. The port runs Bloodborne of every region, the Game of the Year editions too.':
             '{}: Bloodborne의 정식 발매판이 아닙니다. 이 포트는 Game of the Year Edition을 포함해 모든 지역의 Bloodborne을 실행합니다.',
-        '• FSR 4 files missing: FSR 3.1 is used meanwhile. Click to download (30 MB)':
-            '• FSR 4 파일 없음: 그동안 FSR 3.1 사용. 클릭하여 다운로드 (30 MB)',
         '• No saves yet: bring your character from another version, or the game creates them':
             '• 아직 세이브 없음: 다른 버전에서 캐릭터를 가져오거나 게임이 새로 만듭니다',
     },

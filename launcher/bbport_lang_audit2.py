@@ -22,11 +22,6 @@ KEYS = [
     'It is shorter than the clean file: unpacking or copying it stopped early (the log then says "prepare failed: '
     'out of bounds").',
     # Help's last card and the report
-    "Ask in Help & Support on forum.bbport.de: start a new topic. Save a report and attach it: it has the log, "
-    "your settings and this PC's details (no passwords), so a helper sees the cause at once.",
-    'Open the forum',
-    'Its summary is in the clipboard: post it in a new topic in Help & Support on forum.bbport.de (Help > "Open '
-    'the forum"), then attach the zip.',
     # the launcher's messages
     'Your eboot.bin is not the clean 1.09 one (modified, or from another release). The port cannot patch it: the '
     'game runs at 30 FPS in 16:9 (ultrawide and the output resolution do not apply), the effects (All graphics > '
@@ -55,11 +50,6 @@ TEXTS = {
         'который даст тот, кто его запускает.',
         'Он короче чистого файла: распаковка или копирование оборвались раньше времени (в журнале тогда: «prepare '
         'failed: out of bounds»).',
-        'Спросите в разделе Help & Support на forum.bbport.de: создайте новую тему. Сохраните отчёт и приложите '
-        'его: в нём журнал, ваши настройки и данные этого ПК (без паролей), так помощник сразу увидит причину.',
-        'Открыть форум',
-        'Краткая сводка в буфере обмена: опубликуйте её в новой теме в разделе Help & Support на forum.bbport.de '
-        '(«Помощь» > «Открыть форум»), затем приложите zip-файл.',
         'Ваш eboot.bin — не чистый файл 1.09 (изменён или из другого релиза). Порт не может его пропатчить: игра '
         'идёт в 30 FPS в 16:9 (ультраширокий формат и разрешение вывода не применяются), эффекты («Вся графика» > '
         '«Эффекты», «Изображение и FPS» > «Дело вкуса») и изменения игрового процесса («Игровой процесс») ничего не '
@@ -84,11 +74,6 @@ TEXTS = {
         '«خادمك الخاص» في «العب باستخدام». لخادم صديق: أدخل في «عنوان الخادم» العنوان الذي يعطيك إياه من يشغّله.',
         'إنه أقصر من الملف السليم: توقّف فك الضغط أو النسخ قبل اكتماله (ويذكر السجل حينها «prepare failed: out of '
         'bounds»).',
-        'اسأل في قسم Help & Support على forum.bbport.de: ابدأ موضوعًا جديدًا. احفظ تقريرًا وأرفقه: فهو يحتوي على '
-        'السجل وإعداداتك وتفاصيل هذا الحاسوب (دون كلمات مرور)، فيرى من يساعدك السبب فورًا.',
-        'فتح المنتدى',
-        'الملخص في الحافظة: انشره في موضوع جديد في قسم Help & Support على forum.bbport.de (المساعدة > "فتح '
-        'المنتدى")، ثم أرفق ملف zip.',
         'ملف eboot.bin لديك ليس نسخة 1.09 النظيفة (معدّل، أو من إصدار آخر). لا يستطيع المنفذ ترقيعه: تعمل اللعبة '
         'بـ 30 إطارًا في الثانية بنسبة 16:9 (لا تنطبق الشاشة العريضة ولا دقة الإخراج)، ولا تفعل المؤثرات (كل '
         'إعدادات الرسومات > المؤثرات، الصورة والأداء > حسب الذوق) ولا تعديلات أسلوب اللعب (أسلوب اللعب) شيئًا، وقد '
@@ -114,12 +99,6 @@ TEXTS = {
         'servidor» la dirección que te dé quien lo gestiona.',
         'Es más corto que el archivo limpio: la extracción o la copia se detuvo antes de tiempo (el registro dice '
         'entonces «prepare failed: out of bounds»).',
-        'Pregunta en Help & Support en forum.bbport.de: abre un tema nuevo. Guarda un informe y adjúntalo: contiene '
-        'el registro, tus ajustes y los datos de este PC (sin contraseñas), así quien te ayude verá la causa '
-        'enseguida.',
-        'Abrir el foro',
-        'El resumen está en el portapapeles: publícalo en un tema nuevo en Help & Support en forum.bbport.de (Ayuda '
-        '> «Abrir el foro») y luego adjunta el zip.',
         'Tu eboot.bin no es el 1.09 limpio (modificado, o de otra versión). El port no puede parchearlo: el juego '
         'funciona a 30 FPS en 16:9 (el ultrapanorámico y la resolución de salida no se aplican), los efectos (Todos '
         'los gráficos > Efectos, Imagen y rendimiento > Al gusto) y los ajustes de juego (Jugabilidad) no hacen nada '
@@ -146,12 +125,6 @@ TEXTS = {
         'servidor» o endereço que a pessoa que o mantém passar para você.',
         'Ele é menor que o arquivo limpo: a extração ou a cópia parou antes do fim (o registro então diz "prepare '
         'failed: out of bounds").',
-        'Pergunte em Help & Support no forum.bbport.de: crie um tópico novo. Salve um relatório e anexe-o: ele traz '
-        'o registro, as suas configurações e os dados deste PC (sem senhas), e assim quem for ajudar vê a causa na '
-        'hora.',
-        'Abrir o fórum',
-        'O resumo está na área de transferência: publique-o em um tópico novo em Help & Support no forum.bbport.de '
-        '(Ajuda > "Abrir o fórum") e depois anexe o zip.',
         'O seu eboot.bin não é o 1.09 limpo (modificado, ou de outra versão). O port não consegue aplicar patches '
         'nele: o jogo roda a 30 FPS em 16:9 (ultrawide e a resolução de saída não se aplicam), os efeitos (Gráficos '
         '(todos) > Efeitos, Imagem e desempenho > Gosto pessoal) e os ajustes de jogabilidade (Jogabilidade) não '
@@ -178,12 +151,6 @@ TEXTS = {
         'du serveur » l’adresse que vous donne la personne qui le gère.',
         'Il est plus court que le fichier d’origine : l’extraction ou la copie s’est arrêtée trop tôt (le journal '
         'indique alors « prepare failed: out of bounds »).',
-        'Demandez dans Help & Support sur forum.bbport.de : créez un nouveau sujet. Enregistrez un rapport et '
-        'joignez-le : il contient le journal, vos réglages et les caractéristiques de ce PC (aucun mot de passe), ce '
-        'qui permet à la personne qui vous aide de voir la cause tout de suite.',
-        'Ouvrir le forum',
-        'Le résumé est dans le presse-papiers : publiez-le dans un nouveau sujet de Help & Support sur '
-        'forum.bbport.de (Aide > « Ouvrir le forum »), puis joignez le zip.',
         "Votre eboot.bin n'est pas la 1.09 d'origine (modifié, ou d'une autre version). Le portage ne peut pas le "
         "patcher : le jeu tourne à 30 FPS en 16:9 (l'ultrawide et la résolution de sortie ne s'appliquent pas), les "
         'effets (Tous les graphismes > Effets, Image et performances > Selon vos goûts) et les ajustements de '
@@ -210,12 +177,6 @@ TEXTS = {
         '„Serveradresse“ die Adresse ein, die du von der Person bekommst, die ihn betreibt.',
         'Sie ist kürzer als die saubere Datei: Das Entpacken oder Kopieren hat vorzeitig aufgehört (im Log steht dann '
         '„prepare failed: out of bounds“).',
-        'Frag in Help & Support auf forum.bbport.de: Starte ein neues Thema. Speichere einen Bericht und häng ihn an: '
-        'Er enthält das Log, deine Einstellungen und die Daten dieses PCs (keine Passwörter), so sieht ein Helfer '
-        'die Ursache sofort.',
-        'Forum öffnen',
-        'Die Zusammenfassung ist in der Zwischenablage: Poste sie in einem neuen Thema in Help & Support auf '
-        'forum.bbport.de (Hilfe > „Forum öffnen“) und hänge dann die ZIP-Datei an.',
         'Deine eboot.bin ist nicht die saubere 1.09 (verändert oder aus einer anderen Veröffentlichung). Der Port '
         'kann sie nicht patchen: Das Spiel läuft mit 30 FPS in 16:9 (Ultrawide und die Ausgabeauflösung greifen '
         'nicht), die Effekte (Grafik (alle) > Effekte, Bild & Leistung > Geschmack) und die Spielmechanik '
@@ -243,12 +204,6 @@ TEXTS = {
         'server» l’indirizzo che ti dà chi lo gestisce.',
         'È più corto del file pulito: l’estrazione o la copia si è interrotta prima del tempo (il registro riporta '
         'allora "prepare failed: out of bounds").',
-        'Chiedi in Help & Support su forum.bbport.de: apri una nuova discussione. Salva un rapporto e allegalo: '
-        'contiene il registro, le tue impostazioni e i dati di questo PC (nessuna password), così chi ti aiuta vede '
-        'subito la causa.',
-        'Apri il forum',
-        'Il riepilogo è negli appunti: pubblicalo in una nuova discussione in Help & Support su forum.bbport.de '
-        '(Aiuto > "Apri il forum"), poi allega lo zip.',
         'Il tuo eboot.bin non è la 1.09 pulita (modificato, o di un’altra versione). Il port non può patcharlo: il '
         'gioco gira a 30 FPS in 16:9 (ultrawide e risoluzione di uscita non si applicano), gli effetti (Tutta la '
         'grafica > Effetti, Immagine e prestazioni > Gusto personale) e le modifiche al gameplay (Gameplay) non '
@@ -276,11 +231,6 @@ TEXTS = {
         'osoby, która go prowadzi.',
         'Jest krótszy niż czysty plik: rozpakowywanie lub kopiowanie przerwało się przedwcześnie (w dzienniku jest '
         'wtedy „prepare failed: out of bounds”).',
-        'Zapytaj w Help & Support na forum.bbport.de: załóż nowy temat. Zapisz raport i dołącz go: zawiera dziennik, '
-        'twoje ustawienia i dane tego PC (bez haseł), więc pomagający od razu zobaczy przyczynę.',
-        'Otwórz forum',
-        'Podsumowanie jest w schowku: opublikuj je w nowym temacie w Help & Support na forum.bbport.de (Pomoc > '
-        '„Otwórz forum”), a potem dołącz plik zip.',
         'Twój eboot.bin nie jest czystą wersją 1.09 (zmodyfikowany albo z innego wydania). Port nie może go załatać: '
         'gra działa w 30 FPS w 16:9 (ultrawide i rozdzielczość wyjściowa nie działają), efekty (Grafika (wszystko) > '
         'Efekty, Obraz i wydajność > Kwestia gustu) i zmiany rozgrywki (Rozgrywka) nic nie robią, a niektóre sceny '
@@ -308,12 +258,6 @@ TEXTS = {
         'çalıştıran kişiden aldığınız adresi "Sunucu adresi" alanına girin.',
         'Temiz dosyadan daha kısa: çıkarma veya kopyalama erken durmuş (günlükte o zaman "prepare failed: out of '
         'bounds" yazar).',
-        'forum.bbport.de üzerindeki Help & Support bölümünde sorun: yeni bir konu açın. Bir rapor kaydedip ekleyin: '
-        'raporda günlük, ayarlarınız ve bu bilgisayarın bilgileri (parolalar hariç) bulunur; böylece yardım eden '
-        'kişi nedeni hemen görür.',
-        'Forumu aç',
-        'Özet panoda: forum.bbport.de üzerindeki Help & Support bölümünde yeni bir konuda paylaşın (Yardım > '
-        '"Forumu aç"), ardından zip dosyasını ekleyin.',
         'eboot.bin dosyanız temiz 1.09 değil (değiştirilmiş veya başka bir sürümden). Port onu yamalayamaz: oyun '
         '16:9’da 30 FPS çalışır (ultrawide ve çıkış çözünürlüğü uygulanmaz), efektler (Tüm grafik ayarları > '
         'Efektler, Görüntü ve performans > Kişisel tercih) ve oynanış ayarları (Oynanış) hiçbir şey yapmaz ve bazı '
@@ -336,11 +280,6 @@ TEXTS = {
         'Seamless co-op 或朋友的服务器：从 Seamless co-op 打开本启动器（OPEN BBPORT LAUNCHER + BBSC），然后在“在线游玩”'
         '页面的“游玩设备”中选择“自己的服务器”。如果是朋友的服务器，请在“服务器地址”中填入运行该服务器的人给你的地址。',
         '它比干净的文件短：解包或复制提前中断了（日志中会显示“prepare failed: out of bounds”）。',
-        '请到 forum.bbport.de 的 Help & Support 版块提问：发一个新帖子。保存一份报告并附上：其中包含日志、你的设置和这台电脑'
-        '的信息（不含密码），帮助者可以立即看出原因。',
-        '打开论坛',
-        '摘要已在剪贴板中：将其发布到 forum.bbport.de 的 Help & Support 版块中的新帖子里（“帮助”>“打开论坛”），然后附上 '
-        'zip 文件。',
         '你的 eboot.bin 不是干净的 1.09 版本（已修改，或来自其他发行版本）。移植无法给它打补丁：游戏以 30 FPS、16:9 运行（超'
         '宽屏和输出分辨率不生效），效果（“全部图形”>“效果”、“画面与性能”>“个人喜好”）和玩法调整（“玩法”）都不起作用，某些'
         '场景（如罗姆之后的过场动画）可能会卡死。\n\n请用未修改的 1.09 更新中的 eboot.bin 替换它。',
@@ -364,11 +303,6 @@ TEXTS = {
         '「サーバーアドレス」に入力してください。',
         '無改変のファイルより短くなっています。展開またはコピーが途中で止まりました（ログには「prepare failed: out of '
         'bounds」と出ます）。',
-        'forum.bbport.de の Help & Support で質問してください：新しいトピックを作成します。レポートを保存して添付すると、'
-        'ログ、設定、この PC の情報（パスワードは含みません）が入っているので、サポートする人がすぐに原因を把握できます。',
-        'フォーラムを開く',
-        '概要はクリップボードにあります：forum.bbport.de の Help & Support に新しいトピックとして投稿し（ヘルプ >'
-        '「フォーラムを開く」）、zip を添付してください。',
         'お使いの eboot.bin はクリーンな 1.09 ではありません（改変済み、または別のリリースのもの）。移植版はこれにパッチを当て'
         'られません。ゲームは 16:9 の 30 FPS で動作し（ウルトラワイドと出力解像度は適用されません）、エフェクト（全グラフィッ'
         'ク設定 > エフェクト、画質とパフォーマンス > 好み）とゲームプレイの調整（ゲームプレイ）は効かず、一部の場面（ロマの後'
@@ -395,11 +329,6 @@ TEXTS = {
         '입력하세요.',
         '원본 파일보다 짧습니다. 압축 해제나 복사가 도중에 멈췄습니다(이때 로그에 "prepare failed: out of bounds"가 '
         '표시됨).',
-        'forum.bbport.de의 Help & Support에 질문하세요: 새 주제를 만드세요. 보고서를 저장해 첨부하면 로그, 설정, 이 PC의 '
-        '정보 (비밀번호 제외)가 들어 있어 도와주는 사람이 원인을 바로 알 수 있습니다.',
-        '포럼 열기',
-        '요약이 클립보드에 있습니다: forum.bbport.de의 Help & Support에 새 주제로 올린 다음(도움말 > "포럼 열기") zip '
-        '파일을 첨부하세요.',
         'eboot.bin이 깨끗한 1.09가 아닙니다(수정되었거나 다른 릴리스의 것). 포트가 패치할 수 없습니다: 게임은 16:9에서 30 '
         'FPS로 실행되고(울트라와이드와 출력 해상도가 적용되지 않음), 효과(그래픽 전체 > 효과, 화면 및 성능 > 취향)와 게임플레이 '
         '조정(게임플레이)은 아무 효과가 없으며, 일부 장면(롬 이후의 컷신 등)에서 멈출 수 있습니다.\n\neboot.bin을 수정되지 '

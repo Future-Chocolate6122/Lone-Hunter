@@ -10,7 +10,6 @@ KEYS = [
     'The Microsoft Visual C++ Redistributable is missing',
     "AMD's FSR 4 and frame generation files for DirectX 12 need it. Without it Windows cannot load them, and the "
     'launcher offers them as unavailable.',
-    'Download it from Microsoft (the button below), run it and let it install.',
     'Then close the launcher and start it again.',
     'The game folder is in a synced folder',
     'OneDrive, Dropbox and Google Drive keep files online only until they are opened, and lock them while they '
@@ -24,21 +23,12 @@ KEYS = [
     'game.',
     'Or copy only the files the check names from that new unpack into your game folder.',
     'Mods belong on the Mods page, not in the game folder.',
-    'Windows Firewall blocks the game',
-    "Windows asked whether bb-probe.exe may use the network, and the answer was Cancel: it now blocks the game's "
-    'incoming connections, and summons or joining others can fail.',
-    'Click the button below: Windows Defender Firewall with Advanced Security opens.',
-    'Inbound Rules: delete the rules named bb-probe.exe that have a red sign (right-click > Delete).',
-    'Start the game online, and when Windows asks again, click Allow.',
-    'Download it from Microsoft',
     'Check the game files',
-    'Open the firewall settings',
     # Help's check
     'eboot.bin was not the clean 1.09 file: the clean copy from {0} is used now, the other one is kept as {1}.',
     '{0} files of the game are kept online only by OneDrive or another cloud program, for example {1}: the game '
     'hangs when it loads them.',
     'The game folder is in a synced folder: {}.',
-    "Windows Firewall blocks the game's incoming connections: co-op can fail.",
     "AMD's FSR 4 files could not be loaded: the Microsoft Visual C++ Redistributable is missing ({}).",
     '{0} is not used: its driver lacks {1}, so the game runs on {2}, much slower. Install the current driver for '
     '{0} (clean installation), then restart the PC.',
@@ -52,8 +42,6 @@ KEYS = [
     # the Play page's ready check
     '{} is not used: its driver is too old for the port (Help)',
     'The game folder is in OneDrive or another synced folder: move it (Help)',
-    'AMD FSR 4 needs the Microsoft Visual C++ Redistributable: click to download it',
-    'Windows Firewall blocks the game: co-op can fail (Help)',
 ]
 
 TEXTS = {
@@ -61,7 +49,6 @@ TEXTS = {
         'Не установлен Microsoft Visual C++ Redistributable',
         'Он нужен файлам AMD FSR 4 и генерации кадров для DirectX 12. Без него Windows не может их загрузить, и '
         'лаунчер показывает их как недоступные.',
-        'Скачайте его с сайта Microsoft (кнопка ниже), запустите и дайте ему установиться.',
         'Затем закройте лаунчер и запустите его снова.',
         'Папка игры находится в синхронизируемой папке',
         'OneDrive, Dropbox и Google Drive хранят файлы только в облаке, пока их не откроют, и блокируют их во '
@@ -76,21 +63,11 @@ TEXTS = {
         'базовой игры.',
         'Или скопируйте из этой новой распаковки в свою папку игры только файлы, которые назвала проверка.',
         'Моды добавляются на странице «Моды», а не в папку игры.',
-        'Брандмауэр Windows блокирует игру',
-        'Windows спросила, может ли bb-probe.exe использовать сеть, и был выбран ответ «Отмена»: теперь она '
-        'блокирует входящие подключения игры, и призыв или присоединение к другим может не работать.',
-        'Нажмите кнопку ниже: откроется «Монитор брандмауэра Защитника Windows в режиме повышенной безопасности».',
-        'Правила для входящих подключений: удалите правила с именем bb-probe.exe и красным значком (правый щелчок > '
-        'Удалить).',
-        'Запустите игру онлайн и, когда Windows спросит снова, нажмите «Разрешить».',
-        'Скачать с сайта Microsoft',
         'Проверить файлы игры',
-        'Открыть настройки брандмауэра',
         'eboot.bin был не чистым файлом 1.09: теперь используется чистая копия из {0}, прежний сохранён как {1}.',
         '{0} файлов игры хранятся только в облаке OneDrive или другой облачной программы, например {1}: игра '
         'зависает, когда загружает их.',
         'Папка игры находится в синхронизируемой папке: {}.',
-        'Брандмауэр Windows блокирует входящие подключения игры: совместная игра может не работать.',
         'Файлы AMD FSR 4 не удалось загрузить: не установлен Microsoft Visual C++ Redistributable ({}).',
         '{0} не используется: её драйверу не хватает {1}, поэтому игра работает на {2}, намного медленнее. '
         'Установите актуальный драйвер для {0} (чистая установка), затем перезагрузите ПК.',
@@ -102,14 +79,11 @@ TEXTS = {
         'Сравнивает каждый файл с чистой версией 1.09 (несколько минут).',
         '{} не используется: её драйвер слишком старый для порта («Помощь»)',
         'Папка игры находится в OneDrive или другой синхронизируемой папке: переместите её («Помощь»)',
-        'Для AMD FSR 4 нужен Microsoft Visual C++ Redistributable: нажмите, чтобы скачать',
-        'Брандмауэр Windows блокирует игру: совместная игра может не работать («Помощь»)',
     ],
     'ar': [
         'حزمة Microsoft Visual C++ Redistributable غير مثبتة',
         'تحتاجها ملفات AMD FSR 4 وتوليد الإطارات لـ DirectX 12. بدونها لا يستطيع Windows تحميلها، ويعرضها '
         'المشغّل على أنها غير متاحة.',
-        'نزّلها من Microsoft (الزر أدناه)، وشغّلها ودعها تكتمل.',
         'ثم أغلق المشغّل وشغّله من جديد.',
         'مجلد اللعبة داخل مجلد متزامن',
         'تحتفظ OneDrive وDropbox وGoogle Drive بالملفات على الإنترنت فقط حتى تُفتح، وتقفلها أثناء المزامنة: '
@@ -122,20 +96,11 @@ TEXTS = {
         'فك ضغط اللعبة الأساسية وتحديث 1.09 من جديد في مجلد جديد فارغ، وانسخ التحديث فوق اللعبة الأساسية.',
         'أو انسخ فقط الملفات التي يذكرها الفحص من ذلك الفك الجديد إلى مجلد لعبتك.',
         'مكان التعديلات صفحة Mods، وليس مجلد اللعبة.',
-        'جدار حماية Windows يحظر اللعبة',
-        'سأل Windows هل يُسمح لـ bb-probe.exe باستخدام الشبكة، وكان الجواب إلغاء: صار يحظر الاتصالات الواردة '
-        'للعبة، وقد يفشل الاستدعاء أو الانضمام إلى الآخرين.',
-        'انقر الزر أدناه: يُفتح جدار حماية Windows Defender مع الأمان المتقدم.',
-        'القواعد الواردة: احذف القواعد باسم bb-probe.exe التي عليها علامة حمراء (انقر بالزر الأيمن > حذف).',
-        'شغّل اللعبة عبر الإنترنت، وعندما يسأل Windows مرة أخرى انقر سماح.',
-        'التنزيل من Microsoft',
         'فحص ملفات اللعبة',
-        'فتح إعدادات جدار الحماية',
         'لم يكن eboot.bin ملف 1.09 السليم: تُستخدم الآن النسخة السليمة من {0}، والآخر محفوظ باسم {1}.',
         '{0} من ملفات اللعبة محفوظة على الإنترنت فقط بواسطة OneDrive أو برنامج سحابي آخر، مثل {1}: تتجمد اللعبة '
         'عندما تحمّلها.',
         'مجلد اللعبة داخل مجلد متزامن: {}.',
-        'جدار حماية Windows يحظر الاتصالات الواردة للعبة: قد يفشل اللعب الجماعي.',
         'تعذّر تحميل ملفات AMD FSR 4: حزمة Microsoft Visual C++ Redistributable غير مثبتة ({}).',
         '{0} غير مستخدمة: ينقص تعريفها {1}، لذلك تعمل اللعبة على {2} بشكل أبطأ بكثير. ثبّت أحدث تعريف لـ {0} '
         '(تثبيت نظيف)، ثم أعد تشغيل الحاسوب.',
@@ -147,14 +112,11 @@ TEXTS = {
         'يقارن كل ملف بإصدار 1.09 السليم (بضع دقائق).',
         '{} غير مستخدمة: تعريفها قديم جدًا للمنفذ (المساعدة)',
         'مجلد اللعبة داخل OneDrive أو مجلد متزامن آخر: انقله (المساعدة)',
-        'يحتاج AMD FSR 4 إلى Microsoft Visual C++ Redistributable: انقر لتنزيلها',
-        'جدار حماية Windows يحظر اللعبة: قد يفشل اللعب الجماعي (المساعدة)',
     ],
     'es': [
         'Falta Microsoft Visual C++ Redistributable',
         'Lo necesitan los archivos de AMD FSR 4 y de generación de fotogramas para DirectX 12. Sin él, Windows no '
         'puede cargarlos y el launcher los muestra como no disponibles.',
-        'Descárgalo de Microsoft (el botón de abajo), ejecútalo y deja que se instale.',
         'Después cierra el launcher y vuelve a abrirlo.',
         'La carpeta del juego está en una carpeta sincronizada',
         'OneDrive, Dropbox y Google Drive guardan los archivos solo en línea hasta que se abren, y los bloquean '
@@ -169,22 +131,12 @@ TEXTS = {
         'actualización encima del juego base.',
         'O copia de esa nueva descompresión a tu carpeta del juego solo los archivos que nombra la comprobación.',
         'Los mods van en la página Mods, no en la carpeta del juego.',
-        'El Firewall de Windows bloquea el juego',
-        'Windows preguntó si bb-probe.exe podía usar la red y la respuesta fue Cancelar: ahora bloquea las '
-        'conexiones entrantes del juego, y las invocaciones o unirse a otros pueden fallar.',
-        'Pulsa el botón de abajo: se abre Firewall de Windows Defender con seguridad avanzada.',
-        'Reglas de entrada: elimina las reglas llamadas bb-probe.exe que tienen un símbolo rojo (clic derecho > '
-        'Eliminar).',
-        'Inicia el juego en línea y, cuando Windows vuelva a preguntar, pulsa Permitir.',
-        'Descargarlo de Microsoft',
         'Comprobar los archivos del juego',
-        'Abrir la configuración del firewall',
         'eboot.bin no era el archivo limpio de la 1.09: ahora se usa la copia limpia de {0}, el otro se guarda como '
         '{1}.',
         '{0} archivos del juego están solo en línea en OneDrive u otro programa en la nube, por ejemplo {1}: el '
         'juego se cuelga cuando los carga.',
         'La carpeta del juego está en una carpeta sincronizada: {}.',
-        'El Firewall de Windows bloquea las conexiones entrantes del juego: el cooperativo puede fallar.',
         'No se pudieron cargar los archivos de AMD FSR 4: falta Microsoft Visual C++ Redistributable ({}).',
         '{0} no se usa: a su controlador le falta {1}, así que el juego funciona en {2}, mucho más lento. Instala '
         'el controlador actual de {0} (instalación limpia) y luego reinicia el PC.',
@@ -196,14 +148,11 @@ TEXTS = {
         'Compara cada archivo con la 1.09 limpia (unos minutos).',
         '{} no se usa: su controlador es demasiado antiguo para el port (Ayuda)',
         'La carpeta del juego está en OneDrive u otra carpeta sincronizada: muévela (Ayuda)',
-        'AMD FSR 4 necesita Microsoft Visual C++ Redistributable: haz clic para descargarlo',
-        'El Firewall de Windows bloquea el juego: el cooperativo puede fallar (Ayuda)',
     ],
     'pt': [
         'O Microsoft Visual C++ Redistributable está faltando',
         'Os arquivos do AMD FSR 4 e da geração de quadros para DirectX 12 precisam dele. Sem ele o Windows não '
         'consegue carregá-los, e o launcher os mostra como indisponíveis.',
-        'Baixe-o da Microsoft (o botão abaixo), execute-o e deixe instalar.',
         'Depois feche o launcher e abra-o de novo.',
         'A pasta do jogo está em uma pasta sincronizada',
         'OneDrive, Dropbox e Google Drive mantêm os arquivos só online até serem abertos, e os bloqueiam durante a '
@@ -218,22 +167,12 @@ TEXTS = {
         'do jogo base.',
         'Ou copie dessa nova extração para a sua pasta do jogo só os arquivos que a verificação indica.',
         'Mods ficam na página Mods, não na pasta do jogo.',
-        'O Firewall do Windows bloqueia o jogo',
-        'O Windows perguntou se o bb-probe.exe podia usar a rede, e a resposta foi Cancelar: agora ele bloqueia as '
-        'conexões de entrada do jogo, e invocações ou entrar no mundo de outros podem falhar.',
-        'Clique no botão abaixo: abre o Firewall do Windows Defender com Segurança Avançada.',
-        'Regras de Entrada: exclua as regras chamadas bb-probe.exe que têm um sinal vermelho (clique direito > '
-        'Excluir).',
-        'Inicie o jogo online e, quando o Windows perguntar de novo, clique em Permitir.',
-        'Baixar da Microsoft',
         'Verificar os arquivos do jogo',
-        'Abrir as configurações do firewall',
         'O eboot.bin não era o arquivo limpo da 1.09: agora é usada a cópia limpa de {0}, o outro foi guardado como '
         '{1}.',
         '{0} arquivos do jogo ficam só online no OneDrive ou em outro programa de nuvem, por exemplo {1}: o jogo '
         'trava quando os carrega.',
         'A pasta do jogo está em uma pasta sincronizada: {}.',
-        'O Firewall do Windows bloqueia as conexões de entrada do jogo: o cooperativo pode falhar.',
         'Não foi possível carregar os arquivos do AMD FSR 4: o Microsoft Visual C++ Redistributable está faltando '
         '({}).',
         '{0} não é usada: falta {1} ao driver dela, então o jogo roda em {2}, bem mais lento. Instale o driver '
@@ -246,14 +185,11 @@ TEXTS = {
         'Compara cada arquivo com a 1.09 limpa (alguns minutos).',
         '{} não é usada: o driver dela é antigo demais para o port (Ajuda)',
         'A pasta do jogo está no OneDrive ou em outra pasta sincronizada: mova-a (Ajuda)',
-        'O AMD FSR 4 precisa do Microsoft Visual C++ Redistributable: clique para baixar',
-        'O Firewall do Windows bloqueia o jogo: o cooperativo pode falhar (Ajuda)',
     ],
     'fr': [
         'Le Microsoft Visual C++ Redistributable est absent',
         'Les fichiers d’AMD FSR 4 et de la génération d’images pour DirectX 12 en ont besoin. Sans lui, Windows ne '
         'peut pas les charger, et le launcher les indique comme indisponibles.',
-        'Téléchargez-le chez Microsoft (le bouton ci-dessous), lancez-le et laissez-le s’installer.',
         'Fermez ensuite le launcher et relancez-le.',
         'Le dossier du jeu est dans un dossier synchronisé',
         'OneDrive, Dropbox et Google Drive gardent les fichiers uniquement en ligne tant qu’ils ne sont pas ouverts, '
@@ -271,23 +207,12 @@ TEXTS = {
         'Ou copiez seulement les fichiers que la vérification nomme depuis cette nouvelle extraction vers votre '
         'dossier du jeu.',
         'Les mods se mettent sur la page Mods, pas dans le dossier du jeu.',
-        'Le pare-feu Windows bloque le jeu',
-        'Windows a demandé si bb-probe.exe pouvait utiliser le réseau, et la réponse a été Annuler : il bloque '
-        'désormais les connexions entrantes du jeu, et les invocations ou rejoindre d’autres joueurs peuvent échouer.',
-        'Cliquez sur le bouton ci-dessous : le Pare-feu Windows Defender avec fonctions avancées de sécurité '
-        's’ouvre.',
-        'Règles de trafic entrant : supprimez les règles nommées bb-probe.exe qui ont un symbole rouge (clic droit > '
-        'Supprimer).',
-        'Lancez le jeu en ligne et, quand Windows redemande, cliquez sur Autoriser.',
-        'Le télécharger chez Microsoft',
         'Vérifier les fichiers du jeu',
-        'Ouvrir les paramètres du pare-feu',
         'eboot.bin n’était pas le fichier d’origine de la 1.09 : la copie propre de {0} est utilisée maintenant, '
         'l’autre est gardé sous le nom {1}.',
         '{0} fichiers du jeu sont gardés uniquement en ligne par OneDrive ou un autre programme cloud, par exemple '
         '{1} : le jeu se bloque quand il les charge.',
         'Le dossier du jeu est dans un dossier synchronisé : {}.',
-        'Le pare-feu Windows bloque les connexions entrantes du jeu : la coopération peut échouer.',
         'Les fichiers d’AMD FSR 4 n’ont pas pu être chargés : le Microsoft Visual C++ Redistributable est absent '
         '({}).',
         '{0} n’est pas utilisée : il manque {1} à son pilote, le jeu tourne donc sur {2}, bien plus lentement. '
@@ -300,14 +225,11 @@ TEXTS = {
         'Compare chaque fichier avec la 1.09 d’origine (quelques minutes).',
         '{} n’est pas utilisée : son pilote est trop ancien pour le port (Aide)',
         'Le dossier du jeu est dans OneDrive ou un autre dossier synchronisé : déplacez-le (Aide)',
-        'AMD FSR 4 a besoin du Microsoft Visual C++ Redistributable : cliquez pour le télécharger',
-        'Le pare-feu Windows bloque le jeu : la coopération peut échouer (Aide)',
     ],
     'de': [
         'Microsoft Visual C++ Redistributable fehlt',
         'Die Dateien von AMD FSR 4 und der Bildgenerierung für DirectX 12 brauchen es. Ohne es kann Windows sie '
         'nicht laden, und der Launcher zeigt sie als nicht verfügbar.',
-        'Lade es bei Microsoft herunter (Button unten), starte es und lass es installieren.',
         'Schließe dann den Launcher und starte ihn neu.',
         'Der Spielordner liegt in einem synchronisierten Ordner',
         'OneDrive, Dropbox und Google Drive halten Dateien nur online, bis sie geöffnet werden, und sperren sie '
@@ -322,22 +244,12 @@ TEXTS = {
         'über das Basisspiel.',
         'Oder kopiere nur die Dateien, die die Prüfung nennt, aus diesem neuen Entpacken in deinen Spielordner.',
         'Mods gehören auf die Seite Mods, nicht in den Spielordner.',
-        'Die Windows-Firewall blockiert das Spiel',
-        'Windows hat gefragt, ob bb-probe.exe das Netzwerk nutzen darf, und die Antwort war Abbrechen: Jetzt '
-        'blockiert sie eingehende Verbindungen des Spiels, und Beschwörungen oder das Beitreten bei anderen können '
-        'scheitern.',
-        'Klicke auf den Button unten: Windows Defender Firewall mit erweiterter Sicherheit öffnet sich.',
-        'Eingehende Regeln: Lösche die Regeln namens bb-probe.exe mit rotem Zeichen (Rechtsklick > Löschen).',
-        'Starte das Spiel online und klicke auf Zulassen, wenn Windows erneut fragt.',
-        'Bei Microsoft herunterladen',
         'Spieldateien prüfen',
-        'Firewall-Einstellungen öffnen',
         'eboot.bin war nicht die saubere 1.09: Jetzt wird die saubere Kopie aus {0} genutzt, die andere bleibt als '
         '{1} erhalten.',
         '{0} Dateien des Spiels hält OneDrive oder ein anderes Cloud-Programm nur online, zum Beispiel {1}: Das '
         'Spiel hängt, wenn es sie lädt.',
         'Der Spielordner liegt in einem synchronisierten Ordner: {}.',
-        'Die Windows-Firewall blockiert eingehende Verbindungen des Spiels: Koop kann scheitern.',
         'Die Dateien von AMD FSR 4 ließen sich nicht laden: Microsoft Visual C++ Redistributable fehlt ({}).',
         '{0} wird nicht genutzt: Dem Treiber fehlt {1}, darum läuft das Spiel auf {2}, viel langsamer. Installiere '
         'den aktuellen Treiber für {0} (saubere Installation) und starte dann den PC neu.',
@@ -349,14 +261,11 @@ TEXTS = {
         'Vergleicht jede Datei mit der sauberen 1.09 (ein paar Minuten).',
         '{} wird nicht genutzt: Der Treiber ist zu alt für den Port (Hilfe)',
         'Der Spielordner liegt in OneDrive oder einem anderen synchronisierten Ordner: verschiebe ihn (Hilfe)',
-        'AMD FSR 4 braucht Microsoft Visual C++ Redistributable: Klicke zum Herunterladen',
-        'Die Windows-Firewall blockiert das Spiel: Koop kann scheitern (Hilfe)',
     ],
     'it': [
         'Manca Microsoft Visual C++ Redistributable',
         'Serve ai file di AMD FSR 4 e della generazione dei fotogrammi per DirectX 12. Senza, Windows non riesce a '
         'caricarli e il launcher li mostra come non disponibili.',
-        'Scaricalo da Microsoft (il pulsante qui sotto), avvialo e lascialo installare.',
         'Poi chiudi il launcher e riaprilo.',
         'La cartella del gioco è in una cartella sincronizzata',
         'OneDrive, Dropbox e Google Drive tengono i file solo online finché non vengono aperti, e li bloccano mentre '
@@ -372,22 +281,12 @@ TEXTS = {
         'l\'aggiornamento sopra il gioco base.',
         'Oppure copia da quella nuova estrazione nella tua cartella del gioco solo i file che il controllo indica.',
         'Le mod vanno nella pagina Mods, non nella cartella del gioco.',
-        'Windows Firewall blocca il gioco',
-        'Windows ha chiesto se bb-probe.exe poteva usare la rete e la risposta è stata Annulla: ora blocca le '
-        'connessioni in entrata del gioco, e le evocazioni o l\'ingresso nel mondo di altri possono fallire.',
-        'Fai clic sul pulsante qui sotto: si apre Windows Defender Firewall con sicurezza avanzata.',
-        'Regole connessioni in entrata: elimina le regole chiamate bb-probe.exe con un simbolo rosso (clic destro > '
-        'Elimina).',
-        'Avvia il gioco online e, quando Windows lo chiede di nuovo, fai clic su Consenti.',
-        'Scaricalo da Microsoft',
         'Controlla i file del gioco',
-        'Apri le impostazioni del firewall',
         'eboot.bin non era il file pulito della 1.09: ora si usa la copia pulita da {0}, l\'altro è conservato come '
         '{1}.',
         '{0} file del gioco sono tenuti solo online da OneDrive o da un altro programma cloud, per esempio {1}: il '
         'gioco si blocca quando li carica.',
         'La cartella del gioco è in una cartella sincronizzata: {}.',
-        'Windows Firewall blocca le connessioni in entrata del gioco: la cooperativa può fallire.',
         'Impossibile caricare i file di AMD FSR 4: manca Microsoft Visual C++ Redistributable ({}).',
         '{0} non viene usata: al suo driver manca {1}, quindi il gioco gira su {2}, molto più lento. Installa il '
         'driver attuale di {0} (installazione pulita), poi riavvia il PC.',
@@ -399,14 +298,11 @@ TEXTS = {
         'Confronta ogni file con la 1.09 pulita (qualche minuto).',
         '{} non viene usata: il suo driver è troppo vecchio per il port (Aiuto)',
         'La cartella del gioco è in OneDrive o in un\'altra cartella sincronizzata: spostala (Aiuto)',
-        'AMD FSR 4 richiede Microsoft Visual C++ Redistributable: fai clic per scaricarlo',
-        'Windows Firewall blocca il gioco: la cooperativa può fallire (Aiuto)',
     ],
     'pl': [
         'Brakuje Microsoft Visual C++ Redistributable',
         'Potrzebują go pliki AMD FSR 4 i generowania klatek dla DirectX 12. Bez niego Windows nie może ich '
         'wczytać, a launcher pokazuje je jako niedostępne.',
-        'Pobierz go od Microsoftu (przycisk poniżej), uruchom i pozwól mu się zainstalować.',
         'Potem zamknij launcher i uruchom go ponownie.',
         'Folder gry jest w synchronizowanym folderze',
         'OneDrive, Dropbox i Google Drive trzymają pliki tylko online, dopóki nie zostaną otwarte, i blokują je '
@@ -421,21 +317,12 @@ TEXTS = {
         'grę podstawową.',
         'Albo skopiuj z tego nowego rozpakowania do swojego folderu gry tylko pliki, które wskazuje sprawdzanie.',
         'Mody należą na stronę Mods, nie do folderu gry.',
-        'Zapora Windows blokuje grę',
-        'Windows zapytał, czy bb-probe.exe może korzystać z sieci, i wybrano Anuluj: teraz blokuje połączenia '
-        'przychodzące gry, a przyzwania lub dołączanie do innych mogą się nie udać.',
-        'Kliknij przycisk poniżej: otworzy się Zapora Windows Defender z zabezpieczeniami zaawansowanymi.',
-        'Reguły przychodzące: usuń reguły o nazwie bb-probe.exe z czerwonym znakiem (prawy przycisk > Usuń).',
-        'Uruchom grę online i gdy Windows zapyta ponownie, kliknij Zezwalaj.',
-        'Pobierz od Microsoftu',
         'Sprawdź pliki gry',
-        'Otwórz ustawienia zapory',
         'eboot.bin nie był czystym plikiem 1.09: teraz używana jest czysta kopia z {0}, poprzedni zachowano jako '
         '{1}.',
         '{0} plików gry OneDrive lub inny program chmurowy trzyma tylko online, np. {1}: gra zawiesza się, gdy je '
         'wczytuje.',
         'Folder gry jest w synchronizowanym folderze: {}.',
-        'Zapora Windows blokuje połączenia przychodzące gry: kooperacja może się nie udać.',
         'Nie udało się wczytać plików AMD FSR 4: brakuje Microsoft Visual C++ Redistributable ({}).',
         '{0} nie jest używana: jej sterownikowi brakuje {1}, więc gra działa na {2}, dużo wolniej. Zainstaluj '
         'aktualny sterownik dla {0} (czysta instalacja), a potem uruchom ponownie PC.',
@@ -447,14 +334,11 @@ TEXTS = {
         'Porównuje każdy plik z czystą wersją 1.09 (kilka minut).',
         '{} nie jest używana: jej sterownik jest za stary dla portu (Pomoc)',
         'Folder gry jest w OneDrive lub innym synchronizowanym folderze: przenieś go (Pomoc)',
-        'AMD FSR 4 potrzebuje Microsoft Visual C++ Redistributable: kliknij, aby pobrać',
-        'Zapora Windows blokuje grę: kooperacja może się nie udać (Pomoc)',
     ],
     'tr': [
         'Microsoft Visual C++ Redistributable eksik',
         'DirectX 12 için AMD FSR 4 ve kare oluşturma dosyaları buna ihtiyaç duyar. Olmadan Windows onları '
         'yükleyemez ve başlatıcı onları kullanılamaz olarak gösterir.',
-        'Microsoft\'tan indirin (aşağıdaki düğme), çalıştırın ve kurulmasına izin verin.',
         'Sonra başlatıcıyı kapatıp yeniden açın.',
         'Oyun klasörü eşitlenen bir klasörde',
         'OneDrive, Dropbox ve Google Drive dosyaları açılana kadar yalnızca çevrimiçi tutar ve eşitleme sırasında '
@@ -469,21 +353,12 @@ TEXTS = {
         'üzerine kopyalayın.',
         'Ya da o yeni ayıklamadan oyun klasörünüze yalnızca denetimin belirttiği dosyaları kopyalayın.',
         'Modlar oyun klasörüne değil, Mods sayfasına aittir.',
-        'Windows Güvenlik Duvarı oyunu engelliyor',
-        'Windows, bb-probe.exe\'nin ağı kullanıp kullanamayacağını sordu ve yanıt İptal oldu: artık oyunun gelen '
-        'bağlantılarını engelliyor; çağırmalar veya başkalarına katılmak başarısız olabilir.',
-        'Aşağıdaki düğmeye tıklayın: Gelişmiş Güvenlik Özellikli Windows Defender Güvenlik Duvarı açılır.',
-        'Gelen Kuralları: kırmızı işaretli, bb-probe.exe adlı kuralları silin (sağ tık > Sil).',
-        'Oyunu çevrimiçi başlatın ve Windows yeniden sorduğunda İzin ver\'e tıklayın.',
-        'Microsoft\'tan indir',
         'Oyun dosyalarını denetle',
-        'Güvenlik duvarı ayarlarını aç',
         'eboot.bin temiz 1.09 dosyası değildi: artık {0} içindeki temiz kopya kullanılıyor, diğeri {1} olarak '
         'saklandı.',
         'Oyunun {0} dosyasını OneDrive veya başka bir bulut programı yalnızca çevrimiçi tutuyor, örneğin {1}: oyun '
         'onları yüklerken takılır.',
         'Oyun klasörü eşitlenen bir klasörde: {}.',
-        'Windows Güvenlik Duvarı oyunun gelen bağlantılarını engelliyor: ortak oyun başarısız olabilir.',
         'AMD FSR 4 dosyaları yüklenemedi: Microsoft Visual C++ Redistributable eksik ({}).',
         '{0} kullanılmıyor: sürücüsünde {1} eksik; bu yüzden oyun {2} üzerinde, çok daha yavaş çalışıyor. {0} için '
         'güncel sürücüyü kurun (temiz kurulum), ardından bilgisayarı yeniden başlatın.',
@@ -495,13 +370,10 @@ TEXTS = {
         'Her dosyayı temiz 1.09 ile karşılaştırır (birkaç dakika).',
         '{} kullanılmıyor: sürücüsü port için fazla eski (Yardım)',
         'Oyun klasörü OneDrive\'da veya eşitlenen başka bir klasörde: taşıyın (Yardım)',
-        'AMD FSR 4 için Microsoft Visual C++ Redistributable gerekir: indirmek için tıklayın',
-        'Windows Güvenlik Duvarı oyunu engelliyor: ortak oyun başarısız olabilir (Yardım)',
     ],
     'zh': [
         '缺少 Microsoft Visual C++ Redistributable',
         'DirectX 12 版的 AMD FSR 4 和帧生成文件需要它。没有它，Windows 无法加载这些文件，启动器会将其显示为不可用。',
-        '从 Microsoft 下载（下方按钮），运行并让它完成安装。',
         '然后关闭启动器并重新打开。',
         '游戏文件夹位于同步文件夹中',
         'OneDrive、Dropbox 和 Google Drive 会在文件被打开前只把它们保存在云端，并在同步时锁定文件：游戏会在加载时卡住，'
@@ -514,18 +386,10 @@ TEXTS = {
         '把本体游戏和 1.09 更新重新解包到一个新的空文件夹，并把更新覆盖到本体游戏上。',
         '或者只把检查列出的文件从新解包中复制到你的游戏文件夹。',
         '模组应放在“Mods”页面，而不是游戏文件夹。',
-        'Windows 防火墙阻止了游戏',
-        'Windows 曾询问 bb-probe.exe 是否可以使用网络，而回答是“取消”：现在它会阻止游戏的传入连接，召唤或加入他人可能失败。',
-        '点击下方按钮：将打开“高级安全 Windows Defender 防火墙”。',
-        '入站规则：删除名为 bb-probe.exe 且带红色标志的规则（右键 > 删除）。',
-        '在线启动游戏，当 Windows 再次询问时点击“允许”。',
-        '从 Microsoft 下载',
         '检查游戏文件',
-        '打开防火墙设置',
         'eboot.bin 不是纯净的 1.09 文件：现在使用来自 {0} 的纯净副本，原文件保留为 {1}。',
         '有 {0} 个游戏文件被 OneDrive 或其他云程序只保存在云端，例如 {1}：游戏加载它们时会卡住。',
         '游戏文件夹位于同步文件夹中：{}。',
-        'Windows 防火墙阻止了游戏的传入连接：联机合作可能失败。',
         '无法加载 AMD FSR 4 文件：缺少 Microsoft Visual C++ Redistributable（{}）。',
         '{0} 未被使用：它的驱动缺少 {1}，所以游戏在 {2} 上运行，慢得多。请安装 {0} 的最新驱动（清洁安装），然后重启电脑。',
         '尚未选择游戏文件夹。',
@@ -535,14 +399,11 @@ TEXTS = {
         '将每个文件与纯净 1.09 比较（需要几分钟）。',
         '{} 未被使用：它的驱动对本移植来说太旧（帮助）',
         '游戏文件夹位于 OneDrive 或其他同步文件夹中：请移走它（帮助）',
-        'AMD FSR 4 需要 Microsoft Visual C++ Redistributable：点击下载',
-        'Windows 防火墙阻止了游戏：联机合作可能失败（帮助）',
     ],
     'ja': [
         'Microsoft Visual C++ 再頒布可能パッケージがありません',
         'DirectX 12 用の AMD FSR 4 とフレーム生成のファイルに必要です。ないと Windows はそれらを読み込めず、ランチャーは'
         '利用不可と表示します。',
-        'Microsoft からダウンロードし（下のボタン）、実行してインストールさせてください。',
         'その後ランチャーを閉じて、もう一度起動してください。',
         'ゲームフォルダーが同期フォルダーにあります',
         'OneDrive、Dropbox、Google Drive は開かれるまでファイルをオンラインにだけ置き、同期中はロックします：ゲームは'
@@ -556,21 +417,12 @@ TEXTS = {
         'してください。',
         'または、チェックが示したファイルだけをその新しい展開からゲームフォルダーにコピーしてください。',
         'Mod はゲームフォルダーではなく Mods ページに入れます。',
-        'Windows ファイアウォールがゲームをブロックしています',
-        'bb-probe.exe がネットワークを使ってよいか Windows が尋ねたとき「キャンセル」と答えたため、ゲームへの着信接続が'
-        'ブロックされ、召喚や他のプレイヤーへの参加が失敗することがあります。',
-        '下のボタンをクリック：セキュリティが強化された Windows Defender ファイアウォールが開きます。',
-        '受信の規則：赤いマークの付いた bb-probe.exe という名前の規則を削除してください（右クリック > 削除）。',
-        'ゲームをオンラインで起動し、Windows がもう一度尋ねたら「許可」をクリックしてください。',
-        'Microsoft からダウンロード',
         'ゲームファイルをチェック',
-        'ファイアウォールの設定を開く',
         'eboot.bin は無改変の 1.09 ファイルではありませんでした：{0} の無改変コピーを使用し、元のファイルは {1} として'
         '残しています。',
         'ゲームの {0} 個のファイルが OneDrive などのクラウドプログラムによりオンラインにだけ置かれています（例：{1}）：'
         'ゲームはそれを読み込むときに止まります。',
         'ゲームフォルダーが同期フォルダーにあります：{}。',
-        'Windows ファイアウォールがゲームへの着信接続をブロックしています：協力プレイが失敗することがあります。',
         'AMD FSR 4 のファイルを読み込めませんでした：Microsoft Visual C++ 再頒布可能パッケージがありません（{}）。',
         '{0} は使われていません：ドライバーに {1} がないため、ゲームは {2} でずっと遅く動作しています。{0} の最新'
         'ドライバーをインストールし（クリーンインストール）、PC を再起動してください。',
@@ -582,14 +434,11 @@ TEXTS = {
         'すべてのファイルを無改変の 1.09 と比較します（数分）。',
         '{} が使われていません：ドライバーが移植版には古すぎます（ヘルプ）',
         'ゲームフォルダーが OneDrive などの同期フォルダーにあります：移動してください（ヘルプ）',
-        'AMD FSR 4 には Microsoft Visual C++ 再頒布可能パッケージが必要です：クリックしてダウンロード',
-        'Windows ファイアウォールがゲームをブロックしています：協力プレイが失敗することがあります（ヘルプ）',
     ],
     'ko': [
         'Microsoft Visual C++ 재배포 가능 패키지가 없습니다',
         'DirectX 12용 AMD FSR 4와 프레임 생성 파일에 필요합니다. 없으면 Windows가 이 파일을 불러올 수 없고, 런처는 '
         '사용할 수 없다고 표시합니다.',
-        'Microsoft에서 내려받아(아래 버튼) 실행하고 설치되게 하세요.',
         '그런 다음 런처를 닫고 다시 시작하세요.',
         '게임 폴더가 동기화 폴더에 있습니다',
         'OneDrive, Dropbox, Google Drive는 파일을 열기 전까지 온라인에만 두고, 동기화하는 동안 잠급니다: 그러면 게임이 '
@@ -602,21 +451,12 @@ TEXTS = {
         '기본 게임과 1.09 업데이트를 새 빈 폴더에 다시 압축 해제하고, 업데이트를 기본 게임 위에 복사하세요.',
         '또는 검사가 알려 준 파일만 새로 압축 해제한 곳에서 게임 폴더로 복사하세요.',
         '모드는 게임 폴더가 아니라 Mods 페이지에 넣습니다.',
-        'Windows 방화벽이 게임을 차단합니다',
-        'Windows가 bb-probe.exe의 네트워크 사용을 허용할지 물었을 때 취소를 눌렀습니다: 이제 게임의 들어오는 연결이 '
-        '차단되어 소환이나 다른 사람 세계 참가가 실패할 수 있습니다.',
-        '아래 버튼을 클릭하세요: 고급 보안이 포함된 Windows Defender 방화벽이 열립니다.',
-        '인바운드 규칙: 빨간 표시가 있는 bb-probe.exe라는 규칙을 삭제하세요(오른쪽 클릭 > 삭제).',
-        '게임을 온라인으로 시작하고 Windows가 다시 물으면 허용을 클릭하세요.',
-        'Microsoft에서 내려받기',
         '게임 파일 검사',
-        '방화벽 설정 열기',
         'eboot.bin이 깨끗한 1.09 파일이 아니었습니다: 이제 {0}의 깨끗한 사본을 사용하며, 기존 파일은 {1}(으)로 '
         '보관됩니다.',
         '게임 파일 {0}개를 OneDrive 또는 다른 클라우드 프로그램이 온라인에만 두고 있습니다(예: {1}): 게임이 이 파일을 '
         '불러올 때 멈춥니다.',
         '게임 폴더가 동기화 폴더에 있습니다: {}.',
-        'Windows 방화벽이 게임의 들어오는 연결을 차단합니다: 협동 플레이가 실패할 수 있습니다.',
         'AMD FSR 4 파일을 불러오지 못했습니다: Microsoft Visual C++ 재배포 가능 패키지가 없습니다({}).',
         '{0}이(가) 사용되지 않음: 드라이버에 {1}이(가) 없어 게임이 {2}에서 훨씬 느리게 실행됩니다. {0}의 최신 드라이버를 '
         '설치(클린 설치)한 뒤 PC를 다시 시작하세요.',
@@ -628,8 +468,6 @@ TEXTS = {
         '모든 파일을 깨끗한 1.09와 비교합니다(몇 분).',
         '{}이(가) 사용되지 않음: 드라이버가 포트에 비해 너무 오래됨 (도움말)',
         '게임 폴더가 OneDrive 또는 다른 동기화 폴더에 있음: 옮기세요 (도움말)',
-        'AMD FSR 4에는 Microsoft Visual C++ 재배포 가능 패키지가 필요합니다: 클릭해서 내려받기',
-        'Windows 방화벽이 게임을 차단함: 협동 플레이가 실패할 수 있음 (도움말)',
     ],
 }
 
