@@ -269,7 +269,13 @@ class SetupMixin:
             now = self.current_settings()
             self.app['auto_undo'] = {key: now.get(key) for _s, key, _v, _w in entries}
         before = self.app.get('auto_applied') or {}
-        self.apply_settings({(store, key): value for store, key, value, _why in entries})
+        # Applied one setting after another: a check for changes by hand in between (notice_custom, run from the
+        # settings' traces when something processes idle tasks) saw half of them and made the goal "Custom".
+        self.applying = True
+        try:
+            self.apply_settings({(store, key): value for store, key, value, _why in entries})
+        finally:
+            self.applying = False
         # The settings as the profile left them: one that differs at a later start was changed by
         # hand (here or in the game's menu, which writes bbport.ini), and automatic settings keep it.
         # One of the player's own the profile left alone (sharpening switched on again with FSR 4,
@@ -320,8 +326,12 @@ class SetupMixin:
                                       if value != wanted[key]}}
         if not changed:
             return
-        for key, value in changed.items():
-            self.var(key, 'ini').set(value)
+        self.applying = True
+        try:
+            for key, value in changed.items():
+                self.var(key, 'ini').set(value)
+        finally:
+            self.applying = False
         applied = self.app.get('auto_applied') or {}
         if applied:
             self.app['auto_applied'] = {**applied, **changed}
@@ -347,7 +357,7 @@ class SetupMixin:
         writes bbport.ini): the goal becomes "Custom", shown only then. Choosing a goal applies its settings again."""
         goal = self.var('goal', 'app').get()
         applied = self.app.get('auto_applied') or {}
-        if goal == 'custom' or not applied or not self.rating:
+        if goal == 'custom' or not applied or not self.rating or getattr(self, 'applying', False):
             return
         now = self.current_settings()
         if any(key in now and not same_setting(now[key], value) for key, value in applied.items()):
@@ -356,10 +366,14 @@ class SetupMixin:
 
     def undo_profile(self):
         undo = self.app.get('auto_undo') or {}
-        for key, value in undo.items():
-            store = 'app' if key in ('fps_mode', 'frame_cap') else 'ini'
-            if value is not None:
-                self.var(key, store).set(value)
+        self.applying = True
+        try:
+            for key, value in undo.items():
+                store = 'app' if key in ('fps_mode', 'frame_cap') else 'ini'
+                if value is not None:
+                    self.var(key, store).set(value)
+        finally:
+            self.applying = False
         self.app['auto_undo'] = {}
         self.app['auto_applied'] = {}  # the player's own settings again, not a profile's
         if self.app.get('undo_goal') == 'custom':  # back to the settings changed by hand
@@ -1977,9 +1991,9 @@ class SetupMixin:
                 self.profile_view.grid()
                 self.profile_view.redraw(force=True)
                 details.configure(text=_('Hide the settings'))
+        self.reveal_profile = lambda: None if self.profile_view.winfo_manager() else toggle_details()  # "Custom"
         self.index_entry(self.profile_view, _('Adjust them automatically when the hardware changes'),
-                         _('Show the settings one by one'), 'auto_graphics',
-                         reveal=lambda: None if self.profile_view.winfo_manager() else toggle_details())
+                         _('Show the settings one by one'), 'auto_graphics', reveal=self.reveal_profile)
         details.configure(command=toggle_details)
 
         def draw():
@@ -2432,6 +2446,7 @@ class SetupGuide:
         # Frame generation: on by default where the card has it, except for the goal "Quiet" (picture step).
         self.frame_gen = tk.BooleanVar(value=False)
         self.frame_gen_set = False  # ticked or cleared by the player: the goal no longer changes it
+        self.goal_notes = []  # the picture step's goal note (show_goal)
         self.fullscreen_offered = False  # the picture step turns fullscreen on once (its default)
         resume = app.app.pop('setup_resume', None) or {}  # after the launcher's language changed (relaunch)
         self.mode = tk.StringVar(value=app.app.get('ui_mode') or 'simple')  # the launcher's view (step V)
@@ -2889,6 +2904,7 @@ class SetupGuide:
                         wraplength=px(660))
         note.pack(anchor='w', pady=(px(6), 0))
         app.goal_notes = [n for n in getattr(app, 'goal_notes', []) if n.winfo_exists()] + [note]
+        self.goal_notes = [note]  # its own: "Custom" says so here (show_goal)
         app.show_goal()
         r = app.rating
         width, height = app.display_size()
@@ -2896,7 +2912,7 @@ class SetupGuide:
             available = hardware.outputs(width, height)
             recommended = hardware.recommended_class(r, available)
             if self.choice != '720p' and self.choice not in available:
-                self.choice = hardware.goal_class(r, available, app.var('goal', 'app').get())
+                self.choice = hardware.goal_class(r, available, app.base_goal())
             self.text(body, _('Your display: {} × {}. Recommended for your PC: {}.').format(
                 width, height, recommended), size=10, fg=theme.TEXT_SOFT).pack_configure(pady=(px(16), 0))
             cards = tk.Frame(body, bg=theme.BG)
@@ -2915,14 +2931,14 @@ class SetupGuide:
                 recommended one, balanced the recommended one) and frame generation, unless ticked by hand."""
                 if not cards.winfo_exists():
                     return
-                goal_now = app.var('goal', 'app').get()
+                goal_now = app.base_goal()  # "Custom": the last goal's settings for now
                 self.choice = hardware.goal_class(r, available, goal_now)
                 if not self.frame_gen_set:
                     self.frame_gen.set(bool(r.frame_gen) and goal_now != 'quiet')
                 self.paint_cards()
             app.var('goal', 'app').trace_add('write', follow_goal)
             if not self.frame_gen_set:
-                self.frame_gen.set(bool(r.frame_gen) and app.var('goal', 'app').get() != 'quiet')
+                self.frame_gen.set(bool(r.frame_gen) and app.base_goal() != 'quiet')
         else:
             self.text(body, _('Your graphics card is not rated yet (see the previous step), so your current '
                               'graphics settings stay as they are.'), wrap=720)

@@ -545,6 +545,36 @@ class SetupGuideTests(unittest.TestCase):
         app.notice_custom()
         self.assertEqual(app.var('goal', 'app').get(), 'balanced')
 
+    def test_a_goal_chosen_stays_chosen(self):
+        """Choosing a goal applies its settings one after another: a check for changes by hand in between made it
+        "Custom" (the goal Quiet showed Custom at once)."""
+        app = self.custom_app()
+        app.var('goal', 'app').set('balanced')
+        app.apply_profile(app.recommended()[2], remember_undo=False)
+        real = app.apply_settings
+
+        def checked_halfway(settings):
+            items = list(settings.items())
+            real(dict(items[:len(items) // 2]))
+            app.notice_custom()  # as a trace running idle tasks would, half way
+            real(dict(items[len(items) // 2:]))
+        app.apply_settings = checked_halfway
+        for goal in ('quiet', 'smooth', 'balanced'):
+            app.set_goal(goal)
+            app.notice_custom()
+            self.assertEqual(app.var('goal', 'app').get(), goal)
+
+    def test_custom_opens_the_settings(self):
+        """Custom, always there: it keeps the settings and opens them on Picture & performance; the recommendation
+        stays the last goal's."""
+        app = self.custom_app()
+        app.var('goal', 'app').set('quiet')
+        app.show, app.reveal_profile = mock.Mock(), mock.Mock()
+        app.choose_custom()
+        self.assertEqual((app.var('goal', 'app').get(), app.base_goal()), ('custom', 'quiet'))
+        app.show.assert_called_once_with('picture')
+        app.reveal_profile.assert_called_once()
+
     def test_the_render_resolution(self):
         app = self.custom_app()
         self.assertEqual(app.render_text('2560x1440', 'dlss', '3'), '1280 × 720 · Performance')

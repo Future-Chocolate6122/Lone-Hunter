@@ -387,6 +387,7 @@ GUIDE_KEYS = [
     'Settings: your own (the goal "Custom")',
     'Your graphics card cannot run {}: {} instead.',
     'Settings for this graphics card: {} again.',
+    'For now the settings of "{}". Every setting can be changed later in the launcher, on Picture & performance.',
 ]
 GUIDE_TEXTS = {
     'ru': [
@@ -417,6 +418,7 @@ GUIDE_TEXTS = {
         'Настройки: ваши собственные (цель «Свой»)',
         'Ваша видеокарта не поддерживает {}: вместо этого {}.',
         'Настройки для этой видеокарты: снова {}.',
+        'Пока настройки цели «{}». Любую настройку можно изменить позже в лаунчере, на странице «Изображение и FPS».',
     ],
     'ar': [
         '720p عند 60 FPS بأقل قدر من التفاصيل: تعمل بطاقة الرسوميات بأقل جهد ممكن، فتبقى أبرد وأهدأ (الحواسيب المحمولة).',
@@ -446,6 +448,7 @@ GUIDE_TEXTS = {
         'الإعدادات: إعداداتك (الهدف "مخصص")',
         'لا تستطيع بطاقة الرسوميات تشغيل {}: بدلًا منه {}.',
         'إعدادات بطاقة الرسوميات هذه: {} مجددًا.',
+        'حاليًا إعدادات "{}". يمكن تغيير أي إعداد لاحقًا في المشغّل، في صفحة الصورة والأداء.',
     ],
     'es': [
         '720p a 60 FPS con el mínimo detalle: la tarjeta gráfica trabaja lo menos posible, se calienta menos y hace menos ruido (portátiles).',
@@ -475,6 +478,7 @@ GUIDE_TEXTS = {
         'Ajustes: los tuyos (objetivo «Personalizado»)',
         'Tu tarjeta gráfica no puede usar {}: en su lugar, {}.',
         'Ajustes para esta tarjeta gráfica: de nuevo {}.',
+        'Por ahora, los ajustes de «{}». Puedes cambiar cualquier ajuste más adelante en el lanzador, en Imagen y rendimiento.',
     ],
     'pt': [
         '720p a 60 FPS com o mínimo de detalhes: a placa de vídeo trabalha o menos possível, esquenta menos e faz menos ruído (notebooks).',
@@ -504,6 +508,7 @@ GUIDE_TEXTS = {
         'Ajustes: os seus (objetivo "Personalizado")',
         'Sua placa de vídeo não pode usar {}: no lugar, {}.',
         'Ajustes para esta placa de vídeo: {} de novo.',
+        'Por enquanto, os ajustes de "{}". Qualquer ajuste pode ser alterado depois no launcher, em Imagem e desempenho.',
     ],
     'fr': [
         '720p à 60 FPS avec le moins de détails : la carte graphique travaille le moins possible, chauffe moins et fait moins de bruit (portables).',
@@ -533,6 +538,7 @@ GUIDE_TEXTS = {
         'Réglages : les vôtres (objectif « Personnalisé »)',
         'Votre carte graphique ne peut pas utiliser {} : à la place, {}.',
         'Réglages pour cette carte graphique : de nouveau {}.',
+        'Pour l’instant, les réglages de « {} ». Chaque réglage peut être modifié plus tard dans le lanceur, dans Image et performances.',
     ],
     'de': [
         '720p bei 60 FPS mit den wenigsten Details: Die Grafikkarte arbeitet so wenig wie möglich, bleibt kühler und leiser (Laptops).',
@@ -562,6 +568,7 @@ GUIDE_TEXTS = {
         'Einstellungen: deine eigenen (Ziel „Eigene“)',
         'Deine Grafikkarte kann {} nicht nutzen: stattdessen {}.',
         'Einstellungen für diese Grafikkarte: wieder {}.',
+        'Vorerst die Einstellungen von „{}“. Jede Einstellung lässt sich später im Launcher unter Bild & Leistung ändern.',
     ],
     'it': [
         '720p a 60 FPS con il minimo dettaglio: la scheda grafica lavora il meno possibile, scalda meno e fa meno rumore (portatili).',
@@ -591,6 +598,7 @@ GUIDE_TEXTS = {
         'Impostazioni: le tue (obiettivo «Personalizzato»)',
         'La tua scheda grafica non può usare {}: al suo posto, {}.',
         'Impostazioni per questa scheda grafica: di nuovo {}.',
+        'Per ora le impostazioni di «{}». Ogni impostazione si può cambiare più avanti nel launcher, in Immagine e prestazioni.',
     ],
     'pl': [
         '720p przy 60 FPS z najmniejszą liczbą szczegółów: karta graficzna pracuje jak najmniej, jest chłodniejsza i cichsza (laptopy).',
@@ -620,6 +628,7 @@ GUIDE_TEXTS = {
         'Ustawienia: twoje własne (cel „Własny”)',
         'Twoja karta graficzna nie obsługuje {}: zamiast tego {}.',
         'Ustawienia dla tej karty graficznej: znów {}.',
+        'Na razie ustawienia „{}”. Każde ustawienie można później zmienić w launcherze, w zakładce Obraz i wydajność.',
     ],
     'tr': [
         'En az ayrıntıyla 60 FPS’de 720p: ekran kartı olabildiğince az çalışır, daha serin ve sessiz kalır (dizüstüler).',
@@ -649,6 +658,7 @@ GUIDE_TEXTS = {
         'Ayarlar: sizinkiler (hedef "Özel")',
         'Ekran kartınız {} kullanamaz: yerine {}.',
         'Bu ekran kartı için ayarlar: yeniden {}.',
+        'Şimdilik "{}" ayarları. Her ayar daha sonra başlatıcıda, Görüntü ve performans bölümünde değiştirilebilir.',
     ],
     'zh': [
         '720p、60 FPS、最低细节：显卡尽量少工作，更凉爽、更安静（笔记本）。',
@@ -678,6 +688,7 @@ GUIDE_TEXTS = {
         '设置：你自己的（目标“自定义”）',
         '你的显卡无法使用 {}：改用 {}。',
         '此显卡的设置：重新使用 {}。',
+        '暂时使用“{}”的设置。之后可以在启动器的“画面与性能”中更改任何设置。',
     ],
     'ja': [
         '720p・60 FPS・最小限のディテール：グラフィックカードの負荷を最小にし、温度と騒音を抑えます（ノート PC）。',
@@ -707,6 +718,7 @@ GUIDE_TEXTS = {
         '設定：自分の設定（目標「カスタム」）',
         'お使いのグラフィックカードでは {} を使えません：代わりに {}。',
         'このグラフィックカード用の設定：再び {}。',
+        'ひとまず「{}」の設定です。どの設定も後でランチャーの「画質とパフォーマンス」で変更できます。',
     ],
     'ko': [
         '720p 60 FPS, 최소 디테일: 그래픽 카드가 최대한 적게 일해 더 시원하고 조용합니다(노트북).',
@@ -736,6 +748,7 @@ GUIDE_TEXTS = {
         '설정: 내 설정 (목표 "사용자 지정")',
         '그래픽 카드에서 {}을(를) 쓸 수 없습니다: 대신 {}.',
         '이 그래픽 카드용 설정: 다시 {}.',
+        '우선 "{}"의 설정을 씁니다. 모든 설정은 나중에 런처의 화질 및 성능에서 바꿀 수 있습니다.',
     ],
 }
 

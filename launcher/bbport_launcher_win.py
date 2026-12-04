@@ -2335,29 +2335,30 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         bg = bg or CARD
         holder = tk.Frame(parent, bg=LINE, padx=1, pady=1)
         var = self.var('goal', 'app')
-        buttons = {}
         for value in hardware.GOALS + ('custom',):
-            buttons[value] = tk.Radiobutton(
+            tk.Radiobutton(
                 holder, text=self.goal_name(value), variable=var, value=value, indicatoron=False,
-                command=(lambda v=value: self.set_goal(v)) if value != 'custom' else None, bg=theme.SURFACE,
-                fg=theme.TEXT_SOFT, selectcolor=theme.BLOOD, activebackground=theme.SURFACE,
+                command=(lambda v=value: self.set_goal(v)) if value != 'custom' else self.choose_custom,
+                bg=theme.SURFACE, fg=theme.TEXT_SOFT, selectcolor=theme.BLOOD, activebackground=theme.SURFACE,
                 activeforeground=theme.TEXT_STRONG, relief='flat', offrelief='flat', bd=0, highlightthickness=0,
-                cursor='hand2', font=(theme.BODY_MEDIUM, 10), padx=px(14), pady=px(5))
-            if value != 'custom':
-                buttons[value].pack(side='left', padx=(0, 1))
-
-        def custom_shown(*_a):
-            """"Custom" only while the settings are the player's own (changed by hand: notice_custom)."""
-            if not buttons['custom'].winfo_exists():
-                return
-            if var.get() == 'custom':
-                buttons['custom'].pack(side='left', padx=(0, 1))
-            else:
-                buttons['custom'].pack_forget()
-        custom_shown()
-        var.trace_add('write', custom_shown)
+                cursor='hand2', font=(theme.BODY_MEDIUM, 10), padx=px(14), pady=px(5)).pack(side='left', padx=(0, 1))
         var.trace_add('write', lambda *_a: self.show_goal())
         return holder
+
+    def choose_custom(self):
+        """"Custom": the settings stay as they are, to change by hand. In the launcher it opens them on Picture &
+        performance (the table, one by one); in the setup guide the last goal's settings are used for now."""
+        var = self.var('goal', 'app')
+        if self.app.get('custom_from') not in hardware.GOALS or var.get() in hardware.GOALS:
+            self.app['custom_from'] = var.get() if var.get() in hardware.GOALS else 'balanced'
+        var.set('custom')
+        guide = getattr(self, 'guide', None)
+        if guide is not None and not guide.closed:
+            return
+        self.show('picture')
+        reveal = getattr(self, 'reveal_profile', None)
+        if reveal:
+            reveal()
 
     def goal_name(self, goal):
         """A goal's button text. Its key has ' (goal)' after the English, because "Balanced" alone
@@ -2367,11 +2368,18 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         return english if text == f'{english} (goal)' else text
 
     def show_goal(self):
-        """The goal's description under each goal switch still on screen (the setup guide's goes with it)."""
+        """The goal's description under each goal switch still on screen (the setup guide's goes with it). In the
+        guide "Custom" says that the last goal's settings are used and can all be changed later."""
         goal = self.var('goal', 'app').get()
         self.goal_notes = [note for note in getattr(self, 'goal_notes', []) if note.winfo_exists()]
+        guide = getattr(self, 'guide', None)
         for note in self.goal_notes:
-            note.configure(text=_(self.GOAL_TEXTS.get(goal, self.GOAL_TEXTS['smooth'])[1]))
+            if goal == 'custom' and guide is not None and not guide.closed and note in guide.goal_notes:
+                text = _('For now the settings of "{}". Every setting can be changed later in the launcher, on '
+                         'Picture & performance.').format(self.goal_name(self.base_goal()))
+            else:
+                text = _(self.GOAL_TEXTS.get(goal, self.GOAL_TEXTS['smooth'])[1])
+            note.configure(text=text)
 
     def set_goal(self, goal):
         """The player chose a goal: the settings for this PC and that goal, at once (Undo on
