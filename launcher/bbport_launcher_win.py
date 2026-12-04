@@ -1525,7 +1525,12 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             refresh()
 
     def next_row(self, parent):
-        return parent.grid_size()[1]
+        """The next free grid row of `parent`. Rows given out before count too: grid_size() leaves out a widget
+        hidden with grid_remove (the settings table on Picture & performance), and the next section was put into
+        its row, over the table once it was shown."""
+        row = max(parent.grid_size()[1], getattr(parent, 'rows_given', 0))
+        parent.rows_given = row + 1
+        return row
 
     def motion_cache_check(self, parent):
         upscaler = self.var('upscaler', 'ini')
@@ -2321,7 +2326,9 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
                   'smooth': ('Smooth', 'As many frames as the game allows, up to 120 FPS: rendered at a lower '
                                        'resolution and rebuilt by the upscaler at your display\'s.'),
                   'balanced': ('Balanced', 'A steady 60 FPS at the best resolution and picture your graphics card '
-                                           'has room for.')}
+                                           'has room for.'),
+                  'custom': ('Custom', 'Your own settings, changed by hand in the launcher or in the game. Choose a '
+                                       'goal to use its settings again.')}
 
     def goal_switch(self, parent, bg=None):
         """Three buttons in a row: quiet, smooth, balanced (the player's goal, hardware.GOALS)."""
@@ -2329,12 +2336,27 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         bg = bg or CARD
         holder = tk.Frame(parent, bg=LINE, padx=1, pady=1)
         var = self.var('goal', 'app')
-        for value in hardware.GOALS:
-            tk.Radiobutton(holder, text=self.goal_name(value), variable=var, value=value, indicatoron=False,
-                           command=lambda v=value: self.set_goal(v), bg=theme.SURFACE, fg=theme.TEXT_SOFT,
-                           selectcolor=theme.BLOOD, activebackground=theme.SURFACE, activeforeground=theme.TEXT_STRONG,
-                           relief='flat', offrelief='flat', bd=0, highlightthickness=0, cursor='hand2',
-                           font=(theme.BODY_MEDIUM, 10), padx=px(14), pady=px(5)).pack(side='left', padx=(0, 1))
+        buttons = {}
+        for value in hardware.GOALS + ('custom',):
+            buttons[value] = tk.Radiobutton(
+                holder, text=self.goal_name(value), variable=var, value=value, indicatoron=False,
+                command=(lambda v=value: self.set_goal(v)) if value != 'custom' else None, bg=theme.SURFACE,
+                fg=theme.TEXT_SOFT, selectcolor=theme.BLOOD, activebackground=theme.SURFACE,
+                activeforeground=theme.TEXT_STRONG, relief='flat', offrelief='flat', bd=0, highlightthickness=0,
+                cursor='hand2', font=(theme.BODY_MEDIUM, 10), padx=px(14), pady=px(5))
+            if value != 'custom':
+                buttons[value].pack(side='left', padx=(0, 1))
+
+        def custom_shown(*_a):
+            """"Custom" only while the settings are the player's own (changed by hand: notice_custom)."""
+            if not buttons['custom'].winfo_exists():
+                return
+            if var.get() == 'custom':
+                buttons['custom'].pack(side='left', padx=(0, 1))
+            else:
+                buttons['custom'].pack_forget()
+        custom_shown()
+        var.trace_add('write', custom_shown)
         var.trace_add('write', lambda *_a: self.show_goal())
         return holder
 
@@ -2354,7 +2376,9 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
 
     def set_goal(self, goal):
         """The player chose a goal: the settings for this PC and that goal, at once (Undo on
-        Picture & performance); an upscaler chosen by hand for this card stays (goal_entries)."""
+        Picture & performance, which brings back a Custom one); an upscaler chosen by hand for this card stays
+        (goal_entries)."""
+        self.app['undo_goal'] = self.var('goal', 'app').get()
         self.var('goal', 'app').set(goal)
         chosen = self.recommended()
         if chosen:
@@ -4376,6 +4400,8 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
             if note not in textfile.REPAIRS:
                 textfile.REPAIRS.append(note)
         self.ini, self.ini_lines = disk, lines
+        if hasattr(self, 'rating'):
+            self.notice_custom()  # settings changed in the game's menu: the goal "Custom"
 
     def remember_game_start(self):
         """What the game starting now runs with: bbport.ini as run.py reads it (sync_ini compares the game's saves

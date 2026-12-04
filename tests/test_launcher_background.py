@@ -496,6 +496,42 @@ class SetupGuideTests(unittest.TestCase):
                 app.var('frame_cap', 'app').set(cap)
                 self.assertEqual(app.fps_text(), expected)
 
+    def custom_app(self):
+        import bbport_hardware as hardware
+        app = self.app
+        app.rating = hardware.assess(hardware.GPU_BY_ID['nvidia-rtx-5060-ti-8-gb'],
+                                     hardware.cpu_from_name('AMD Ryzen 7 7700X 8-Core Processor'), 32)
+        app.display_size = lambda: (2560, 1440)
+        app.app = {}
+        app.refresh_status = lambda: None
+        app.remember_hardware = lambda signature: None
+        app.gpu_line, app.cpu, app.ram = '', None, 32
+        app.rating_views = []
+        return app
+
+    def test_a_change_by_hand_makes_the_goal_custom(self):
+        """A goal's settings changed by hand (here, on another page or in the game's menu): "Custom"; choosing a goal
+        applies its settings again, and Undo brings the own ones back with "Custom"."""
+        app = self.custom_app()
+        app.var('goal', 'app').set('balanced')
+        app.apply_profile(app.recommended()[2], remember_undo=False)
+        app.notice_custom()
+        self.assertEqual(app.var('goal', 'app').get(), 'balanced')  # as applied: still the goal
+        app.var('preset', 'ini').set('4')  # e.g. the game's menu
+        app.notice_custom()
+        self.assertEqual(app.var('goal', 'app').get(), 'custom')
+        self.assertEqual(app.base_goal(), 'balanced')  # the recommendation stays the one it came from
+        app.set_goal('smooth')
+        self.assertEqual(app.var('preset', 'ini').get(), '3')
+        app.undo_profile()
+        self.assertEqual((app.var('goal', 'app').get(), app.var('preset', 'ini').get()), ('custom', '4'))
+
+    def test_the_render_resolution(self):
+        app = self.custom_app()
+        self.assertEqual(app.render_text('2560x1440', 'dlss', '3'), '1280 × 720 · Performance')
+        self.assertEqual(app.render_text('2560x1440', 'dlss', '1'), '1707 × 960 · Quality')
+        self.assertEqual(app.render_text('1920x1080', 'off', '1'), '1920 × 1080 · native, no upscaling')
+
     def test_a_closed_guide_leaves_no_goal_note_behind(self):
         """The guide's goal note is gone once it closes: a later goal change updated it and failed (TclError)."""
         import tkinter

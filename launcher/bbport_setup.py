@@ -111,6 +111,7 @@ class SetupMixin:
         self.hw_ready = True
         self.update_rating(force=True)
         self.auto_settings()
+        self.notice_custom()  # changed by hand since the goal's settings (also in the game's menu): "Custom"
 
     def detected_gpu(self):
         """(table entry or None, chosen by hand, the Vulkan name). A card chosen by hand counts
@@ -227,7 +228,7 @@ class SetupMixin:
         graphics. Sharpening the player switched on again by hand stays (FSR 4's entry for it is left out)."""
         if not self.rating:
             return None
-        goal = self.var('goal', 'app').get()
+        goal = SetupMixin.base_goal(self)  # (also for a stand-in with var and app alone)
         available = hardware.outputs(*self.display_size())
         if res != '720p' and res not in available:
             res = hardware.goal_class(self.rating, available, goal)  # the goal's resolution
@@ -288,6 +289,26 @@ class SetupMixin:
             except self.tk.TclError:
                 self.rating_views.remove(view)
 
+    def base_goal(self):
+        """The goal the recommendation is for: with "Custom" the one the player changed the settings from."""
+        goal = self.var('goal', 'app').get()
+        if goal in hardware.GOALS:
+            return goal
+        before = self.app.get('custom_from')
+        return before if before in hardware.GOALS else 'balanced'
+
+    def notice_custom(self):
+        """Settings changed by hand since a goal's were applied (in the launcher or in the game's menu, which
+        writes bbport.ini): the goal becomes "Custom", shown only then. Choosing a goal applies its settings again."""
+        goal = self.var('goal', 'app').get()
+        applied = self.app.get('auto_applied') or {}
+        if goal == 'custom' or not applied or not self.rating:
+            return
+        now = self.current_settings()
+        if any(key in now and not same_setting(now[key], value) for key, value in applied.items()):
+            self.app['custom_from'] = goal
+            self.var('goal', 'app').set('custom')
+
     def undo_profile(self):
         undo = self.app.get('auto_undo') or {}
         for key, value in undo.items():
@@ -296,6 +317,9 @@ class SetupMixin:
                 self.var(key, store).set(value)
         self.app['auto_undo'] = {}
         self.app['auto_applied'] = {}  # the player's own settings again, not a profile's
+        if self.app.get('undo_goal') == 'custom':  # back to the settings changed by hand
+            self.var('goal', 'app').set('custom')
+        self.app.pop('undo_goal', None)
         self.refresh_status()
         for view in list(self.rating_views):
             try:
@@ -417,6 +441,57 @@ class SetupMixin:
         self.auto_note = _('New hardware detected: the graphics settings were adjusted to it.')
         self.status.configure(text=self.auto_note, fg=theme.GOLD_LIGHT)
 
+    def render_text(self, output, upscaler, preset):
+        """The resolution the game renders at before the upscaler rebuilds the output: "1280 × 720 · Performance";
+        without an upscaler the output itself."""
+        try:
+            width, height = (int(n) for n in str(output).lower().split('x'))
+        except ValueError:
+            return self.show_value('preset', preset)
+        if upscaler in ('off', 'taa'):
+            return '{} × {} · {}'.format(width, height, _('native, no upscaling'))
+        scale = hardware.PRESET_SCALES.get(str(preset), 1.0)
+        name = dict(L.PRESETS).get(str(preset), ('?',))[0].split(' (')[0]
+        return '{} × {} · {}'.format(round(width / scale), round(height / scale), name)
+
+    def profile_editor(self, parent, key, now, differs, redraw):
+        """A setting of "Settings for your PC" to change by hand: a list (the render resolution for the quality
+        preset), a switch, or the value alone (sharpness: on the Picture page)."""
+        tk, ttk = self.tk, self.ttk
+        store = 'app' if key in ('fps_mode', 'frame_cap') else 'ini'
+        var = self.var(key, store)
+        _title, kind = self.setting_names()[key]
+        changed = lambda: self.root.after_idle(lambda: (self.notice_custom(), redraw()))
+        if kind == 'flag':
+            return ttk.Checkbutton(parent, text=self.show_value(key, now.get(key)), variable=var,
+                                   style='Card.TCheckbutton', command=changed)
+        if not isinstance(kind, list):
+            return tk.Label(parent, text=self.show_value(key, now.get(key)), bg=theme.CARD,
+                            fg=theme.AMBER if differs else theme.MUTED, font=(theme.BODY, 9), anchor='w')
+        if key == 'preset':
+            output, upscaler = now.get('output_res'), now.get('upscaler')
+            if upscaler in ('off', 'taa'):
+                return tk.Label(parent, text=self.render_text(output, upscaler, now.get(key)), bg=theme.CARD,
+                                fg=theme.MUTED, font=(theme.BODY, 9), anchor='w')
+            options = [(value, self.render_text(output, upscaler, value)) for value, _text in kind]
+        else:
+            options = [(value, _(*text).replace(L.WARN, '')) for value, text in kind]
+        values = [str(value) for value, _text in options]
+        box = ttk.Combobox(parent, values=[text for _value, text in options], state='readonly',
+                           width=max(18, min(34, max(len(text) for _value, text in options) + 2)),
+                           style='Card.TCombobox')
+        current = str(var.get())
+        if current in values:
+            box.current(values.index(current))
+        else:
+            box.set(self.show_value(key, current))
+
+        def chosen(_event):
+            var.set(values[box.current()])
+            changed()
+        box.bind('<<ComboboxSelected>>', chosen)
+        return box
+
     def profile_card(self, parent):
         """System & performance: the settings for this PC next to the current ones, Apply, Undo and
         the switch for doing it automatically."""
@@ -426,6 +501,11 @@ class SetupMixin:
         body.pack(fill='both', expand=True)
 
         drawn = {'key': None}
+        if not getattr(self, 'custom_watched', False):  # a change on any page or in the game's menu: "Custom"
+            self.custom_watched = True
+            for key in self.setting_names():
+                store = 'app' if key in ('fps_mode', 'frame_cap') else 'ini'
+                self.var(key, store).trace_add('write', lambda *_a: self.root.after_idle(self.notice_custom))
 
         def draw(force=False):
             """Rebuilt only when the rating, the settings or the Undo changed (it has many rows)."""
@@ -466,19 +546,23 @@ class SetupMixin:
                 tk.Label(grid, text=text.upper(), bg=theme.CARD, fg=theme.GOLD, font=(theme.HEAD, 8), anchor='w').grid(
                     row=0, column=col, sticky='w', padx=(0, px(14)), pady=(0, px(4)))
             now = self.current_settings()
+            recommended = {key: value for _store, key, value, _why in entries}
             for index, (_store, key, value, why) in enumerate(entries):
                 row = 1 + index * 3
                 differs = key in diff
                 tk.Frame(grid, bg=theme.BORDER, height=1).grid(row=row, column=0, columnspan=3, sticky='we',
                                                                 pady=(px(4), px(5)))
-                title = self.setting_names()[key][0]
+                title = _('Render resolution') if key == 'preset' else self.setting_names()[key][0]
                 tk.Label(grid, text=title, bg=theme.CARD, fg=theme.TEXT_STRONG if differs else theme.TEXT,
                          font=(theme.BODY_SEMI if differs else theme.BODY, 9), anchor='w').grid(
                     row=row + 1, column=0, sticky='w', padx=(0, px(14)))
-                tk.Label(grid, text=self.show_value(key, now.get(key)), bg=theme.CARD,
-                         fg=theme.AMBER if differs else theme.MUTED, font=(theme.BODY, 9), anchor='w', justify='left',
-                         wraplength=px(230)).grid(row=row + 1, column=1, sticky='w', padx=(0, px(14)))
-                tk.Label(grid, text=('›  ' if differs else '') + self.show_value(key, value), bg=theme.CARD,
+                # "Now" can be changed here: a change by hand makes the goal "Custom" (notice_custom).
+                self.profile_editor(grid, key, now, differs, draw).grid(row=row + 1, column=1, sticky='w',
+                                                                         padx=(0, px(14)))
+                shown = (self.render_text(recommended.get('output_res', now.get('output_res')),
+                                          recommended.get('upscaler', now.get('upscaler')), value)
+                         if key == 'preset' else self.show_value(key, value))
+                tk.Label(grid, text=('›  ' if differs else '') + shown, bg=theme.CARD,
                          fg=theme.TEXT_STRONG if differs else theme.TEXT, font=(theme.BODY_SEMI if differs else theme.BODY, 9),
                          anchor='w', justify='left', wraplength=px(230)).grid(row=row + 1, column=2, sticky='w')
                 tk.Label(grid, text=_(why), bg=theme.CARD, fg=theme.MUTED, font=(theme.BODY, 8), anchor='w',
@@ -486,8 +570,15 @@ class SetupMixin:
                                                                   pady=(px(1), 0))
             buttons = tk.Frame(body, bg=theme.CARD)
             buttons.pack(fill='x', pady=(px(12), 0))
+            def apply_recommended():
+                """Back to the goal's settings (from "Custom": its goal again; Undo brings the own ones back)."""
+                self.app['undo_goal'] = self.var('goal', 'app').get()
+                self.var('goal', 'app').set(self.base_goal())
+                self.apply_profile(entries)
+                self.refresh_status()
+                draw()
             apply = ttk.Button(buttons, text=_('Apply the settings for my PC'), style='Card.Accent.TButton',
-                               command=lambda: (self.apply_profile(entries), draw()))
+                               command=apply_recommended)
             apply.pack(side='left')
             if not diff:
                 apply.state(['disabled'])
@@ -508,6 +599,11 @@ class SetupMixin:
         if not self.rating:
             icon.configure(text='', fg=theme.MUTED)
             label.configure(text='', foreground=theme.MUTED)
+            return
+        self.notice_custom()
+        if self.var('goal', 'app').get() == 'custom':
+            icon.configure(text=theme.ICON['info'], fg=theme.GOLD_LIGHT)
+            label.configure(text=_('Settings: your own (the goal "Custom")'), foreground=theme.TEXT)
             return
         diff = self.differences()
         if not diff:
@@ -2966,6 +3062,8 @@ class SetupGuide:
         app, r = self.app, self.app.rating
         if not r or not self.choice:
             return
+        if app.var('goal', 'app').get() == 'custom':  # the guide sets the goal's settings: no longer the own ones
+            app.var('goal', 'app').set(app.base_goal())
         _res, _output, entries = app.recommended(self.choice)
         if r.frame_gen:  # the box decides, on or off, whatever was set before (the original port's settings)
             entries = [e for e in entries if e[1] != 'frame_gen'] + [
