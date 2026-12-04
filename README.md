@@ -85,23 +85,28 @@ folders, upscalers).
 
 ## Building from source
 
-**On Linux, the whole package (the reference build):** `bash packaging/windows/cross/package.sh` (needs nix, and
-network access to repo.msys2.org, www.python.org and PyPI while it builds). It fetches MSYS2's libraries with their
-signatures checked, builds FFmpeg without network from its signed source, cross-compiles the engine with LLVM,
-builds fsr4vk, freezes the launcher in Wine with python.org's Windows Python, and verifies the package before
-zipping it. It writes `dist/lonehunter-windows.zip` and, beside it, the sources of fsr4vk and FFmpeg.
+The package is built on Linux (any distribution with nix), cross-compiled for Windows:
 
-**On Windows**, as the original port (MSYS2's own FFmpeg brings network libraries, which `verify_package.py`
-refuses: build FFmpeg as `packaging/windows/cross/build_ffmpeg.sh` does first):
+```bash
+LH_ACCEPT_MSVC_LICENSE=1 bash packaging/windows/cross/package.sh
+```
 
-1. **fsr4vk** (FSR 4.1.1 on Vulkan), on Linux or WSL with Ubuntu 24.04:
-   `bash packaging/windows/build_fsr4vk.sh`. It builds the provider from its pinned source and
-   stops unless the result is the pinned, reproducible file. Copy `out/fsr4vk` and
-   `out/fsr4vk-build` to the Windows checkout.
-2. **The game and the package**, in MSYS2 CLANG64 on Windows: `bash build.sh`, then
-   `bash packaging/windows/package.sh` ([packaging/windows/README.md](packaging/windows/README.md)).
-   It fetches the reviewed third-party files by hash and verifies the package before zipping it.
-3. **DLSS** (optional) needs Visual Studio 2022: `packaging/windows/build_dlss.sh`.
+`LH_ACCEPT_MSVC_LICENSE=1` means that you accept Microsoft's licence for the Visual C++ runtime and Windows SDK
+libraries the DLSS bridge is built with; leave it out for a package without DLSS. While it builds it needs network
+access to repo.msys2.org, www.python.org, PyPI and github.com (and Microsoft's download servers for DLSS). It:
+
+1. fetches MSYS2's CLANG64 libraries, each package's signature checked with MSYS2's keyring;
+2. builds FFmpeg without network from its signed source;
+3. cross-compiles the engine with LLVM;
+4. builds fsr4vk and the DLSS bridge from source, both reproducibly;
+5. freezes the launcher with python.org's Windows Python (in Wine), without Python's network modules;
+6. verifies the package (`verify_package.py`) and zips it.
+
+It writes `dist/lonehunter-windows.zip` and, beside it, the sources of fsr4vk and FFmpeg.
+
+The original port's Windows build scripts (`build.sh` and `packaging/windows/package.sh` in MSYS2,
+`packaging/windows/build_dlss.sh` with Visual Studio) are kept for reference but are not Lone Hunter's build: they
+use MSYS2's own FFmpeg, which brings network libraries, so `verify_package.py` refuses their package.
 
 ## Credits
 

@@ -34,7 +34,7 @@ Steps 3 to 5 are done by [`tools/security/review_binaries.py`](../tools/security
 | fsr4vk 0.4.3 + AMD fix (FSR 4.1.1 on Vulkan) | **Built here from source** | (own build) | none | ✅ |
 | FSR 4 v07 model assets | FireBurn/Q2RTX, pinned commit | (data) | (data) | ✅ |
 | NVIDIA DLSS 310.9.16 runtime | NVIDIA/DLSS, tag v310.9.16 | NVIDIA, valid | none | ✅ |
-| DLSS bridge `bbport_dlss.dll` | Our source (`gpu/dlss_bridge`) | — | — | ⏳ needs MSVC |
+| DLSS bridge `bbport_dlss.dll` | Our source (`gpu/dlss_bridge`), **built here** with clang-cl, reproducibly | (own build) | none | ✅ |
 | MSYS2 CLANG64 libraries (SDL3, libc++, Zydis, xxHash, …) | repo.msys2.org, **every package's signature checked** | MSYS2 packagers (certified by MSYS2's master keys) | none | ✅ |
 | FFmpeg 9.1 (video and sound decoding) | **Built here** from FFmpeg's release tarball: MSYS2's signed source package, SHA-256 pinned, FFmpeg's release signature checked | (own build) | none: built **without network**, protocol `file` only | ✅ |
 | Windows Python 3.14.10 (the frozen launcher's runtime) | python.org, SHA-256 pinned | Python Software Foundation | the launcher is frozen **without** Python's network modules | ✅ |
@@ -114,11 +114,26 @@ The video player still opens media with `protocol_whitelist=file` (`avplayer_sou
 
 ### DLSS
 
-NVIDIA's DLLs are signed and import no network library. Over-the-air DLSS updates are opt-in through
-`NVSDK_NGX_UpdateFeature`, which the bridge never calls. The bridge `bbport_dlss.dll` is our own code
-(MIT, `gpu/dlss_bridge`), but it links NVIDIA's static library, which only MSVC (Visual Studio) can
-link, and that cannot run in the Linux build environment used for this review. **Pending decision:**
-build it with Visual Studio on Windows, or ship the package without DLSS.
+NVIDIA's DLLs (`nvngx_dlss.dll`, `nvngx_dlssg.dll`) come from NVIDIA/DLSS at the pinned commit, are signed by NVIDIA,
+match `third_party/MANIFEST.json` and import no network library. Over-the-air DLSS updates are opt-in through
+`NVSDK_NGX_UpdateFeature`, which the bridge never calls.
+
+The bridge `bbport_dlss.dll` is our own code (MIT, `gpu/dlss_bridge`). It links NVIDIA's static library
+`nvsdk_ngx_s.lib`, which is MSVC code, so it is built (`packaging/windows/cross/build_dlss.sh`) by clang-cl and
+lld-link against Microsoft's C runtime 14.44 and Windows SDK 10.0.26100, which `xwin` takes from Microsoft's Visual
+Studio manifest with each file's SHA-256 checked. Microsoft's licence for those libraries is accepted by whoever
+builds (`LH_ACCEPT_MSVC_LICENSE=1`); without it the package is made without DLSS.
+
+- `nvsdk_ngx_s.lib`: taken from the pinned commit with git (its object ID is part of the commit) and its SHA-256
+  pinned (`7b9a5239…`).
+- The bridge imports only `KERNEL32`, `ADVAPI32` (NVIDIA's library reads its driver's registry keys) and `USER32`,
+  exports only `BbDlssGetApi`, has ASLR (high entropy) and NX, and contains no web address. It uses the static C
+  runtime (`/MT`): no Visual C++ runtime to install.
+- The build is **reproducible**: two builds in different folders give the same file (SHA-256 `776ca194…` with
+  LLVM 22.1.8, CRT 14.44.17.14 and SDK 10.0.26100).
+- NVIDIA's library checks the signature of the DLSS DLL it loads with Windows' own `WinVerifyTrust`. Windows may
+  then look up the certificate's revocation list, as for any signed file; the game does not. The firewall rules in
+  `README-Windows.txt` block that too.
 
 ## What a review cannot do
 

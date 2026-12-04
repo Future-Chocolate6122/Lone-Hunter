@@ -3,7 +3,8 @@
 # Builds Lone Hunter's Windows package on Linux: dist/lonehunter-windows/ and dist/lonehunter-windows.zip, the same
 # package packaging/windows/package.sh makes in MSYS2 on Windows.
 #
-#   bash packaging/windows/cross/package.sh
+#   bash packaging/windows/cross/package.sh                            (without DLSS)
+#   LH_ACCEPT_MSVC_LICENSE=1 bash packaging/windows/cross/package.sh   (with DLSS: you accept Microsoft's licence)
 #
 # Needs: nix (LLVM 22, glslang, Wine), python3, git, zstd, gpg and network access to repo.msys2.org and
 # www.python.org (build time only). What it does:
@@ -13,7 +14,8 @@
 #  3. fsr4vk built from source (../build_fsr4vk.sh) unless out/fsr4vk already holds the pinned build;
 #  4. the launcher frozen by PyInstaller in Wine with the official Windows Python, without its network modules;
 #  5. the package assembled, verified (../verify_package.py) and zipped.
-# DLSS needs the MSVC-built bridge (../build_dlss.sh); without out/bbport_dlss.dll the package has no DLSS.
+#  6. with LH_ACCEPT_MSVC_LICENSE=1 (Microsoft's licence for its C runtime and SDK, accepted by whoever builds),
+#     the DLSS bridge built by clang-cl against them (build_dlss.sh, needs xwin); without it, no DLSS.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/../../.."
 root=$PWD
@@ -73,6 +75,13 @@ PATH=$tools:$PATH ninja -C out/win bb-probe bb-gpu-capabilities bb-fg401-capabil
 # ---- fsr4vk ------------------------------------------------------------------------------------------------------
 if ! python3 scripts/fetch_fsr4vk.py --check --dir out/fsr4vk >/dev/null || [[ ! -d out/fsr4vk-build/src/.git ]]; then
     bash packaging/windows/build_fsr4vk.sh
+fi
+
+# ---- DLSS bridge (only with Microsoft's licence accepted) ---------------------------------------------------------
+rm -f out/bbport_dlss.dll out/nvngx_dlss.dll out/nvngx_dlssg.dll out/NVIDIA-DLSS-LICENSE.txt
+if [[ ${LH_ACCEPT_MSVC_LICENSE:-} == 1 ]]; then
+    command -v xwin >/dev/null || cargo install -q --locked xwin --version 0.10.0
+    bash packaging/windows/cross/build_dlss.sh "$work"
 fi
 
 # ---- Windows Python with PyInstaller, in Wine --------------------------------------------------------------------
@@ -151,7 +160,7 @@ if [[ -f out/bbport_dlss.dll && -f out/nvngx_dlss.dll ]]; then
     mkdir -p "$dest/licenses" && cp out/NVIDIA-DLSS-LICENSE.txt "$dest/licenses/"
     cp gpu/dlss_bridge/LICENSE.txt "$dest/licenses/bbport_dlss-LICENSE.txt"
 else
-    echo 'cross: DLSS bridge not built (packaging/windows/build_dlss.sh): no DLSS in this package' >&2
+    echo 'cross: no DLSS in this package (LH_ACCEPT_MSVC_LICENSE=1 builds it: build_dlss.sh)' >&2
 fi
 mkdir -p "$dest/licenses" "$dest/docs/benchmarks"
 cp -r "$work/ffmpeg-licence" "$dest/licenses/FFmpeg"  # LGPL 2.1+: BUILD.txt names the source, which is in dist/

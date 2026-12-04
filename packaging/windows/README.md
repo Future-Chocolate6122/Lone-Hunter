@@ -3,6 +3,10 @@
 The port builds and runs natively on 64-bit Windows 10 (1903+) / 11 with the same sources as
 on Linux. Players: see `README-Windows.txt` (it ships in the package).
 
+> **Lone Hunter's package is built on Linux:** `LH_ACCEPT_MSVC_LICENSE=1 bash packaging/windows/cross/package.sh`
+> (see the main README). The native MSYS2 build below is the original port's and is kept for reference: it uses
+> MSYS2's own FFmpeg, which brings network libraries, so `verify_package.py` refuses its package.
+
 ## Build
 
 Install [MSYS2](https://www.msys2.org) (`winget install MSYS2.MSYS2`), open the
