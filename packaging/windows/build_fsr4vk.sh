@@ -11,9 +11,9 @@
 # from Khronos' own repositories at v1.4.357. Every input is pinned by commit or SHA-256.
 #
 # Needs: git, python3, zstd and a MinGW-w64 GCC cross compiler (Ubuntu: g++-mingw-w64-x86-64-posix,
-# binutils-mingw-w64-x86-64, zstd). The DLL is not byte-for-byte reproducible (PE time stamp and the
-# order of the embedded assets), so it is checked by its exports and imports instead
-# (tools/security/review_binaries.py).
+# binutils-mingw-w64-x86-64, zstd; GCC 13). The build is reproducible: the same inputs and compiler give
+# the same DLL, whose SHA-256 is pinned in scripts/fetch_fsr4vk.py (FILES), and the engine loads only that
+# file (gpu/shim/bbport_fsr4vk_manifest.h). The script stops when the result differs.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/../.."
 root=$PWD
@@ -59,14 +59,29 @@ git -C "$work/src" apply "$PATCH"
 git -C "$work/src" -c user.name=lonehunter -c user.email=build@localhost commit -qam 'AMD descriptor heap fix'
 
 cp -r "$work/Vulkan-Headers/include/vulkan" "$work/Vulkan-Headers/include/vk_video" "$work/sdk/include/"
-x86_64-w64-mingw32-dlltool -d "$work/Vulkan-Loader/loader/vulkan-1.def" -D vulkan-1.dll -l "$work/lib/libvulkan-1.dll.a"
-# Upstream's script calls the plain tool names: the POSIX-thread compilers under those names.
-ln -sf "$cxx" "$work/shim/x86_64-w64-mingw32-g++"
-ln -sf "$cc" "$work/shim/x86_64-w64-mingw32-gcc"
+# A relative name: dlltool puts it into the import library's symbol names, which end up in the DLL.
+(cd "$work" && x86_64-w64-mingw32-dlltool -d Vulkan-Loader/loader/vulkan-1.def -D vulkan-1.dll -l lib/libvulkan-1.dll.a)
+# Upstream's script calls the plain tool names: the POSIX-thread compilers under those names, made
+# reproducible. Upstream stages its inputs in a random folder (mapped to one name here), GCC's random seed is
+# fixed, and the linker writes no time stamp and no image base derived from the output path (ASLR stays on).
+wrapper() {  # name compiler: a small script, never a link (writing to a link would overwrite the compiler)
+    rm -f "$work/shim/x86_64-w64-mingw32-$1"
+    {
+        echo '#!/bin/sh'
+        echo 'stage='
+        echo 'for arg in "$@"; do'
+        echo "    case \$arg in *'/frozen-'*) stage=\$(printf '%s\\n' \"\$arg\" | sed -n 's|^\\(-[A-Za-z]*\\)\\{0,1\\}\\(.*/frozen-[A-Za-z0-9]*\\).*|\\2|p'); break;; esac"
+        echo 'done'
+        echo "exec '$2' \"\$@\" -frandom-seed=fsr4vk \${stage:+-ffile-prefix-map=\$stage=/fsr4vk} -Wl,--no-insert-timestamp -Wl,--disable-auto-image-base"
+    } > "$work/shim/x86_64-w64-mingw32-$1"
+    chmod +x "$work/shim/x86_64-w64-mingw32-$1"
+}
+wrapper g++ "$cxx"
+wrapper gcc "$cc"
 ln -sf "$(command -v x86_64-w64-mingw32-windres)" "$work/shim/x86_64-w64-mingw32-windres"
 ln -sf "$(command -v x86_64-w64-mingw32-strip)" "$work/shim/x86_64-w64-mingw32-strip"
 
-(cd "$work/src" && PATH="$work/shim:$PATH" VULKAN_SDK="$work/sdk" \
+(cd "$work/src" && PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1700000000 PATH="$work/shim:$PATH" VULKAN_SDK="$work/sdk" \
     FSR4_VULKAN_IMPORT_LIBRARY="$work/lib/libvulkan-1.dll.a" FSR4_EMBED_ASSETS="$work/src/assets/general" \
     FSR4_PROVIDER_OUTPUT_DIR="$work/provider" bash tools/build-vulkan-provider-windows.sh)
 
@@ -84,4 +99,7 @@ fsr4vk v0.4.3 (GPLv3 provider, MIT AMD FidelityFX data), built for Lone Hunter f
 Vulkan headers: $HEADERS_URL at $HEADERS_COMMIT; import list: $LOADER_URL at $LOADER_COMMIT.
 Licenses: LICENSES/ (GPLv3 for the provider).
 EOF
-echo "fsr4vk built from source: $out/amd_fidelityfx_upscaler_vk.dll"
+# The result must be the pinned one (scripts/fetch_fsr4vk.py FILES: the DLL and the licenses).
+python3 "$root/scripts/fetch_fsr4vk.py" --check --dir "$out" || {
+    echo 'build_fsr4vk: the result differs from the pinned SHA-256 (another compiler version?)' >&2; exit 1; }
+echo "fsr4vk built from source and verified: $out/amd_fidelityfx_upscaler_vk.dll"

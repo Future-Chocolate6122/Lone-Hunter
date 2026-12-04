@@ -5,7 +5,7 @@
 namespace Fsr4VkPackage {
 struct File { const char* name; uint64_t size; const char* sha256; };
 inline constexpr File Files[] = {
-    {"amd_fidelityfx_upscaler_vk.dll", 17603072, "60a90b24f6789cd52c467471d5a66a0fa6d04e1b8af41095242f50367904f8b2"},
+    {"amd_fidelityfx_upscaler_vk.dll", 19934637, "c14c3120f3c11893211ebc489b4eb2ab328a5004b42c9217d652cc3b8e57b77e"},
     {"LICENSES/GPL-3.0.txt", 35149, "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"},
     {"LICENSES/AMD-FidelityFX-SDK-MIT.md", 1119, "be05d8cd5489deff924dbe91e0c5b8c0ff034d43cd11749bf9a67a0c38252b7b"},
     {"LICENSES/Zstandard-BSD.txt", 1549, "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"}

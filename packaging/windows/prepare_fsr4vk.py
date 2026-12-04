@@ -1,82 +1,64 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Prepare the pinned fsr4vk provider and corresponding source for Windows packages."""
+"""Stage the fsr4vk provider that packaging/windows/build_fsr4vk.sh built, and its corresponding source.
+
+    prepare_fsr4vk.py [--dir out/fsr4vk] [--stage PACKAGE/fsr4vk] [--source-zip dist/fsr4vk-src.zip]
+
+Nothing is downloaded: the provider must have been built from source first, and every file is checked
+against scripts/fetch_fsr4vk.py FILES (the pinned, reproducible build) before it is staged. The source zip
+holds the exact tree it was built from (upstream fsr4vk at the pinned commit with the AMD patch applied),
+which the GPL asks to offer beside the binary.
+"""
 import argparse
 import importlib.util
-import os
 from pathlib import Path
 import shutil
-import tempfile
-import urllib.request
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location('package_fsr4vk_fetch', ROOT/'scripts/fetch_fsr4vk.py')
+spec = importlib.util.spec_from_file_location('package_fsr4vk_files', ROOT / 'scripts/fetch_fsr4vk.py')
 provider = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(provider)
 
+EXTRA = ('SOURCE.txt', 'fsr4vk-descriptor-heaps.patch')
 SOURCE_NAME = 'fsr4vk-v0.4.3-amdfix-src.zip'
-SOURCE_SIZE = 61150462
-SOURCE_SHA256 = '23a05d16ca6116760bff4cd6dbf667bf38319eb20d0107c781e9d65a9b065c90'
 
 
-def prepare_source(cache: Path) -> Path:
-    source = cache/SOURCE_NAME
-    if provider.verified(source, SOURCE_SIZE, SOURCE_SHA256):
-        return source
-    cache.mkdir(parents=True, exist_ok=True)
-    temporary = None
-    try:
-        request = urllib.request.Request(provider.SOURCE_ZIP_URL, headers={'User-Agent': 'bbport-package-fsr4vk'})
-        with urllib.request.urlopen(request, timeout=60) as response:
-            with tempfile.NamedTemporaryFile(dir=cache, suffix='.part', delete=False) as stream:
-                temporary = Path(stream.name)
-                shutil.copyfileobj(response, stream)
-        if not provider.verified(temporary, SOURCE_SIZE, SOURCE_SHA256):
-            raise ValueError('fsr4vk source archive size or SHA-256 mismatch')
-        os.replace(temporary, source)
-    finally:
-        if temporary:
-            temporary.unlink(missing_ok=True)
-    return source
-
-
-def prepare(cache: Path) -> Path:
-    # A package is only ready when the exact corresponding source is available too.
-    prepare_source(cache)
-    target = cache/'provider'
-    provider.fetch(target)
-    if not provider.files_ok(target):
-        raise ValueError('fsr4vk provider files failed verification')
-    (target/'SOURCE.txt').write_text(
-        provider.SOURCE_NOTE + '\nCorresponding source accompanies the Windows package as '
-        + SOURCE_NAME + '.\n', encoding='utf-8')
-    return target
-
-
-def stage_provider(target: Path, destination: Path) -> None:
-    # Never ship cache leftovers, interrupted downloads or locally added files.
-    names = [name for _, name, _, _ in provider.FILES] + ['SOURCE.txt']
-    names += [name for name in provider.EXTRA if (target/name).is_file()]
-    for name in names:
-        output = destination/name
+def stage_provider(built: Path, destination: Path) -> None:
+    """Copies only the pinned provider files and its notes; refuses a build that does not verify."""
+    if not provider.files_ok(built):
+        raise ValueError(f'{built} does not hold the pinned fsr4vk build: run packaging/windows/build_fsr4vk.sh')
+    for name in [name for _, name, _, _ in provider.FILES] + list(EXTRA):
+        output = destination / name
         output.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(target/name, output)
+        shutil.copyfile(built / name, output)
     if not provider.files_ok(destination):
         raise ValueError('staged fsr4vk files failed verification')
 
 
+def source_zip(tree: Path, zip_path: Path) -> None:
+    """The source the provider was built from (build_fsr4vk.sh's checkout, patch committed), as a zip."""
+    if not (tree / '.git').is_dir():
+        raise ValueError(f'{tree} is not the build checkout: run packaging/windows/build_fsr4vk.sh')
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(['git', '-C', str(tree), 'archive', '--format=zip', '--prefix=fsr4vk-v0.4.3-amdfix-src/',
+                    '-o', str(zip_path.resolve()), 'HEAD'], check=True)
+
+
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--dir', type=Path, default=ROOT/'out/fsr4vk')
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--dir', type=Path, default=ROOT / 'out/fsr4vk')
     parser.add_argument('--stage', type=Path, help='copy only provider files and notices into this package folder')
+    parser.add_argument('--source-zip', type=Path, help='write the corresponding source here')
     args = parser.parse_args(argv)
     try:
-        target = prepare(args.dir)
         if args.stage:
-            stage_provider(target, args.stage)
-    except (OSError, ValueError, provider.FetchError) as error:
+            stage_provider(args.dir, args.stage)
+        if args.source_zip:
+            source_zip(ROOT / 'out/fsr4vk-build/src', args.source_zip)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'prepare_fsr4vk: {error}\n')
-    print(f'fsr4vk {provider.RELEASE}: provider, licenses and corresponding source verified in {target.parent}')
+    print(f'fsr4vk {provider.RELEASE}: provider verified' + (f' and staged in {args.stage}' if args.stage else ''))
     return 0
 
 

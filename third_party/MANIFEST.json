@@ -45,13 +45,29 @@
    "source": "https://github.com/dvj5411/fsr4vk at 7c04e511195bf4420a060d64df84d625a37457e0 + packaging/windows/fsr4vk/fsr4vk-descriptor-heaps.patch, built by packaging/windows/build_fsr4vk.sh",
    "license": "GPL-3.0 (provider), MIT (AMD shader and model data), BSD (zstd decoder)",
    "files": {
-    "fsr4vk/amd_fidelityfx_upscaler_vk.dll": "built here; not byte-for-byte reproducible, checked by exports and imports"
+    "fsr4vk/amd_fidelityfx_upscaler_vk.dll": "c14c3120f3c11893211ebc489b4eb2ab328a5004b42c9217d652cc3b8e57b77e"
    },
-   "expected_exports": ["ffxConfigure", "ffxCreateContext", "ffxDestroyContext", "ffxDispatch", "ffxQuery"],
-   "expected_imports": ["kernel32.dll", "msvcrt.dll", "vulkan-1.dll"],
+   "expected_exports": [
+    "ffxConfigure",
+    "ffxCreateContext",
+    "ffxDestroyContext",
+    "ffxDispatch",
+    "ffxQuery"
+   ],
+   "expected_imports": [
+    "kernel32.dll",
+    "msvcrt.dll",
+    "vulkan-1.dll"
+   ],
    "signature": "unsigned (our own build)",
    "network_imports": "none",
-   "verdict": "ok: replaces the binary of 0xCydral's release"
+   "verdict": "ok: replaces the binary of 0xCydral's release",
+   "reproducible": "yes: the same hash from any folder (build_fsr4vk.sh fixes the staging path, GCC seed, time stamp and image base); MinGW-w64 GCC 13 of Ubuntu 24.04",
+   "pinned_in": [
+    "scripts/fetch_fsr4vk.py (FILES)",
+    "gpu/shim/bbport_fsr4vk_manifest.h (the engine loads only this file)"
+   ],
+   "pe_flags": "DYNAMIC_BASE, HIGH_ENTROPY_VA, NX_COMPAT"
   },
   {
    "name": "FSR 4 v07 INT8 model assets (SPIR-V passes and weights)",

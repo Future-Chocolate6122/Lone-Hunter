@@ -57,9 +57,14 @@ code from an individual, loaded into the game. What was done:
   of the distribution and Khronos' own Vulkan headers and loader export list, all pinned. Upstream's
   own checks pass (frozen inputs, AMD64 exports, asset identities).
 - Our DLL has the same five exports and the same Vulkan imports as the fork's, and imports only
-  `kernel32.dll`, `msvcrt.dll` and `vulkan-1.dll`.
-- Limitation: the build is not byte-for-byte reproducible (PE time stamp, order of the embedded
-  assets), so it is checked by its exports and imports, not by one hash.
+  `kernel32.dll`, `msvcrt.dll` and `vulkan-1.dll`. ASLR (high entropy) and NX are on.
+- The build is **reproducible**: from any folder it gives the same file (SHA-256 `c14c3120…`). The
+  script fixes what made it differ: upstream's random staging folder, GCC's random seed, the PE time
+  stamp, the image base the linker derived from the output path, and the import library's name. That
+  hash is pinned in `scripts/fetch_fsr4vk.py` and compiled into the engine
+  (`gpu/shim/bbport_fsr4vk_manifest.h`), which refuses any other `fsr4vk` DLL.
+- The package also carries the exact source it was built from (`fsr4vk-v0.4.3-amdfix-src.zip`), as the
+  GPL asks.
 
 ### FSR 4 v07 assets
 
