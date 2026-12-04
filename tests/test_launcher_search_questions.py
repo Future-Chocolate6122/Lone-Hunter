@@ -19,13 +19,9 @@ import bbport_search as search  # noqa: E402
 # A question as players wrote it, and the entries any of which must be among the first three.
 QUESTIONS = [
     ('where is clear shader cache', {'button:shader_cache'}), ('how do i clear shader cache', {'button:shader_cache'}),
-    ('how to update', {'button:updates'}), ('update launcher', {'button:updates'}),
-    ('sign in', {'button:signin_supermedo'}),
-    ('login', {'button:signin_supermedo'}), ('create account', {'button:create_account'}),
-    ('test connection', {'button:test_connection'}), ('seamless', {'online', 'online_pool'}),
-    ('co-op password', {'online', 'online_pool'}), ('fps limit 30', {'frame_cap', 'fps_mode'}),
+    ('fps limit 30', {'frame_cap', 'fps_mode'}),
     ('restore save', {'button:restore', 'button:backup'}), ('where are my saves', {'user_dir', 'page:saves'}),
-    ('reset settings', {'action:setup'}), ('expert view', {'button:expert'}), ('older version', {'button:versions'}),
+    ('reset settings', {'action:setup'}), ('expert view', {'button:expert'}),
     ('bug report', {'button:report'}), ('mouse look', {'mouse:enabled'}),
 ]
 # More of the same, and the German ones: with only some words found, a small word ("im" in "Import"), a plural in
@@ -35,15 +31,10 @@ MORE_QUESTIONS = [
     # on the German pages "Spiel" is in many hints: there the stutter entries with both words (the video memory
     # topic, "Neue Shader beim Spielen") come before the shader cache topic
     ('ruckeln im spiel', {'topic:shader_cache', 'topic:vram', 'async_pipelines'}),
-    ('wie melde ich mich an', {'button:signin_supermedo'}),
-    ('wie melde ich mich ab', {'button:signout'}), ('sign-in', {'button:signin_supermedo'}),
     ('wo sind meine spielstände', {'user_dir', 'page:saves'}),
     ('wo sind die spielstände', {'user_dir', 'page:saves'}),
     ('why is my game stuttering', {'topic:shader_cache', 'frames_ahead'}),
-    ('how do i play with friends', {'online', 'online_pool', 'page:online', 'topic:play_together'}),
-    ('wie spiele ich mit freunden', {'topic:play_together', 'party_key', 'page:online'}),
     ('how do i add mods', {'mods_enabled', 'page:mods'}), ('install mods', {'page:mods'}),
-    ('how to install', {'button:site'}),
 ]
 
 SOURCES = ('bbport_launcher_win.py', 'bbport_setup.py', 'bbport_help.py', 'bbport_fsr41_ui.py')
@@ -51,10 +42,9 @@ SOURCES = ('bbport_launcher_win.py', 'bbport_setup.py', 'bbport_help.py', 'bbpor
 PAGE_OF = {'build': 'side', 'build_play': 'play', 'build_mouse_look': 'controls',
            'build_controller_bindings': 'controls', 'readouts_section': 'graphics', 'motion_cache_check': 'graphics',
            'settings_button': 'graphics', 'appearance_check': 'language'}
-# What the pages hide at their defaults (SuperMedo Server, FSR 3.1): fsr4vk with a note, an own server's rows
-# (only when Seamless co-op starts the launcher) not at all.
-ONLY = {'button:fsr4vk': 'upscaler'}
-HIDDEN = {'online_npid', 'online_password', 'online_community', 'online_server', 'online_webapi'}
+# What the pages hide at their defaults (FSR 3.1): nothing with a note any more (the fsr4vk download is gone).
+ONLY = {}
+HIDDEN = set()
 
 
 def text(node):
@@ -142,9 +132,6 @@ class Index(search.SearchMixin):
                              title, hint, key)
             if key in ONLY:
                 self.search_settings[-1]['only'] = ('only for another choice', ONLY[key])
-        # the side bar's website button: its title is the site's address, not written out
-        self.index_entry(Widget(self.side), L.COMMUNITY_SITE.split('//')[1].strip('/'),
-                         'Install guide and FAQ on bbport.de', 'button:site')
         self.search_ready()
 
 
@@ -164,9 +151,12 @@ class QuestionTests(unittest.TestCase):
 
     def test_the_index_has_the_pages_settings(self):
         keys = {e.get('key') for e in self.index.search_entries}
-        for key in ('fullscreen', 'online_pool', 'user_dir', 'button:shader_cache', 'button:expert', 'mouse:enabled',
-                    'button:signin_supermedo', 'button:import', 'effect_motion_blur', 'action:setup', 'button:site'):
+        for key in ('fullscreen', 'user_dir', 'button:shader_cache', 'button:expert', 'mouse:enabled',
+                    'button:import', 'effect_motion_blur', 'action:setup'):
             self.assertIn(key, keys)
+        for key in ('online', 'online_pool', 'button:signin_supermedo', 'button:updates', 'button:site',
+                    'button:discord', 'button:forum', 'button:fsr4', 'button:fsr4vk'):
+            self.assertNotIn(key, keys)
         self.assertEqual(next(e for e in self.index.search_entries if e.get('key') == 'button:expert')['kind'], 'side')
 
     def test_the_players_questions(self):
@@ -177,17 +167,12 @@ class QuestionTests(unittest.TestCase):
 
     def test_what_is_meant_comes_first(self):
         """Not only among three: the small words and the generic ones do not win over what the player means."""
-        for query, key in (('absturz im spiel', 'topic:page_file'), ('rollback', 'button:versions'),
-                           ('wie melde ich mich an', 'button:signin_supermedo'), ('fehler melden', 'button:report'),
-                           ('wo sind meine spielstände', 'user_dir'), ('log-in', 'button:signin_supermedo'),
-                           ('why is my game stuttering', 'topic:shader_cache'), ('sign-out', 'button:signout')):
+        for query, key in (('absturz im spiel', 'topic:page_file'), ('fehler melden', 'button:report'),
+                           ('wo sind meine spielstände', 'user_dir'),
+                           ('why is my game stuttering', 'topic:shader_cache')):
             with self.subTest(query):
                 self.assertEqual(self.found(query, 1), [key])
         self.assertNotIn('button:add_backup', self.found('add mods', 7))  # every word in the mods' entries
-
-    def test_what_the_page_shows_comes_before_another_choice(self):
-        self.assertEqual(self.found('sign in', 1), ['button:signin_supermedo'])
-        self.assertNotIn('online_password', self.found('password', 7))  # an own server's: not offered
 
     def test_the_words_moved_to_their_pages(self):
         """Launcher customization lost the game's sound and voices to Gameplay, Advanced the shortcuts."""

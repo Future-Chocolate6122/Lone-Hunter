@@ -504,21 +504,13 @@ class HandEditedFileTests(unittest.TestCase):
             self.assertEqual(L.play_without_window(settings), 0)
         return popen.call_args.kwargs['env'], (self.folder / 'user' / 'last_run.log').read_text(encoding='utf-8')
 
-    def test_a_shortcut_start_without_an_account_plays_offline(self):
-        # Steam or Play Bloodborne.exe, online on and no SuperMedo account (a player's report, 30.10.2026): the
-        # game was signed out and said it couldn't connect. Now it starts offline and the log says why.
-        env, log = self.start_without_window(online=True, online_pool='supermedo', supermedo_npid='', supermedo_pass='')
-        self.assertFalse(env['online'])
-        self.assertIn("Online: not signed in to SuperMedo Server, so this start plays offline; sign in on the "
-                      "launcher's Online play page to play online", log)
-
-    def test_a_shortcut_start_with_an_account_stays_online(self):
-        env, log = self.start_without_window(online=True, online_pool='supermedo', supermedo_npid='hunter',
-                                             supermedo_pass='secret')
-        self.assertTrue(env['online'])
-        self.assertNotIn('not signed in', log)
-        env, log = self.start_without_window(online=False, online_pool='supermedo')
-        self.assertNotIn('not signed in', log)
+    def test_old_online_settings_start_the_game_as_usual(self):
+        """A settings.json from the original port, with online play on and an account: Lone Hunter starts the game
+        offline as always, and says nothing about online play or accounts."""
+        _env, log = self.start_without_window(online=True, online_pool='supermedo', supermedo_npid='hunter',
+                                              supermedo_pass='secret')
+        self.assertNotIn('Online', log)
+        self.assertNotIn('signed in', log)
 
 
 class OwnOutputSizeTests(unittest.TestCase):
@@ -587,8 +579,7 @@ class OwnOutputSizeTests(unittest.TestCase):
 
 
 class WrongClockTests(unittest.TestCase):
-    """A PC whose clock is wrong: its newest backup lay in the future and stopped every automatic backup, and every
-    certificate looked expired."""
+    """A PC whose clock is wrong: its newest backup lay in the future and stopped every automatic backup."""
 
     def setUp(self):
         import tempfile
@@ -616,38 +607,6 @@ class WrongClockTests(unittest.TestCase):
         self.assertTrue(made)
         self.assertIn('dated in the future', notes[0])
         self.assertIsNone(self.saves.auto_backup(self.user, ''))  # nothing played since this one
-
-    def test_a_wrong_clock_is_named_instead_of_the_certificate(self):
-        error = OSError("<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has "
-                        "expired (_ssl.c:1006)>")
-        with mock.patch.object(L, 'clock_off', return_value=3 * 86400) as asked:
-            self.assertIn("Your PC's date is wrong", L.connection_error(error, 'https://game.supermedo.com'))
-        asked.assert_called_once_with('game.supermedo.com')
-        with mock.patch.object(L, 'clock_off', return_value=30):  # the clock is right: Windows' root store, not the date
-            self.assertEqual(L.connection_error(error, 'https://api.github.com/x'), str(error))
-        with mock.patch.object(L, 'clock_off', side_effect=[None, -2 * 86400]) as asked:  # no time from that server
-            self.assertIn("Your PC's date is wrong", L.connection_error(error, 'https://api.github.com/x'))
-        self.assertEqual([c.args[0] for c in asked.call_args_list], ['api.github.com', L.TIME_HOST])
-        with mock.patch.object(L, 'clock_off') as asked:
-            self.assertEqual(L.connection_error(OSError('timed out'), 'https://api.github.com/x'), 'timed out')
-        asked.assert_not_called()
-
-    def test_the_server_time_comes_from_a_plain_http_answer(self):
-        import email.utils
-        import time
-        answer = mock.Mock()
-        answer.getresponse.return_value.getheader.return_value = email.utils.formatdate(time.time() - 7200, usegmt=True)
-        with mock.patch('http.client.HTTPConnection', return_value=answer) as connect:
-            self.assertAlmostEqual(L.clock_off('example.org'), 7200, delta=60)
-        connect.assert_called_once_with('example.org', 80, timeout=6)
-        with mock.patch('http.client.HTTPConnection', side_effect=OSError('offline')):
-            self.assertIsNone(L.clock_off('example.org'))
-
-    def test_the_messages_that_show_it(self):
-        source = (ROOT / 'launcher' / 'bbport_launcher_win.py').read_text(encoding='utf-8')
-        for call in ('connection_error(error, COMMUNITY_SERVER)', 'connection_error(failure, RELEASES_API)',
-                     'connection_error(failure, url)'):
-            self.assertIn(call, source)
 
 
 class MissingFolderTests(unittest.TestCase):

@@ -17,8 +17,6 @@ MISTAKE_KEYS = [
     'again and copy the 1.09 update over it.',
     'Saves: a save in {} could not be copied to where the game reads it: {}',
     'Saves: {} copied to where the game reads them ({}); the original stays where it was.',
-    "Your PC's date is wrong ({}), so secure connections fail. Set the date in Windows: Settings > Time & language > "
-    'Date & time, "Set time automatically".',
     'The saves folder {} is not there: its drive is not connected, or the folder was renamed or moved. Connect the '
     'drive, or choose the saves folder again.',
     'The port runs from a temporary folder ({}), as when it is started from inside a zip or rar file. That folder is '
@@ -38,8 +36,6 @@ MISTAKES = {
         'neuen, leeren Ordner und kopiere das Update 1.09 darüber.',
         'Spielstände: Ein Spielstand in {} konnte nicht dorthin kopiert werden, wo das Spiel ihn liest: {}',
         'Spielstände: {} wurde dorthin kopiert, wo das Spiel sie liest ({}); das Original bleibt, wo es war.',
-        'Das Datum deines PCs ist falsch ({}), deshalb schlagen sichere Verbindungen fehl. Stelle das Datum in Windows '
-        'ein: Einstellungen > Zeit und Sprache > Datum und Uhrzeit, „Uhrzeit automatisch festlegen“.',
         'Der Spielstand-Ordner {} ist nicht da: Sein Laufwerk ist nicht angeschlossen, oder der Ordner wurde umbenannt '
         'oder verschoben. Schließe das Laufwerk an oder wähle den Spielstand-Ordner erneut.',
         'Der Port läuft aus einem temporären Ordner ({}), wie beim Start direkt aus einer ZIP- oder RAR-Datei. Dieser '
@@ -57,8 +53,6 @@ MISTAKES = {
         'base en una carpeta nueva y vacía y copia encima la actualización 1.09.',
         'Partidas: no se pudo copiar una partida de {} adonde el juego la lee: {}',
         'Partidas: {} copiadas adonde el juego las lee ({}); el original se queda donde estaba.',
-        'La fecha de tu PC es incorrecta ({}), por eso fallan las conexiones seguras. Ajusta la fecha en Windows: '
-        'Configuración > Hora e idioma > Fecha y hora, «Establecer la hora automáticamente».',
         'La carpeta de partidas {} no está: su unidad no está conectada, o la carpeta se renombró o se movió. Conecta '
         'la unidad o vuelve a elegir la carpeta de partidas.',
         'El port se ejecuta desde una carpeta temporal ({}), como cuando se inicia desde dentro de un archivo zip o '
@@ -76,8 +70,6 @@ MISTAKES = {
         'e vazia e copie a atualização 1.09 por cima.',
         'Saves: não foi possível copiar um save de {} para onde o jogo o lê: {}',
         'Saves: {} copiados para onde o jogo os lê ({}); o original fica onde estava.',
-        'A data do seu PC está errada ({}), por isso as conexões seguras falham. Acerte a data no Windows: '
-        'Configurações > Hora e idioma > Data e hora, "Definir horário automaticamente".',
         'A pasta de saves {} não está lá: a unidade dela não está conectada, ou a pasta foi renomeada ou movida. '
         'Conecte a unidade ou escolha a pasta de saves de novo.',
         'O port está rodando de uma pasta temporária ({}), como quando é iniciado de dentro de um arquivo zip ou rar. '
@@ -95,8 +87,6 @@ MISTAKES = {
         'de base dans un nouveau dossier vide et copiez la mise à jour 1.09 par-dessus.',
         'Sauvegardes : une sauvegarde de {} n’a pas pu être copiée là où le jeu la lit : {}',
         'Sauvegardes : {} copiées là où le jeu les lit ({}) ; l’original reste où il était.',
-        'La date de votre PC est fausse ({}), les connexions sécurisées échouent donc. Réglez la date dans Windows : '
-        'Paramètres > Heure et langue > Date et heure, « Régler l’heure automatiquement ».',
         'Le dossier de sauvegardes {} n’est pas là : son lecteur n’est pas branché, ou le dossier a été renommé ou '
         'déplacé. Branchez le lecteur ou choisissez à nouveau le dossier de sauvegardes.',
         'Le port tourne depuis un dossier temporaire ({}), comme lorsqu’il est lancé depuis l’intérieur d’un fichier '
@@ -114,8 +104,6 @@ MISTAKES = {
         'una cartella nuova e vuota e copiaci sopra l’aggiornamento 1.09.',
         'Salvataggi: non è stato possibile copiare un salvataggio da {} dove il gioco lo legge: {}',
         'Salvataggi: {} copiati dove il gioco li legge ({}); l’originale resta dov’era.',
-        'La data del tuo PC è sbagliata ({}), quindi le connessioni sicure non riescono. Imposta la data in Windows: '
-        'Impostazioni > Data/ora e lingua > Data e ora, "Imposta ora automaticamente".',
         'La cartella dei salvataggi {} non c’è: la sua unità non è collegata, oppure la cartella è stata rinominata o '
         'spostata. Collega l’unità o scegli di nuovo la cartella dei salvataggi.',
         'Il port è in esecuzione da una cartella temporanea ({}), come quando viene avviato dall’interno di un file zip '
@@ -133,8 +121,6 @@ MISTAKES = {
         'pustego folderu i skopiuj na nią aktualizację 1.09.',
         'Zapisy: nie udało się skopiować zapisu z {} tam, gdzie gra go czyta: {}',
         'Zapisy: {} skopiowano tam, gdzie gra je czyta ({}); oryginał został na miejscu.',
-        'Data na twoim komputerze jest błędna ({}), dlatego bezpieczne połączenia się nie udają. Ustaw datę w Windows: '
-        'Ustawienia > Czas i język > Data i godzina, „Ustaw czas automatycznie”.',
         'Folderu zapisów {} nie ma: jego dysk nie jest podłączony albo folder zmienił nazwę lub miejsce. Podłącz dysk '
         'albo wybierz folder zapisów ponownie.',
         'Port działa z folderu tymczasowego ({}), jak przy uruchomieniu prosto z pliku zip lub rar. Ten folder jest '
@@ -151,8 +137,6 @@ MISTAKES = {
         '1.09 güncellemesini üzerine kopyalayın.',
         'Kayıtlar: {} içindeki bir kayıt oyunun okuduğu yere kopyalanamadı: {}',
         'Kayıtlar: {} oyunun okuduğu yere kopyalandı ({}); asıl kayıt yerinde kalıyor.',
-        'Bilgisayarınızın tarihi yanlış ({}), bu yüzden güvenli bağlantılar başarısız oluyor. Tarihi Windows’ta '
-        'ayarlayın: Ayarlar > Saat ve dil > Tarih ve saat, "Saati otomatik olarak ayarla".',
         '{} kayıt klasörü yok: sürücüsü bağlı değil ya da klasörün adı veya yeri değişti. Sürücüyü bağlayın ya da kayıt '
         'klasörünü yeniden seçin.',
         'Port geçici bir klasörden çalışıyor ({}); bir zip ya da rar dosyasının içinden başlatıldığında olduğu gibi. Bu '
@@ -168,8 +152,6 @@ MISTAKES = {
         'وانسخ تحديث 1.09 فوقها.',
         'ملفات الحفظ: تعذّر نسخ ملف حفظ من {} إلى حيث تقرؤه اللعبة: {}',
         'ملفات الحفظ: تم نسخ {} إلى حيث تقرؤها اللعبة ({})؛ يبقى الأصل في مكانه.',
-        'تاريخ حاسوبك غير صحيح ({})، لذلك تفشل الاتصالات الآمنة. اضبط التاريخ في Windows: الإعدادات > الوقت واللغة > '
-        'التاريخ والوقت، "ضبط الوقت تلقائيًا".',
         'مجلد الحفظ {} غير موجود: قرصه غير موصول، أو أُعيدت تسمية المجلد أو نُقل. صِل القرص، أو اختر مجلد الحفظ من جديد.',
         'المنفذ يعمل من مجلد مؤقت ({})، كما يحدث عند تشغيله من داخل ملف zip أو rar. يُحذف هذا المجلد عند إغلاق الأرشيف، '
         'ومعه ملفات حفظك.\n\nفك ضغط المنفذ إلى مجلد أولًا (مثل C:\\Games\\BBPort) وشغّل Bloodborne.exe من هناك.',
@@ -182,7 +164,6 @@ MISTAKES = {
         '游戏文件夹中缺少 {}：游戏没有完整解包。请将本体游戏重新解包到一个新的空文件夹，再把 1.09 更新复制覆盖上去。',
         '存档：无法将 {} 中的存档复制到游戏读取的位置：{}',
         '存档：已将 {} 复制到游戏读取的位置（{}）；原件保留在原处。',
-        '你的电脑日期不正确（{}），因此安全连接失败。请在 Windows 中设置日期：设置 > 时间和语言 > 日期和时间，“自动设置时间”。',
         '存档文件夹 {} 不在：它所在的驱动器未连接，或文件夹已被重命名或移动。请连接该驱动器，或重新选择存档文件夹。',
         '移植版正在从临时文件夹运行（{}），就像直接从 zip 或 rar 压缩包中启动一样。压缩包关闭时该文件夹会被删除，你的存档也会随之'
         '消失。\n\n请先将移植版解压到一个文件夹（例如 C:\\Games\\BBPort），再从那里启动 Bloodborne.exe。',
@@ -197,8 +178,6 @@ MISTAKES = {
         'その上に 1.09 アップデートをコピーしてください。',
         'セーブデータ：{} のセーブデータをゲームが読む場所にコピーできませんでした：{}',
         'セーブデータ：{} をゲームが読む場所にコピーしました（{}）。元のデータはそのまま残ります。',
-        'PC の日付が正しくありません（{}）。そのため安全な接続に失敗します。Windows で日付を設定してください：設定 > 時刻と'
-        '言語 > 日付と時刻、「時刻を自動的に設定する」。',
         'セーブフォルダー {} が見つかりません：ドライブが接続されていないか、フォルダーの名前や場所が変わりました。ドライブを'
         '接続するか、セーブフォルダーを選び直してください。',
         '移植版は一時フォルダー（{}）から実行されています。zip や rar ファイルの中から直接起動したときと同じです。このフォルダーは'
@@ -214,8 +193,6 @@ MISTAKES = {
         '1.09 업데이트를 복사하세요.',
         '세이브: {}의 세이브를 게임이 읽는 곳으로 복사하지 못했습니다: {}',
         '세이브: {}을(를) 게임이 읽는 곳으로 복사했습니다({}). 원본은 그대로 남아 있습니다.',
-        'PC의 날짜가 잘못되었습니다({}). 그래서 보안 연결이 실패합니다. Windows에서 날짜를 설정하세요: 설정 > 시간 및 언어 > '
-        '날짜 및 시간, "자동으로 시간 설정".',
         '세이브 폴더 {}이(가) 없습니다: 드라이브가 연결되어 있지 않거나 폴더 이름이 바뀌었거나 옮겨졌습니다. 드라이브를 '
         '연결하거나 세이브 폴더를 다시 선택하세요.',
         '포트가 임시 폴더({})에서 실행되고 있습니다. zip 또는 rar 파일 안에서 바로 실행했을 때처럼요. 이 폴더는 압축 파일을 '

@@ -16,21 +16,14 @@ IMPORTANT = {
     'clear_cache': 'button:shader_cache',
     'save_report': 'button:report',
     'open_respec': 'button:respec',
-    'choose_version': 'button:versions',
-    'download_fsr4': 'button:fsr4',
-    'download_fsr411': 'button:fsr4vk',
     'shortcut': 'button:shortcut',
     'add_to_steam': 'button:steam',
     'backup_now': 'button:backup',
     'open_bug_benchmark': 'button:benchmark',
     'check_game_files': 'button:game_files',
-    'check_update_now': 'button:updates',
-    'sign_in_discord': 'button:signin_supermedo',  # the Online page's own functions, not methods
-    'create_account': 'button:create_account',
     'import_save': 'button:import',
     'restore_backup': 'button:restore',
     'toggle_mode': 'button:expert',
-    'open_forum': 'button:forum',
     'import_trophies': 'button:trophies',
 }
 
@@ -84,13 +77,14 @@ class FindableTests(unittest.TestCase):
         self.assertEqual(sorted(key for key, count in keys.items() if key.startswith('button:') and count > 1), [])
 
     def test_the_upkeep_is_on_help(self):
-        """Clear the shader cache, Check for updates and Other versions were on Advanced alone (the expert view):
-        Help has them too, and the search leads there, a page of both views."""
+        """Clear the shader cache was on Advanced alone (the expert view): Help has it too, and the search leads
+        there, a page of both views. Lone Hunter has no updates or other versions to offer."""
         help_page = (ROOT / 'launcher' / 'bbport_help.py').read_text(encoding='utf-8')
         build = help_page[help_page.index('    def build_help('):help_page.index('    def topic_card(')]
-        for key in ('button:shader_cache', 'button:updates', 'button:versions'):
+        self.assertIn("key='button:shader_cache'", build)
+        for key in ('button:updates', 'button:versions', 'button:forum', 'button:discord'):
             with self.subTest(key=key):
-                self.assertIn(f"key='{key}'", build)
+                self.assertNotIn(f"key='{key}'", build)
         self.assertEqual(build.count("_('Repeat the setup')"), 1)  # the link; the card had it a second time
 
 

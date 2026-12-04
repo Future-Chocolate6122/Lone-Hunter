@@ -242,10 +242,10 @@ class SearchTests(unittest.TestCase):
 
     def test_the_exact_word_beats_a_near_form(self):
         fake = Fake()
-        fake.search_entries.append({'kind': 'setting', 'page': 'advanced', 'title': 'Check for updates', 'hint': '',
-                                    'key': 'button:updates',
-                                    'haystack': ('check for updates', '', search.fold(search.WORDS['button:updates']))})
-        self.assertEqual(fake.search('updates')[0]['key'], 'button:updates')
+        fake.search_entries.append({'kind': 'setting', 'page': 'language', 'title': 'Add to Steam', 'hint': '',
+                                    'key': 'button:steam',
+                                    'haystack': ('add to steam', '', search.fold(search.WORDS['button:steam']))})
+        self.assertEqual(fake.search('steam')[0]['key'], 'button:steam')
 
     def test_hidden_widgets_are_left_out(self):
         page = Widget('pack')
@@ -254,7 +254,7 @@ class SearchTests(unittest.TestCase):
         self.assertTrue(search.shown(None, page))
 
     def test_players_find_buttons_and_the_setup(self):
-        for word in ('verknupfung', 'steam', 'bericht', 'updates'):
+        for word in ('verknupfung', 'steam', 'bericht'):
             self.assertTrue(any(word in search.fold(words) for key, words in search.WORDS.items()
                                 if key.startswith('button:')), word)
         self.assertIn('einrichtung', search.WORDS['action:setup'])

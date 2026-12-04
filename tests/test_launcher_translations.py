@@ -102,45 +102,21 @@ class TranslationTests(unittest.TestCase):
                 with self.subTest(language=language, text=text[:30]):
                     self.assertTrue(bbport_lang.table(language).get(text))
 
-    def test_the_certificate_texts_are_translated_everywhere(self):
-        """bbport_tls.explain's two texts, as the player reads them (Russian is beside the English)."""
-        import bbport_lang_tls
-        import bbport_tls
-        from datetime import datetime, timezone
-        from unittest import mock
-        self.assertEqual(set(bbport_lang_tls.TEXTS) - {'en'}, set(LANGUAGES) - {'ru'})
-        now = datetime(2026, 10, 22, 12, tzinfo=timezone.utc)
-        clock = bbport_tls.Facts(datetime(2027, 1, 1, tzinfo=timezone.utc), datetime(2027, 4, 1, tzinfo=timezone.utc),
-                                 "Let's Encrypt (YE2)")
-        issuer = bbport_tls.Facts(datetime(2026, 1, 1, tzinfo=timezone.utc), datetime(2027, 1, 1, tzinfo=timezone.utc),
-                                  'Test Antivirus Web Shield Root')
-        english = {}
-        for language in ['en'] + LANGUAGES:
-            for name, facts in (('clock', clock), ('issuer', issuer)):
-                with self.subTest(language=language, text=name), mock.patch.object(L, 'LANG', language), \
-                        mock.patch.object(bbport_tls, 'certificate_facts', return_value=facts),                         mock.patch.dict(bbport_tls.EXPECTED_ISSUERS, {'game.supermedo.com': "Let's Encrypt"}):
-                    text = bbport_tls.explain([b'leaf'], 'game.supermedo.com', now=now)
-                    if language == 'en':
-                        english[name] = text
-                    else:
-                        self.assertNotEqual(text, english[name])
-                    self.assertIn(now.astimezone().strftime('%Y-%m-%d') if name == 'clock' else
-                                  'Test Antivirus Web Shield Root', text)
-
 
 if __name__ == '__main__':
     unittest.main()
 
 
 class PiracyNoticeTests(unittest.TestCase):
-    def test_every_language_names_rule_2_and_the_ban(self):
+    def test_every_language_says_no_game_files_are_given_out(self):
+        """The notice names no community rule any more (Lone Hunter has no community channels): it says that
+        no game files are given out, and every language has it."""
         source = (ROOT / 'launcher' / 'bbport_setup.py').read_text(encoding='utf-8')
         start = source.index('tk.Label(words, text=_("The port does not come with the game')
-        end = source.index(')', source.index('can get you banned', start))
+        end = source.index(')', source.index('a game you own', start))
         text = ''.join(a or b for a, b in re.findall(r"'([^']*)'|\"([^\"]*)\"", source[start:end]))
         self.assertIn("can't give out game files", text)
-        self.assertIn('rule 2', text)
+        self.assertNotIn('Discord', text)
         for language in LANGUAGES:
             with self.subTest(language=language):
-                self.assertTrue(re.search(r'2', bbport_lang.table(language).get(text, '')), language)
-
+                self.assertTrue(bbport_lang.table(language).get(text), language)

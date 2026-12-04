@@ -41,7 +41,7 @@ class DetectionTests(unittest.TestCase):
     def test_missing_vulkan_package_names_file_instead_of_blaming_gpu(self):
         for caps in (None, READY):
             status = self.status('vk', caps)
-            self.assertEqual(status['reason'], 'download')
+            self.assertEqual(status['reason'], 'files')
             self.assertIn(support.DLL['vk'], support.message(status, str))
             self.assertNotIn('GPU', support.message(status, str))
 
@@ -63,14 +63,14 @@ class DetectionTests(unittest.TestCase):
         self.assertEqual(status['reason'], 'hardware')
         self.assertIn('VK_EXT_descriptor_buffer', support.message(status, str))
         dll.write_bytes(b'corrupt')
-        self.assertEqual(self.status('vk', caps)['files_problem']['reason'], 'download')
+        self.assertEqual(self.status('vk', caps)['files_problem']['reason'], 'files')
 
     def test_vulkan_directory_override_and_disable(self):
         dll = self.install('vk')
         folder = self.root / 'persistent'
         folder.mkdir()
         dll.replace(folder / dll.name)
-        self.assertEqual(self.status('vk')['reason'], 'download')
+        self.assertEqual(self.status('vk')['reason'], 'files')
         self.assertTrue(self.status('vk', env={'BB_FSR4VK_DIR': str(folder)})['supported'])
         self.assertEqual(self.status('vk', env={'BB_FSR4VK_DIR': str(folder), 'BB_FSR4VK': '0'})['reason'], 'disabled')
 
@@ -148,7 +148,7 @@ class DetectionTests(unittest.TestCase):
         for method in ('collect', 'show', 'refresh_status', 'refresh_fsr411'):
             setattr(ui, method, unittest.mock.Mock())
         ui.messagebox = types.SimpleNamespace(showwarning=unittest.mock.Mock())
-        status = dict(supported=False, reason='download', detail=support.DLL['vk'])
+        status = dict(supported=False, reason='files', detail=support.DLL['vk'])
         ui.fsr41_status = lambda method: status
         with patch.object(launcher.bbport_fsr41, 'query', return_value=READY),              patch.object(launcher, 'game_underway', return_value=False),              patch.object(launcher.subprocess, 'Popen') as popen:
             ui.play()

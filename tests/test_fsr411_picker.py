@@ -35,7 +35,7 @@ class PickerFixture:
         real_fetch = launcher.fetch_fsr4vk
         self.fetch = types.SimpleNamespace(FILES=[('', 'test.dll', len(self.payload),
             hashlib.sha256(self.payload).hexdigest())], verified=real_fetch.verified,
-            files_ok=real_fetch.files_ok, FetchError=real_fetch.FetchError, fetch=Mock())
+            files_ok=real_fetch.files_ok)
         self.patches = [patch.object(launcher, 'PORT_DIR', self.folder),
             patch.object(launcher, 'DATA_DIR', self.folder), patch.object(launcher, 'fetch_fsr4vk', self.fetch),
             patch.object(real_fetch, 'FILES', self.fetch.FILES),
@@ -50,7 +50,7 @@ class PickerFixture:
         ui.ini.update(upscaler='fsr411', fsr411_backend='vk')
         ui.fsr411_support = copy.deepcopy(READY)
         ui.fsr411_refreshers, ui.fsr411_upscaler_refreshers = [], []
-        ui.process, ui.fsr411_downloading = None, False
+        ui.process = None
         ui.index_entry = Mock()
         ui.messagebox = types.SimpleNamespace(askyesno=Mock(return_value=False), showerror=Mock())
         self.parent = ttk.Frame(self.root)
@@ -147,7 +147,7 @@ class PickerTests(PickerFixture, unittest.TestCase):
         finally:launcher.LANG=previous
 
     def test_play_enabled_only_with_valid_selected_method(self):
-        self.ui.process,self.ui.fsr411_downloading,self.ui.gpu_text=None,False,'GPU'
+        self.ui.process,self.ui.gpu_text=None,'GPU'
         self.ui.check_line,self.ui.test_running=Mock(),Mock(return_value=False)
         self.ui.play_button=self.ui.ttk.Button(self.parent);self.ui.status=self.ui.tk.Label(self.parent)
         with patch.object(launcher,'game_info',return_value=('fixture',launcher.PATCH_VERSION)),patch.object(launcher,'fsr4_missing',return_value=[]):
@@ -156,88 +156,9 @@ class PickerTests(PickerFixture, unittest.TestCase):
             self.ui.refresh_status();self.assertFalse(self.ui.play_button.instate(['disabled']))
 
 
-class DownloadTests(PickerFixture, unittest.TestCase):
-    def make_download(self, outcome='success'):
-        ui = self.ui
-        ui.ui_calls = queue.Queue()
-        ui.play_button = ui.ttk.Button(self.parent)
-        ui.fsr411_label, ui.fsr411_native_label = ui.ttk.Label(self.parent), ui.ttk.Label(self.parent)
-        ui.fsr411_button = ui.ttk.Button(self.parent)
-        ui.fsr411_progress = ui.ttk.Progressbar(self.parent)
-        ui.refresh_status = Mock()
-        ui.messagebox.askyesno.return_value = True
-        self.workers = []
-        def thread(target, **kwargs):
-            return types.SimpleNamespace(start=lambda: self.workers.append(target))
-        p = patch.object(launcher.threading, 'Thread', side_effect=thread)
-        p.start(); self.addCleanup(p.stop)
-        def fetch(folder, progress):
-            if outcome == 'error':
-                raise self.fetch.FetchError('private download error')
-            path = Path(folder)/'test.dll'
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(self.payload if outcome == 'success' else b'corrupt result')
-            progress(len(self.payload), len(self.payload))
-        self.fetch.fetch.side_effect = fetch
-        ui.var('fsr411_backend','ini').set('dx12')
-        ui.download_fsr411()
-
-    def finish_download(self):
-        self.workers.pop()()
-        self.assertEqual(self.ui.vars['fsr411_backend'].get(), 'dx12')
-        while not self.ui.ui_calls.empty():
-            self.ui.ui_calls.get_nowait()()
-
-    def test_repair_uses_shared_download_and_enables_route_after_verification(self):
-        self.make_download()
-        self.assertTrue(self.ui.fsr411_downloading)
-        self.assertEqual(self.ui.vars['fsr411_backend'].get(), 'dx12')
-        self.assertFalse(self.pick.button.instate(['disabled']))
-        self.fetch.fetch.assert_not_called()
-        self.finish_download()
-        self.fetch.fetch.assert_called_once()
-        self.assertEqual(self.ui.vars['fsr411_backend'].get(), 'dx12')
-        self.assertTrue(self.ui.fsr411_status('vk')['supported'])
-        self.assertFalse(self.ui.fsr411_downloading)
-        self.ui.messagebox.showerror.assert_not_called()
-
-    def test_download_failure_retains_previous_method(self):
-        self.make_download('error')
-        self.finish_download()
-        self.assertEqual(self.ui.vars['fsr411_backend'].get(), 'dx12')
-        self.assertFalse(self.ui.fsr411_downloading)
-        self.ui.messagebox.showerror.assert_called_once()
-
-    def test_unverified_download_retains_previous_method(self):
-        self.make_download('invalid')
-        self.finish_download()
-        self.assertEqual(self.ui.vars['fsr411_backend'].get(), 'dx12')
-        self.ui.messagebox.showerror.assert_called_once()
-
-    def test_capability_failure_during_download_does_not_activate_vulkan(self):
-        self.make_download()
-        self.ui.fsr411_support['vk'] = dict(supported=False, reason='hardware', detail='feature')
-        self.finish_download()
-        self.assertEqual(self.ui.vars['fsr411_backend'].get(), 'dx12')
-
-    def test_upscaler_change_during_download_does_not_override_preference(self):
-        self.make_download()
-        self.ui.vars['upscaler'].set('fsr3')
-        self.finish_download()
-        self.assertEqual(self.ui.vars['fsr411_backend'].get(), 'dx12')
-
-    def test_graphics_button_download_keeps_selected_method(self):
-        self.make_download()
-        self.finish_download()
-        self.ui.var('fsr411_backend','ini').set('dx12')
-        self.ui.download_fsr411()
-        self.finish_download()
-        self.assertEqual(self.ui.vars['fsr411_backend'].get(), 'dx12')
-
-
 class ShortcutTests(unittest.TestCase):
     def test_invalid_saved_method_returns_to_launcher_without_popup_or_game(self):
-        status = dict(supported=False, reason='download', detail='test.dll')
+        status = dict(supported=False, reason='files', detail='test.dll')
         with patch.object(launcher, 'attach_stdio'), patch.object(launcher, 'load_ini',
                 return_value=({'upscaler':'fsr411', 'fsr411_backend':'vk'}, [])), \
              patch.object(launcher.bbport_fsr41, 'query', return_value=READY), \

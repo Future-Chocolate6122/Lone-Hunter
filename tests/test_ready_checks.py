@@ -244,12 +244,11 @@ class GameFolderTests(Folder):
                 'first_online': None}
         with mock.patch.object(help_, 'eboot_state', return_value=('clean', 93_825_704)), \
                 mock.patch.object(help_, 'scan_game', return_value=scan), \
-                mock.patch.object(help_, 'synced_game', return_value=True), \
-                mock.patch.object(help_, 'firewall_blocks', return_value=True):
+                mock.patch.object(help_, 'synced_game', return_value=True):
             checks, _eboot = help_.run_checks(str(game), '', str(self.root / 'port'), '1920x1080')
             topics = [topic for _state, topic, _text in checks]
             self.assertIn('game_location', topics)
-            self.assertIn('firewall', topics)
+            self.assertNotIn('firewall', topics)  # Lone Hunter has no network to be blocked
             scan.update(online_only=3, first_online='dvdroot_ps4\\map\\m29.msb')
             checks, _eboot = help_.run_checks(str(game), '', str(self.root / 'port'), '1920x1080')
         line = [text for state, topic, text in checks if topic == 'game_location']
@@ -294,44 +293,20 @@ class RuntimeTests(Folder):
         # The DirectX 12 files' imports (fetched for the package); the port's own programs use Windows' C runtime.
         names = {name.lower() for name in help_.VC_RUNTIME}
         self.assertEqual(names, {'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll'})
-        self.assertTrue(help_.VC_REDIST.startswith('https://aka.ms/'))
-
-
-class FirewallTests(unittest.TestCase):
-    PROGRAM = r'C:\Games\BBPort\bin\bb-probe.exe'
-
-    def rule(self, **fields):
-        values = {'Action': 'Block', 'Active': 'TRUE', 'Dir': 'In', 'Protocol': '17', 'Profile': 'Public',
-                  'App': self.PROGRAM, 'Name': 'bb-probe.exe', **fields}
-        return 'v2.10|' + '|'.join(f'{key}={value}' for key, value in values.items()) + '|'
-
-    def test_cancel_at_windows_question(self):
-        self.assertTrue(help_.firewall_blocks(self.PROGRAM, [self.rule()]))
-        self.assertTrue(help_.firewall_blocks(self.PROGRAM.lower(), [self.rule()]))  # Windows' paths: any case
-
-    def test_what_does_not_block_it(self):
-        for fields in ({'Action': 'Allow'}, {'Active': 'FALSE'}, {'Dir': 'Out'},
-                       {'App': r'C:\Games\Other\bin\bb-probe.exe'}):
-            with self.subTest(**fields):
-                self.assertFalse(help_.firewall_blocks(self.PROGRAM, [self.rule(**fields)]))
-        self.assertFalse(help_.firewall_blocks(self.PROGRAM, []))
-
-    @unittest.skipUnless(sys.platform == 'win32', "Windows' firewall rules")
-    def test_this_pcs_rules_can_be_read(self):
-        self.assertIsInstance(help_.firewall_blocks(Path(os.environ.get('TEMP', '.')) / 'no-such.exe'), bool)
+        self.assertFalse(hasattr(help_, 'VC_REDIST'))  # named in Help, never downloaded or linked
 
 
 class TopicTests(unittest.TestCase):
     def test_each_new_topic_has_its_button(self):
-        for topic, method in (('vc_runtime', 'open_vc_redist'), ('game_location', 'choose_game_page'),
-                              ('game_files', 'check_game_files'), ('firewall', 'open_firewall_settings')):
+        for topic, method in (('package_files', 'open_port_folder'), ('game_location', 'choose_game_page'),
+                              ('game_files', 'check_game_files')):
             with self.subTest(topic=topic):
                 self.assertIn(topic, help_.TOPIC_ORDER)
                 self.assertEqual(help_.TOPIC_ACTIONS[topic][0][1], method)
 
     def test_the_play_page_has_their_lines(self):
         source = (ROOT / 'launcher' / 'bbport_launcher_win.py').read_text(encoding='utf-8')
-        for key in ('files', 'runtime', 'firewall'):
+        for key in ('files', 'runtime'):
             with self.subTest(key=key):
                 self.assertIn(f"self.check_line('{key}',", source)
                 self.assertIn(f"'{key}'", source[source.index("for key in ('news', 'system', 'gpu'"):][:200])

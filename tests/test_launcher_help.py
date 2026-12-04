@@ -328,15 +328,14 @@ class FileTests(unittest.TestCase):
         self.assertEqual(clean['fps_mode'], 'uncap')
 
     def test_report_hides_every_account_secret_of_the_launcher(self):
-        """supermedo_pass and party_key went into the report zip in clear text (2026-11-02): every account key the
-        launcher keeps (OWN_ONLINE_KEYS, the shadNet boxes) is hidden, and secret variables in extra_env too."""
-        import bbport_launcher_win as L
-        settings = {key: 'value-123' for key in L.OWN_ONLINE_KEYS + ('online_npid', 'online_password')}
+        """supermedo_pass and party_key went into the report zip in clear text (2026-11-02). Lone Hunter never writes
+        them, but a settings.json from the original port may still hold them: every account key is hidden, and
+        secret variables in extra_env too."""
+        keys = ('supermedo_npid', 'supermedo_pass', 'party_key', 'online_npid', 'online_password')
+        settings = {key: 'value-123' for key in keys}
         settings['extra_env'] = 'BB_SHADNET_PASSWORD=hunter2 BB_FRAME_STATS=1 BB_PARTY_TOKEN="abc def"'
         clean = help_.private_free(settings)
-        for key in L.OWN_ONLINE_KEYS + ('online_npid', 'online_password'):
-            if key == 'online_pool':
-                continue  # which server, no secret
+        for key in keys:
             with self.subTest(key=key):
                 self.assertEqual(clean[key], '(hidden)')
         self.assertNotIn('hunter2', clean['extra_env'])

@@ -35,8 +35,8 @@ CONFIG_FILE = CONFIG_DIR / 'settings.json'
 PATCH_VERSION = '01.09'
 MAX_LOG_LINES = 6000
 NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
-# This build.
-VERSION = '1.9.8.6'
+# This build: Lone Hunter 1.0.0 (based on bbport 1.9.8.6). package.sh reads the next line.
+VERSION = '1.0.0'
 VERSION_TEXT = VERSION
 
 
@@ -224,6 +224,7 @@ import bbport_lang_audit4  # noqa: E402,F401 (the search: the side bar's buttons
 import bbport_lang_audit5  # noqa: E402,F401 (Help's new order: asking for help above the problems)
 import bbport_lang_audit8  # noqa: E402,F401 (sharpening with FSR 4, achievements from another installation)
 import bbport_lang_news  # noqa: E402,F401 (the What's new window)
+import bbport_lang_lonehunter  # noqa: E402,F401 (Lone Hunter's own texts: the offline version)
 import bbport_lang_readouts  # noqa: E402,F401 (the FPS counter's lines)
 import bbport_lang_ko  # noqa: E402,F401 (Korean over the other tables)
 # Last of the texts: this and bbport_lang_ko build bbport_lang's tables (table()) to add their own, so a module

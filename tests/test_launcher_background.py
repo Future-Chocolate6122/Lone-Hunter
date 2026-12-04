@@ -82,7 +82,7 @@ def hidden_root(test):
     def settle():
         for thread in set(threading.enumerate()) - before:
             thread.join(10)
-        for name in [name for name in vars(test) if not name.startswith('_')]:
+        for name in [name for name in vars(test) if not name.startswith(('_', 'test'))]:  # pytest's own: test_*
             delattr(test, name)  # the page, the guide, the launcher: unittest keeps the test until the run ends
         gc.collect()
     test.addCleanup(settle)
@@ -110,178 +110,23 @@ def button(parent, text, index=0):
 
 class ErrorTextTests(unittest.TestCase):
     def test_never_empty_and_named_where_the_text_says_little(self):
-        self.assertEqual(L.error_text(http.client.BadStatusLine('')), 'BadStatusLine')
-        self.assertEqual(L.error_text(http.client.BadStatusLine('HTTP/1.1 garbage')), 'BadStatusLine: HTTP/1.1 garbage')
-        self.assertEqual(L.error_text(http.client.IncompleteRead(b'')), 'IncompleteRead(0 bytes read)')
         self.assertEqual(L.error_text(KeyError('tag_name')), "KeyError: 'tag_name'")
         self.assertEqual(L.error_text(OSError('timed out')), 'timed out')
         self.assertEqual(L.error_text(RuntimeError()), 'RuntimeError')
 
     def test_a_text_that_says_what_happened_stays_as_it_is(self):
-        """"Download failed: FetchError: download failed: HTTP 404" and "Update failed: BadZipFile: …" read worse."""
+        """"BadZipFile: …" in front of the text read worse."""
         import struct
         import subprocess
         import zipfile
-        failures = [L.fetch_fsr4vk.FetchError('download failed: HTTP 404 from https://example.net/fsr4vk.zip'),
-                    zipfile.BadZipFile('File is not a zip file'), struct.error('unpack requires a buffer of 4 bytes'),
-                    subprocess.TimeoutExpired(['powershell'], 300), RuntimeError('probe'),
-                    http.client.RemoteDisconnected('Remote end closed connection without response')]
+        failures = [zipfile.BadZipFile('File is not a zip file'), struct.error('unpack requires a buffer of 4 bytes'),
+                    subprocess.TimeoutExpired(['powershell'], 300), RuntimeError('probe')]
         for failure in failures:
             self.assertEqual(L.error_text(failure), str(failure))
 
     def test_the_kind_where_asked_for(self):
         self.assertEqual(L.error_text(RuntimeError('probe'), kind=True), 'RuntimeError: probe')
         self.assertEqual(L.error_text(RuntimeError(), kind=True), 'RuntimeError')
-
-    def test_connection_error_uses_it(self):
-        self.assertEqual(L.connection_error(http.client.BadStatusLine(''), L.RELEASES_API), 'BadStatusLine')
-
-
-class ServerCheckTests(unittest.TestCase):
-    """The Online page's "Test connection": every address gets its line, also after a broken reply."""
-
-    def setUp(self):
-        patcher = mock.patch.object(L, 'LANG', 'en')
-        patcher.start()
-        self.addCleanup(patcher.stop)
-
-    def test_a_broken_reply_is_an_answer(self):
-        with mock.patch.object(L.bbport_tls, 'urlopen', side_effect=broken_reply), \
-                mock.patch('socket.create_connection', side_effect=http.client.LineTooLong('header line')):
-            text = L.server_check('np.example.net:31313', 'http://np.example.net:31315', 'https://game.example.net')
-        lines = text.splitlines()
-        self.assertEqual(len(lines), 3)
-        self.assertIn('Game server https://game.example.net: not reachable (BadStatusLine)', lines)
-        self.assertTrue(all('not reachable' in line for line in lines), lines)
-
-
-class UpdateCheckTests(unittest.TestCase):
-    def setUp(self):
-        patcher = mock.patch.object(L, 'LANG', 'en')
-        patcher.start()
-        self.addCleanup(patcher.stop)
-
-    def test_the_button_always_answers(self):
-        app = bare_launcher()
-        with mock.patch.object(L.bbport_tls, 'urlopen', side_effect=broken_reply):
-            L.Launcher.check_update(app, manual=True)
-        run_ui_calls(app, wait=0)
-        title, text = app.messagebox.showerror.call_args.args
-        self.assertEqual(text, 'Could not check for updates: BadStatusLine')
-
-    def test_the_check_at_start_stays_quiet(self):
-        app = bare_launcher()
-        with mock.patch.object(L.bbport_tls, 'urlopen', side_effect=broken_reply):
-            L.Launcher.check_update(app)
-        self.assertTrue(app.ui_calls.empty())
-
-    def test_a_beta_still_asks_for_the_next_beta(self):
-        with mock.patch.object(L, 'BETA', 3), mock.patch.object(L, 'latest_release', side_effect=broken_reply), \
-                mock.patch.object(L, 'newer_beta', return_value=('1.9.6 beta 4', 'zip', 'page')):
-            self.assertEqual(L.update_to_offer(), ('1.9.6 beta 4', 'zip', 'page'))
-        with mock.patch.object(L, 'BETA', 3), mock.patch.object(L, 'latest_release', side_effect=broken_reply), \
-                mock.patch.object(L, 'newer_beta', side_effect=OSError('offline')):
-            with self.assertRaises(http.client.BadStatusLine):  # the first error is the one shown
-                L.update_to_offer()
-
-
-class DownloadTests(unittest.TestCase):
-    def setUp(self):
-        patcher = mock.patch.object(L, 'LANG', 'en')
-        patcher.start()
-        self.addCleanup(patcher.stop)
-        self.folder = tempfile.TemporaryDirectory()
-        self.addCleanup(self.folder.cleanup)
-
-    def test_the_fsr4_button_comes_back(self):
-        app = bare_launcher(fsr4_button=mock.Mock(), refresh_fsr4=mock.Mock(), refresh_status=mock.Mock())
-        with mock.patch.object(L, 'PORT_DIR', Path(self.folder.name)), \
-                mock.patch.object(L, 'fsr4_missing', return_value=['fsr4_a.spv']), \
-                mock.patch.object(L.bbport_tls, 'urlopen', side_effect=http.client.IncompleteRead(b'')):
-            app.download_fsr4()
-            self.assertTrue(app.downloading)
-            run_ui_calls(app)
-        self.assertFalse(app.downloading)
-        self.assertIn('IncompleteRead', app.messagebox.showerror.call_args.args[1])
-
-    def test_play_comes_back_after_a_broken_fsr4vk_download(self):
-        app = bare_launcher(process=None, fsr411_downloading=False, play_button=mock.Mock(),
-                            refresh_fsr411=mock.Mock(), refresh_status=mock.Mock(), fsr411_progress=mock.Mock(),
-                            fsr411_folder=lambda: Path(self.folder.name))
-        with mock.patch.object(L.fetch_fsr4vk, 'fetch', side_effect=http.client.IncompleteRead(b'')):
-            app.download_fsr411()
-            self.assertTrue(app.fsr411_downloading)
-            run_ui_calls(app)
-        self.assertFalse(app.fsr411_downloading)  # refresh_fsr411 enables Play again from it
-        self.assertIn('IncompleteRead', app.messagebox.showerror.call_args.args[1])
-
-    def test_the_fsr4vk_answer_reads_as_before(self):
-        """Its own error, translated: never with "FetchError: " in front of it."""
-        app = bare_launcher(process=None, fsr411_downloading=False, play_button=mock.Mock(),
-                            refresh_fsr411=mock.Mock(), refresh_status=mock.Mock(), fsr411_progress=mock.Mock(),
-                            fsr411_folder=lambda: Path(self.folder.name))
-        with mock.patch.object(L.fetch_fsr4vk, 'fetch'), \
-                mock.patch.object(L.fetch_fsr4vk, 'files_ok', return_value=False):
-            app.download_fsr411()
-            run_ui_calls(app)
-        self.assertEqual(app.messagebox.showerror.call_args.args[1],
-                         'Download failed: Vulkan (fsr4vk): files missing or need updating.')
-
-
-class InstallVersionTests(unittest.TestCase):
-    """Advanced > Other versions and the update offer: a download that breaks gives the buttons back."""
-
-    def setUp(self):
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        for patcher in (mock.patch.object(L, 'LANG', 'en'), mock.patch.object(L, 'FROZEN', True),
-                        mock.patch.object(L, 'UPDATE_DIR', Path(folder.name) / 'update')):
-            patcher.start()
-            self.addCleanup(patcher.stop)
-        self.app = bare_launcher(game_running=lambda: False, test_running=lambda: False, root=FakeRoot(),
-                                 updating=False, installing=False, update_buttons=mock.Mock())
-        self.app.messagebox.askyesno.return_value = True
-        self.progress, self.failed = mock.Mock(), mock.Mock()
-
-    def install(self, count=1, **urlopen):
-        with mock.patch.object(L.bbport_tls, 'urlopen', **urlopen):
-            self.assertTrue(self.app.install_version('99.0.0', 'https://example.net/BBPort.zip', 'page',
-                                                     self.progress, self.failed))
-            run_ui_calls(self.app, count=count)
-        self.failed.assert_called_once_with()
-        self.assertFalse(self.app.root.destroyed)
-        return self.app.messagebox.showerror.call_args.args[1]
-
-    def test_a_broken_download(self):
-        self.assertEqual(self.install(side_effect=http.client.IncompleteRead(b'')),
-                         'Update failed: IncompleteRead(0 bytes read)')
-
-    def test_a_download_that_is_no_zip(self):
-        class Reply(io.BytesIO):
-            headers = {'Content-Length': '9'}
-        # Its progress (100 %), "Checking the download…", then the answer.
-        self.assertEqual(self.install(3, return_value=Reply(b'not a zip')),
-                         'Update failed: the download is damaged (File is not a zip file). Try again.')
-        self.progress.assert_called()
-
-
-class OtherVersionsTests(unittest.TestCase):
-    def test_the_list_always_answers(self):
-        """"Loading the list of versions…" stayed for good after a broken reply."""
-        import tkinter
-        from tkinter import ttk
-        root = hidden_root(self)
-
-        def toplevel(master):
-            window = tkinter.Toplevel(master)
-            window.withdraw()  # never on the screen
-            return window
-        app = bare_launcher(root=root, tk=types.SimpleNamespace(Toplevel=toplevel), ttk=ttk, dpi=1, version_window=None)
-        with mock.patch.object(L, 'LANG', 'en'), \
-                mock.patch.object(L, 'installable_releases', side_effect=http.client.BadStatusLine('')):
-            app.choose_version()
-            run_ui_calls(app)
-        self.assertIn('Could not load the list of versions: BadStatusLine', texts(app.version_window))
 
 
 class HardwareCheckTests(unittest.TestCase):
@@ -566,90 +411,36 @@ class SteamTests(unittest.TestCase):
 
 
 class SetupGuideTests(unittest.TestCase):
-    """The guide's sign-ins (its online step) answer after the guide closed or moved to another step: its widgets
-    are gone then."""
+    """The guide's fourth step: the saves, and a card that says Lone Hunter stays offline (no online controls)."""
 
     def setUp(self):
         import bbport_setup
         import tkinter
         from tkinter import ttk
         root = hidden_root(self)
-        for patcher in (mock.patch.object(L, 'LANG', 'en'), mock.patch('webbrowser.open')):
-            patcher.start()
-            self.addCleanup(patcher.stop)
+        patcher = mock.patch.object(L, 'LANG', 'en')
+        patcher.start()
+        self.addCleanup(patcher.stop)
         variables = {}
 
         def var(key, _store):
             if key not in variables:
-                variables[key] = tkinter.BooleanVar(root) if key == 'online' else tkinter.StringVar(root)
+                variables[key] = tkinter.StringVar(root)
             return variables[key]
         self.app = bare_launcher(tk=tkinter, ttk=ttk, px=int, var=var, collect=mock.Mock(),
                                  saves_card=lambda body, **_options: tkinter.Frame(body))
         guide = self.guide = bbport_setup.SetupGuide.__new__(bbport_setup.SetupGuide)
         guide.app, guide.tk, guide.ttk, guide.px = self.app, tkinter, ttk, int
-        guide.origin, guide.online_offered, guide.first = types.SimpleNamespace(get=lambda: 'new'), True, False
+        guide.origin, guide.first = types.SimpleNamespace(get=lambda: 'new'), True
         self.body = tkinter.Frame(root)
 
-    def step(self, pool):
-        self.app.var('online_pool', 'app').set(pool)
+    def test_the_saves_step_says_offline_and_asks_for_no_account(self):
         self.guide.step_carry(self.body)
-        return button(self.body, 'Sign in with Discord')
-
-    def test_the_supermedo_sign_in_after_the_guide_closed(self):
-        def sign_in(_server, on_page):
-            on_page('https://example.net/discord')
-            return 'Hunter', 'secret'
-        sign = self.step('supermedo')
-        with mock.patch.object(L, 'discord_sign_in', side_effect=sign_in):
-            sign.invoke()
-            self.body.destroy()
-            run_ui_calls(self.app, count=2)
-        self.assertEqual(self.app.var('supermedo_npid', 'app').get(), 'Hunter')
-        self.app.collect.assert_called_once()
-
-
-class OnlinePageTests(unittest.TestCase):
-    """The Online page's sign-ins, new account and connection test: each line answers whatever the worker met."""
-
-    def setUp(self):
-        import tkinter
-        from tkinter import ttk
-        root = hidden_root(self)
-        for patcher in (mock.patch.object(L, 'LANG', 'en'), mock.patch('webbrowser.open')):
-            patcher.start()
-            self.addCleanup(patcher.stop)
-        app = self.app = bare_launcher(root=root, tk=tkinter, ttk=ttk, dpi=1, app=dict(L.APP_DEFAULTS), vars={},
-                                       pages={}, content=ttk.Frame(root), refresh_status=mock.Mock(),
-                                       collect=mock.Mock())
-        app.build_online()
-        self.page = app.pages['online']
-
-    def click(self, text, index=0):
-        button(self.page, text, index).invoke()
-        run_ui_calls(self.app)
-        return texts(self.page)
-
-    def test_the_connection_test_never_stays_at_checking(self):
-        with mock.patch.object(L, 'server_check', side_effect=RuntimeError('a bug')):
-            self.assertIn('The check stopped: RuntimeError: a bug', self.click('Test connection'))
-
-    def test_the_supermedo_sign_in(self):
-        with mock.patch.object(L, 'discord_sign_in', side_effect=http.client.IncompleteRead(b'')):
-            self.assertIn('Sign-in failed: IncompleteRead(0 bytes read)', self.click('Sign in with Discord'))
-
-    def test_a_new_account(self):
-        import struct
-        # Its boxes are folded until "No account yet? Make one" opens them (as the search's jump does).
-        next(e for e in self.app.search_settings if e['key'] == 'button:create_account')['reveal']()
-        for title, value in (('New Online ID', 'NewHunter'), ('New password', 'secret'),
-                             ('Email address', 'hunter@example.net')):
-            label, = [w for w in widgets(self.page) if w.winfo_class() == 'TLabel' and w.cget('text') == title]
-            entry, = label.master.grid_slaves(row=int(label.grid_info()['row']), column=1)
-            entry.insert(0, value)
-        with mock.patch.object(L, 'shadnet_register', side_effect=struct.error('unpack requires a buffer of 4 bytes')):
-            self.assertIn('The account could not be created: unpack requires a buffer of 4 bytes',
-                          self.click('Create account'))
-        self.app.collect.assert_not_called()
+        shown = ' '.join(texts(self.body))
+        self.assertIn('Offline, on this PC only', shown)
+        self.assertIn('never connects to the internet', shown)
+        for word in ('Sign in', 'Discord', 'Play online', 'SuperMedo', 'shadNet'):
+            self.assertNotIn(word, shown)
 
 
 class ReportToolTests(unittest.TestCase):

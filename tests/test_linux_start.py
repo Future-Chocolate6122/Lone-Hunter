@@ -126,7 +126,7 @@ class SaveTests(StepCase):
         self.assertEqual(script.call_args[0][:2], ('bbsc_items.py', '--repair'))
 
     def test_seamless_coop_saves_from_windows_are_left_alone(self):
-        user = self.saves(run.COOP_SAVES)
+        user = self.saves(start.COOP_SAVES)
         script = mock.Mock(return_value=True)
         with mock.patch.object(run, 'run_script', script):
             start.saves_steps(user, self.results)
