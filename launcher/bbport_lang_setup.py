@@ -201,10 +201,6 @@ SETUP = {'de': {
     'Copy everything from the update folder into the base game folder and choose "Replace the files in the '
     'destination".':
         'Kopiere alles aus dem Update-Ordner in den Ordner des Basisspiels und wähle „Dateien im Ziel ersetzen“.',
-    'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly '
-    'inside. The Old Hunters is already part of the GOTY edition.':
-        'Prüfe das Ergebnis: eboot.bin (etwa 89 MB), sce_module, sce_sys und dvdroot_ps4 (etwa 29 GB) liegen direkt '
-        'darin. The Old Hunters ist in der GOTY-Edition schon enthalten.',
     'Graphics for your PC': 'Grafik für deinen PC',
     'Pick a resolution: the expected frame rate comes from your hardware. Fine-tune it later on the Graphics pages.':
         'Wähle eine Auflösung: Die erwartete Bildrate ergibt sich aus deiner Hardware. Feinheiten später auf den '

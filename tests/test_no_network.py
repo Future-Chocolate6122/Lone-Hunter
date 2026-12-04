@@ -139,9 +139,13 @@ class LauncherTests(unittest.TestCase):
                                             'supermedo_npid': 'hunter', 'supermedo_pass': 'secret',
                                             'party_key': 'abc', 'bbsc_difficulty': 'hard'}), encoding='utf-8')
             with mock.patch.object(L, 'CONFIG_FILE', Path(folder) / 'lonehunter-launcher' / 'settings.json'), \
-                    mock.patch.object(L, 'ORIGINAL_CONFIG_FILE', original):
+                    mock.patch.object(L, 'ORIGINAL_CONFIG_FILE', original), \
+                    mock.patch.object(L.textfile, 'REPAIRS', []):
                 settings = L.load_settings()
+                settings_again = L.load_settings()  # read again before the first save: noted once
+                self.assertEqual(sum('taken over from' in note for note in L.textfile.REPAIRS), 1)
             self.assertEqual(settings, {'game_dir': 'D:/Games/CUSA03173', 'fullscreen': True})
+            self.assertEqual(settings_again, settings)
             self.assertIn('secret', original.read_text(encoding='utf-8'))  # the original's file is left as it is
 
 

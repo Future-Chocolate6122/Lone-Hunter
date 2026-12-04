@@ -54,6 +54,18 @@ def after_colon(text):
     return re.split(r'\s*[:：]\s*', text, maxsplit=1)[-1]
 
 
+def upscaling_text(g, level, res, tr):
+    """A resolution card's upscaler line, marked as upscaling (not frame generation): "DLSS Quality (upscaling)".
+    720p (the goal "Quiet") renders with Quality."""
+    name = hardware.upscaler_name(g)
+    text = hardware.settings_text(g, level, '1080p' if res == '720p' else res, tr)
+    if res == '720p' and name and level:
+        text = f'{name} {hardware.QUALITY_NAMES["1"]}'
+    if text and name and text.startswith(name):
+        return '{} ({})'.format(text, tr('upscaling'))
+    return text
+
+
 def level_color(level):
     return (theme.BLOOD_LIGHT, theme.BLOOD_LIGHT, theme.AMBER, theme.TEXT, theme.GOLD_LIGHT, theme.GOLD_LIGHT)[level]
 
@@ -209,11 +221,14 @@ class SetupMixin:
         graphics. Sharpening the player switched on again by hand stays (FSR 4's entry for it is left out)."""
         if not self.rating:
             return None
+        goal = self.var('goal', 'app').get()
         available = hardware.outputs(*self.display_size())
-        res = res if res in available else hardware.recommended_class(self.rating, available)
-        output = available.get(res, '1920x1080')
-        entries = hardware.profile(self.rating, res, output, self.current_settings(),
-                                   self.var('goal', 'app').get())
+        if res != '720p' and res not in available:
+            res = hardware.goal_class(self.rating, available, goal)  # the goal's resolution
+        # 720p (the goal "Quiet"): rated as 1080p, the lowest row of the rating.
+        output = hardware.QUIET_OUTPUT if res == '720p' else available.get(res, '1920x1080')
+        entries = hardware.profile(self.rating, '1080p' if res == '720p' else res, output, self.current_settings(),
+                                   goal)
         if ('ini', 'upscaler', 'fsr4') in [entry[:3] for entry in entries]:
             capabilities = getattr(self, 'fsr411_support', None)
             states = L.bbport_fsr41.method_statuses(L.PORT_DIR, L.DATA_DIR, capabilities,
@@ -2110,7 +2125,7 @@ class SetupMixin:
         import sys
         guide = getattr(self, 'guide', None)
         if guide and not guide.closed:  # the setup comes back where it was, in the new language
-            self.app['setup_resume'] = {'step': guide.step, 'origin': guide.origin.get()}
+            self.app['setup_resume'] = {'step': guide.step}
         self.collect()
         command = [sys.executable] if L.FROZEN else [sys.executable, str(Path(L.__file__).resolve())]
         # The new one waits until this one has closed: only one launcher window at a time (one_launcher).
@@ -2235,10 +2250,11 @@ class SetupGuide:
         self.app, self.tk, self.ttk, self.px = app, app.tk, app.ttk, app.px
         tk, px = self.tk, self.px
         self.step, self.fill, self.phase, self.choice, self.closed = 0, 0.0, 0.0, None, False
+        # Frame generation: on by default where the card has it, except for the goal "Quiet" (picture step).
         self.frame_gen = tk.BooleanVar(value=False)
+        self.frame_gen_set = False  # ticked or cleared by the player: the goal no longer changes it
         self.fullscreen_offered = False  # the picture step turns fullscreen on once (its default)
-        resume = app.app.pop('setup_resume', None) or {}  # after the launcher's language changed (relaunch)
-        self.origin = tk.StringVar(value=resume.get('origin') or 'new')  # where the player comes from (step I)
+        app.app.pop('setup_resume', None)  # after the launcher's language changed (relaunch)
         self.mode = tk.StringVar(value=app.app.get('ui_mode') or 'simple')  # the launcher's view (step V)
         # Repeated from Help: the player's own choices (fullscreen, key bindings) are only
         # changed when they say so; the first setup sets the defaults.
@@ -2491,9 +2507,6 @@ class SetupGuide:
             anchor='w', pady=(0, self.px(8)))
 
     # -- I: welcome --
-    ORIGINS = [('new', 'I am new to the port'), ('shadps4', 'shadPS4'),
-               ('awaken', "Awaken's port"), ('ps4', 'A PS4 (exported save)')]
-
     def step_welcome(self, body):
         px = self.px
         # The header's subtitle (titles) already says the rest: not twice.
@@ -2518,13 +2531,6 @@ class SetupGuide:
                 apply.pack_forget()
         self.app.var('ui_language', 'app').trace_add('write', watch)
         self.app.piracy_notice(body, theme.BG, wrap=660).pack(fill='x', pady=(px(18), 0))  # first, not below the fold
-        origin = self.card(body, pady=(px(14), 0))
-        self.heading(origin, _('Where do you come from?'))
-        for value, text in self.ORIGINS:
-            self.ttk.Radiobutton(origin, text=_(text), variable=self.origin, value=value,
-                                 style='Card.TRadiobutton').pack(anchor='w', pady=px(2))
-        self.tk.Label(origin, text=_('Coming from another version, your characters are found in step IV.'),
-                      bg=theme.CARD, fg=theme.MUTED, font=(theme.BODY, 9)).pack(anchor='w', pady=(px(6), 0))
         need = self.card(body, pady=(px(14), 0))
         self.heading(need, _('What you need'))
         for state, text in (('ok', _('Your own Bloodborne game files (any edition) with the 1.09 update.')),
@@ -2681,13 +2687,15 @@ class SetupGuide:
                 _('Copy everything from the update folder into the base game folder and choose "Replace the files '
                   'in the destination".'),
                 _('Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) '
-                  'are directly inside. The Old Hunters is already part of the GOTY edition.')), start=1):
+                  'are directly inside.')), start=1):
             line = tk.Frame(prepare, bg=theme.CARD)
             line.pack(fill='x', pady=px(3))
             tk.Label(line, text=NUMERALS[number - 1], bg=theme.CARD, fg=theme.GOLD, font=(theme.HEAD_BOLD, 10),
                      width=3, anchor='nw').pack(side='left', anchor='n')
             tk.Label(line, text=text, bg=theme.CARD, fg=theme.TEXT, font=(theme.BODY, 10), justify='left',
                      anchor='w', wraplength=px(640)).pack(side='left', fill='x')
+        app.state_line(prepare, 'info', _('The Game of the Year edition already contains The Old Hunters: nothing '
+                                          'else to add.'), theme.CARD, wrap=640).pack(fill='x', pady=(px(8), 0))
 
     # -- III: picture and controls --
     def step_picture(self, body):
@@ -2708,18 +2716,34 @@ class SetupGuide:
         if r:
             available = hardware.outputs(width, height)
             recommended = hardware.recommended_class(r, available)
-            if self.choice not in available:
-                self.choice = recommended
+            if self.choice != '720p' and self.choice not in available:
+                self.choice = hardware.goal_class(r, available, app.var('goal', 'app').get())
             self.text(body, _('Your display: {} × {}. Recommended for your PC: {}.').format(
                 width, height, recommended), size=10, fg=theme.TEXT_SOFT).pack_configure(pady=(px(16), 0))
             cards = tk.Frame(body, bg=theme.BG)
             cards.pack(fill='x', pady=(px(10), 0))
             self.cards = {}
-            for res in hardware.RESOLUTIONS:
-                if res in available:
-                    self.cards[res] = self.res_card(cards, res, available[res], res == recommended)
-                    self.cards[res].pack(side='left', padx=(0, px(14)))
+            # 720p first: the goal "Quiet" (hardware.QUIET_OUTPUT), then the display's resolutions.
+            shown = [('720p', hardware.QUIET_OUTPUT)] + [(res, available[res]) for res in hardware.RESOLUTIONS
+                                                         if res in available]
+            for res, output in shown:
+                self.cards[res] = self.res_card(cards, res, output, res == recommended, narrow=len(shown) > 3)
+                self.cards[res].pack(side='left', padx=(0, px(12)))
             self.paint_cards()
+
+            def follow_goal(*_a):
+                """A goal chosen here moves the resolution card with it (quiet 720p, smooth one step below the
+                recommended one, balanced the recommended one) and frame generation, unless ticked by hand."""
+                if not cards.winfo_exists():
+                    return
+                goal_now = app.var('goal', 'app').get()
+                self.choice = hardware.goal_class(r, available, goal_now)
+                if not self.frame_gen_set:
+                    self.frame_gen.set(bool(r.frame_gen) and goal_now != 'quiet')
+                self.paint_cards()
+            app.var('goal', 'app').trace_add('write', follow_goal)
+            if not self.frame_gen_set:
+                self.frame_gen.set(bool(r.frame_gen) and app.var('goal', 'app').get() != 'quiet')
         else:
             self.text(body, _('Your graphics card is not rated yet (see the previous step), so your current '
                               'graphics settings stay as they are.'), wrap=720)
@@ -2731,6 +2755,7 @@ class SetupGuide:
             name = 'DLSS' if r.frame_gen == 'dlss' else 'FSR 3.1'
             ttk.Checkbutton(options, text=_('{} frame generation: higher frame rates, a little more input '
                                             'latency').format(name), variable=self.frame_gen,
+                            command=lambda: setattr(self, 'frame_gen_set', True),
                             style='Card.TCheckbutton').pack(anchor='w')
         device = self.card(body, pady=(px(14), 0))
         self.heading(device, _('What do you play with?'))
@@ -2747,12 +2772,9 @@ class SetupGuide:
     # -- IV: saves --
     def step_carry(self, body):
         app, tk, px = self.app, self.tk, self.px
-        origin = self.origin.get()
-        played = app.saves_card(body, limit=4, title=_('Your characters from other versions'),
-                                hide_empty=origin == 'new')
+        # Characters of other versions are always looked for; the card shows once one is found.
+        played = app.saves_card(body, limit=4, title=_('Your characters from other versions'), hide_empty=True)
         played.pack_options = {'fill': 'x', 'pady': (0, px(14))}
-        if origin != 'new':
-            played.pack(fill='x', pady=(0, px(14)))
         offline = self.card(body)
         played.pack_options['before'] = offline.master  # found later: above this card
         self.heading(offline, _('Offline, on this PC only'))
@@ -2816,9 +2838,9 @@ class SetupGuide:
                      _('Next time, Play Bloodborne.exe starts the game straight away with these settings.')):
             app.state_line(tips, 'info', text, theme.BG, wrap=720).pack(fill='x', pady=px(3))
 
-    def res_card(self, parent, res, output, recommended):
+    def res_card(self, parent, res, output, recommended, narrow=False):
         tk, px = self.tk, self.px
-        w, h = px(232), px(196)
+        w, h = px(186 if narrow else 232), px(196)
         c = tk.Canvas(parent, width=w, height=h, bg=theme.BG, highlightthickness=0, bd=0, cursor='hand2')
         c.res, c.output, c.recommended, c.hover = res, output, recommended, False
         c.bind('<Button-1>', lambda _e: self.pick(res))
@@ -2841,7 +2863,8 @@ class SetupGuide:
             c.bg = cache(('res-card', w, h, line, on), lambda w=w, h=h, line=line, fill=fill, on=on: theme.rounded(
                 (w, h), px(14), fill, line, (2 if on else 1) * self.app.dpi), theme.BG)
             c.create_image(0, 0, image=c.bg, anchor='nw')
-            level = r.levels[res]
+            quiet = res == '720p'  # the goal "Quiet": rated as 1080p, capped at 60 FPS
+            level = r.levels['1080p' if quiet else res]
             c.create_text(px(20), px(36), text=res, anchor='w', fill=theme.TEXT_STRONG, font=(theme.HEAD_BOLD, 22))
             c.create_text(px(21), px(62), text=c.output.replace('x', ' × '), anchor='w', fill=theme.MUTED,
                           font=(theme.BODY, 9))
@@ -2852,9 +2875,9 @@ class SetupGuide:
                 image = cache(('seg', *size, color, fill),
                               lambda size=size, color=color: theme.rounded(size, size[1] / 2, color), fill)
                 c.create_image(px(20) + round(i * (seg_w + gap)), px(88), image=image, anchor='nw')
-            c.create_text(px(20), px(120), text=_(hardware.LEVELS[level]), anchor='w', fill=level_color(level),
-                          font=(theme.BODY_SEMI, 13))
-            c.create_text(px(20), px(146), text=hardware.settings_text(r.gpu, level, res, _) or '—', anchor='w',
+            fps = _('60 FPS') if quiet and level >= 3 else _(hardware.LEVELS[level])
+            c.create_text(px(20), px(120), text=fps, anchor='w', fill=level_color(level), font=(theme.BODY_SEMI, 13))
+            c.create_text(px(20), px(146), text=upscaling_text(r.gpu, level, res, _) or '—', anchor='w',
                           fill=theme.TEXT_SOFT, font=(theme.BODY, 9))
             if c.recommended:
                 text = _('RECOMMENDED')
@@ -2874,11 +2897,12 @@ class SetupGuide:
 
     def apply_graphics(self):
         """The settings for this PC at the chosen resolution (every performance setting, see
-        hardware.profile), and frame generation when it was ticked."""
+        hardware.profile), and frame generation on or off as the box says."""
         app, r = self.app, self.app.rating
         if not r or not self.choice:
             return
         _res, _output, entries = app.recommended(self.choice)
-        if self.frame_gen.get() and r.frame_gen:
-            entries = [e for e in entries if e[1] != 'frame_gen'] + [('ini', 'frame_gen', r.frame_gen, '')]
+        if r.frame_gen:  # the box decides, on or off, whatever was set before (the original port's settings)
+            entries = [e for e in entries if e[1] != 'frame_gen'] + [
+                ('ini', 'frame_gen', r.frame_gen if self.frame_gen.get() else 'off', '')]
         app.apply_profile(entries, remember_undo=not self.first)  # repeated: Undo on Picture & performance

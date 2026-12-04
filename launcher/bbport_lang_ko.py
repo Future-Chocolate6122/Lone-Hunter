@@ -33,7 +33,6 @@ KO_OVERRIDES = {
     'Goal "Balanced": a steady 60 FPS.': '목표 "균형": 안정적인 60 FPS.',
     'Goal "Quiet": 60 FPS; the card rests between frames.': '목표 "저소음": 60 FPS. 프레임 사이에 그래픽 카드가 쉽니다.',
     'A steady cap at what your PC is expected to hold.': '이 PC가 유지할 수 있을 것으로 예상되는 수준에서 고정합니다.',
-    'Goal "Quiet": model detail as in the game.': '목표 "저소음": 모델 디테일은 게임 그대로.',
     'Lower model detail: below "Above minimum" every millisecond counts.': '모델 디테일 낮춤: "최소 이상" 등급 아래에서는 1밀리초도 아쉽습니다.',
     'Goal "Quiet": object motion vectors off (they cost about 5–10% FPS).': '목표 "저소음": 오브젝트 모션 벡터 끔 (켜 두면 FPS가 약 5–10% 줄어듭니다).',
     'Frame generation needs about 60 base FPS and 12–16 GB of video memory.': '프레임 생성에는 기본 FPS 약 60과 비디오 메모리 12–16 GB가 필요합니다.',

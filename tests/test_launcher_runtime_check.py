@@ -53,12 +53,13 @@ class RuntimeCheckTests(unittest.TestCase):
             C.bundle_files(self.own)
 
     def test_a_network_module_is_refused(self):
-        """Lone Hunter freezes the launcher without Python's network modules (package.sh --exclude-module)."""
-        for name in ('_ssl.pyd', '_socket.pyd', 'select.pyd', 'libssl-3.dll'):
+        """Lone Hunter freezes the launcher without Python's network and TLS modules and without OpenSSL
+        (package.sh --exclude-module)."""
+        for name in ('_ssl.pyd', '_socket.pyd', 'select.pyd', '_hashlib.pyd', 'libssl-3.dll', 'libcrypto-3.dll'):
             with self.subTest(file=name):
                 target = self.own / name
                 target.write_bytes(b'network')
-                with self.assertRaisesRegex(RuntimeError, 'network module'):
+                with self.assertRaisesRegex(RuntimeError, 'network or TLS module'):
                     C.bundle_files(self.own)
                 target.unlink()
 
@@ -80,10 +81,12 @@ class RuntimeCheckTests(unittest.TestCase):
 
     def test_tcl_filesystem_and_embedded_libraries(self):
         tcl = mock.Mock()
+        # Tcl's socket command hidden (as the launcher does), then zipfs' mount list.
+        tcl.call.side_effect = lambda *a: '' if a[0] in ('interp', 'info') else 'mount-list'
         tcl.eval.side_effect = ['8.6', str(self.own / '_tcl_data')]
         C.check_tcl(tcl, self.own)
+        tcl.call.assert_any_call('interp', 'hide', '', 'socket')
         tcl.eval.side_effect = ['9.0', '//zipfs:/lib/tcl/tcl_library']
-        tcl.call.return_value = 'mount-list'
         tcl.splitlist.return_value = ('//zipfs:/lib/tcl', str(self.own / 'tcl90.dll'))
         C.check_tcl(tcl, self.own)
         for library in (str(self.other), '//zipfs:/lib/tcl/tcl_library'):

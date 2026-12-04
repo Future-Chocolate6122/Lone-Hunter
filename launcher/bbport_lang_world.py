@@ -39,8 +39,6 @@ WORLD = {
             '4 ГБ видеопамяти с Vulkan 1.3 (GTX 1050 Ti, GTX 1650, RX 570, RX 6500 XT)',
         '4K-ready':
             'Готов к 4K',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS и чуть меньше деталей: видеокарта нагружена меньше, работает холоднее и тише (ноутбуки).',
         '60 FPS: the best picture that keeps 60':
             '60 FPS: лучшее изображение при стабильных 60',
         '60–120 FPS':
@@ -49,8 +47,6 @@ WORLD = {
             '8 ГБ видеопамяти или больше (RTX 3060 Ti, RTX 4060, RX 6700 XT, RX 7600)',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'PS4 (экспортированное сохранение)',
         'A character is gone or the save is broken':
             'Персонаж пропал или сохранение повреждено',
         'A character without a readable name':
@@ -73,8 +69,6 @@ WORLD = {
             'Клавиша, мышь или контроллер во время теста прерывают его.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Название этой копии. Enter сохраняет, Esc оставляет как было.',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            'Стабильные 60 FPS с лучшим изображением, на которое хватает запаса вашей видеокарты.',
         'A test scenario (scenario.json, a .json or a .zip)':
             'Тестовый сценарий (scenario.json, файл .json или .zip)',
         'AMD Ryzen 7 5700X or Intel Core i7-12700':
@@ -123,16 +117,12 @@ WORLD = {
             'Как в прошлый раз',
         'As in the game uses the original voice setting; other choices use available tracks.':
             '«Как в игре» использует исходную настройку озвучки; остальные варианты — доступные звуковые дорожки.',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            'Столько кадров, сколько позволяет игра, до 120 FPS; изображение настроено под ваш ПК.',
         'As the game opens it':
             'Как открывает игра',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
             'Спросите на форуме помощи в Discord-сообществе. Сохраните отчёт и приложите его: в нём журнал, ваши настройки и данные этого ПК (без паролей), так помощник сразу увидит причину.',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             'Авто: частота монитора, не больше 120 (выше нарушается тайминг игры).',
-        "Awaken's port":
-            'Порт от Awaken',
         'Awakening':
             'Пробуждение',
         'Back up automatically before every start':
@@ -217,8 +207,6 @@ WORLD = {
             'Проверить снова',
         'Check the game':
             'Проверка игры',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            'Проверьте результат: eboot.bin (около 89 МБ), sce_module, sce_sys и dvdroot_ps4 (около 29 ГБ) лежат прямо в папке. The Old Hunters уже входит в издание GOTY.',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             'Проверьте размер: eboot.bin из обновления — ровно 93\xa0825\xa0704 байт (89,4 МБ) или 93\xa0667\xa0640 байт в виде обычного ELF-файла.',
         'Check this installation':
@@ -270,8 +258,6 @@ WORLD = {
             'Закройте игру.',
         'Close your browser and other programs while playing.':
             'Во время игры закрывайте браузер и другие программы.',
-        'Coming from another version, your characters are found in step IV.':
-            'Если вы переходите с другой версии, ваши персонажи найдутся на шаге IV.',
         'Compare one setting: pictures and frame rate':
             'Сравнение одной настройки: скриншоты и частота кадров',
         'Controller test':
@@ -434,8 +420,6 @@ WORLD = {
             'Взор охотника',
         "Hunter's view":
             'Взгляд охотника',
-        'I am new to the port':
-            'Впервые запускаю порт',
         'Import':
             'Импортировать',
         'Import the saves from {} ({}, last played {})?':
@@ -1112,8 +1096,6 @@ WORLD = {
             'Что понадобится',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'Возможности вашего ПК, оценённые так же, как в проверке оборудования на bbport.de, и тесты игры, которые их измеряют: лучшие настройки для цели, сравнение настроек, стабильность.',
-        'Where do you come from?':
-            'Где вы играли раньше?',
         'Where the game opens, in a window and in fullscreen.':
             'Где открывается игра — в окне и в полноэкранном режиме.',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -1501,8 +1483,6 @@ WORLD = {
             'جاهز لدقة 4K',
         '4× (DLSS on GeForce RTX 50)':
             '4× (DLSS على GeForce RTX 50)',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS مع تفاصيل أقل قليلًا: تعمل بطاقة الرسومات بجهد أقل وتبقى أبرد وأهدأ (للحواسيب المحمولة).',
         '60 FPS: the best picture that keeps 60':
             '60 FPS: أفضل صورة تحافظ على 60',
         '60–120 FPS':
@@ -1511,8 +1491,6 @@ WORLD = {
             'ذاكرة فيديو 8 GB أو أكثر (RTX 3060 Ti، RTX 4060، RX 6700 XT، RX 7600)',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'جهاز PS4 (ملف حفظ مُصدَّر)',
         'A character is gone or the save is broken':
             'اختفت شخصية أو تلف ملف الحفظ',
         'A character without a readable name':
@@ -1537,8 +1515,6 @@ WORLD = {
             'استخدام مفتاح أو الفأرة أو وحدة تحكم أثناء الاختبار يُنهيه.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'اسم لهذه النسخة. Enter يحفظه، وEsc يُبقي كل شيء كما كان.',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            '60 FPS ثابتة مع أفضل صورة تتسع لها بطاقة الرسومات.',
         'A stick direction can only be bound to a key, not a mouse button.':
             'لا يمكن تعيين اتجاه العصا إلا لمفتاح، لا لزر ماوس.',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -1595,8 +1571,6 @@ WORLD = {
             'كما في المرة السابقة',
         'As in the game uses the original voice setting; other choices use available tracks.':
             '«كما في اللعبة» يستخدم إعداد الصوت الأصلي في اللعبة؛ وتستخدم الخيارات الأخرى المسارات الصوتية المتوفرة.',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            'أكبر عدد من الإطارات تسمح به اللعبة، حتى 120 FPS؛ وصورة مضبوطة لحاسوبك.',
         'As the game opens it':
             'كما تفتحها اللعبة',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -1605,8 +1579,6 @@ WORLD = {
             'هجوم (R1)',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             'تلقائي: تردد الشاشة، بحد أقصى 120 (يختل توقيت اللعبة فوق ذلك).',
-        "Awaken's port":
-            'منفذ Awaken',
         'Awakening':
             'الاستيقاظ',
         'Back':
@@ -1715,8 +1687,6 @@ WORLD = {
             'إعادة الفحص',
         'Check the game':
             'فحص اللعبة',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            'تحقق من النتيجة: يجب أن تكون eboot.bin (نحو 89 MB) وsce_module وsce_sys وdvdroot_ps4 (نحو 29 GB) داخله مباشرةً. The Old Hunters جزء من إصدار GOTY أصلًا.',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             'تحقق من الحجم: حجم eboot.bin الخاص بالتحديث 93,825,704 بايت بالضبط (89.4 MB)، أو 93,667,640 بايت كملف ELF عادي.',
         'Check this installation':
@@ -1775,8 +1745,6 @@ WORLD = {
             'القتال',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             'التركيبات: اضغط مع الاستمرار على Shift أو Ctrl أو Alt أثناء الضغط على المفتاح أو زر الماوس (حتى ثلاثة مدخلات، مثل Shift + نقرة يسرى). للتركيبة المضغوطة الأولوية على تعيينات أجزائها، لذا يمكن أن تكون النقرة اليسرى وShift + نقرة يسرى إجراءين مختلفين. تشير ⚠ إلى مُدخل يستخدمه إجراء آخر أيضًا. المفتاح الذي يمثل إجراءً بذاته وجزءًا من تركيبة يُضغط في الطريق إليها: إذا كان Shift معيّنًا للدائرة، فإن Shift + نقرة يسرى يبدأ ركضًا سريعًا ينتهي بمراوغة.',
-        'Coming from another version, your characters are found in step IV.':
-            'إذا كنت قادمًا من إصدار آخر، فسيُعثر على شخصياتك في الخطوة IV.',
         'Compare one setting: pictures and frame rate':
             'مقارنة إعداد واحد: الصور ومعدل الإطارات',
         'Controller test':
@@ -1991,8 +1959,6 @@ WORLD = {
             'نظرة الصياد',
         "Hunter's view":
             'رؤية الصياد',
-        'I am new to the port':
-            'أنا جديد على المنفذ',
         'Import':
             'استيراد',
         'Import the saves from {} ({}, last played {})?':
@@ -2796,8 +2762,6 @@ WORLD = {
             'ما تحتاجه',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'قدرات حاسوبك، مقيّمة مثل فحص العتاد على bbport.de، واختبارات للعبة تقيسها: أفضل الإعدادات لهدف معين، ومقارنة الإعدادات جنبًا إلى جنب، والثبات.',
-        'Where do you come from?':
-            'من أين أتيت؟',
         'Where the game opens, in a window and in fullscreen.':
             'مكان فتح اللعبة، في نافذة وفي ملء الشاشة.',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -3067,8 +3031,6 @@ WORLD = {
             'Apto para 4K',
         '4× (DLSS on GeForce RTX 50)':
             '4× (DLSS en GeForce RTX 50)',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS y algo menos de detalle: la tarjeta gráfica trabaja menos y se mantiene más fresca y silenciosa (portátiles).',
         '60 FPS: the best picture that keeps 60':
             '60 FPS: la mejor imagen que mantiene los 60',
         '60–120 FPS':
@@ -3077,8 +3039,6 @@ WORLD = {
             '8 GB de memoria de vídeo o más (RTX 3060 Ti, RTX 4060, RX 6700 XT, RX 7600)',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'Una PS4 (partida exportada)',
         'A character is gone or the save is broken':
             'Falta un personaje o la partida está dañada',
         'A character without a readable name':
@@ -3103,8 +3063,6 @@ WORLD = {
             'Usar una tecla, el ratón o un mando durante la prueba la termina.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Un nombre para esta copia. Enter lo guarda, Esc lo deja como estaba.',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            '60 FPS estables con la mejor imagen que permita tu tarjeta gráfica.',
         'A stick direction can only be bound to a key, not a mouse button.':
             'Una dirección del stick solo se puede asignar a una tecla, no a un botón del ratón.',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -3161,8 +3119,6 @@ WORLD = {
             'Como la última vez',
         'As in the game uses the original voice setting; other choices use available tracks.':
             '«Como en el juego» usa el ajuste de voces original; las demás opciones usan las pistas disponibles.',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            'Tantos fotogramas como permita el juego, hasta 120 FPS; la imagen ajustada a tu PC.',
         'As the game opens it':
             'Como lo abre el juego',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -3171,8 +3127,6 @@ WORLD = {
             'Atacar (R1)',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             'Automático: la frecuencia de la pantalla, como máximo 120 (por encima se descompone la sincronización del juego).',
-        "Awaken's port":
-            'El port de Awaken',
         'Awakening':
             'Despertar',
         'Back':
@@ -3281,8 +3235,6 @@ WORLD = {
             'Volver a comprobar',
         'Check the game':
             'Comprobar el juego',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            'Comprueba el resultado: eboot.bin (unos 89 MB), sce_module, sce_sys y dvdroot_ps4 (unos 29 GB) están directamente dentro. The Old Hunters ya forma parte de la edición GOTY.',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             'Comprueba el tamaño: el eboot.bin de la actualización tiene exactamente 93.825.704 bytes (89,4 MB), o 93.667.640 bytes como archivo ELF simple.',
         'Check this installation':
@@ -3342,8 +3294,6 @@ WORLD = {
             'Combate',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             'Combinaciones: mantén Mayús, Ctrl o Alt mientras pulsas la tecla o el botón del ratón (hasta tres entradas, como Mayús + clic izquierdo). Una combinación mantenida tiene prioridad sobre las asignaciones de sus partes, así que clic izquierdo y Mayús + clic izquierdo pueden ser dos acciones. ⚠ marca una entrada que también usa otra acción. Una tecla que es una acción por sí misma y a la vez parte de una combinación se pulsa al formar la combinación: con Mayús en Círculo, Mayús + clic izquierdo inicia una carrera que termina en esquiva.',
-        'Coming from another version, your characters are found in step IV.':
-            'Si vienes de otra versión, tus personajes se buscan en el paso IV.',
         'Compare one setting: pictures and frame rate':
             'Comparar un ajuste: imágenes y FPS',
         'Controller test':
@@ -3558,8 +3508,6 @@ WORLD = {
             'Vista de cazador',
         "Hunter's view":
             'La mirada del cazador',
-        'I am new to the port':
-            'Soy nuevo en el port',
         'Import':
             'Importar',
         'Import the saves from {} ({}, last played {})?':
@@ -4366,8 +4314,6 @@ WORLD = {
             'Lo que necesitas',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'Lo que puede hacer tu PC, valorado como en la comprobación de hardware de bbport.de, y pruebas de juego que lo miden: los mejores ajustes para un objetivo, ajustes comparados y estabilidad.',
-        'Where do you come from?':
-            '¿De dónde vienes?',
         'Where the game opens, in a window and in fullscreen.':
             'Dónde se abre el juego, en ventana y en pantalla completa.',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -4641,8 +4587,6 @@ WORLD = {
             'Pronto para 4K',
         '4× (DLSS on GeForce RTX 50)':
             '4× (DLSS em GeForce RTX 50)',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS e um pouco menos de detalhe: a placa de vídeo trabalha menos, fica mais fria e mais silenciosa (notebooks).',
         '60 FPS: the best picture that keeps 60':
             '60 FPS: a melhor imagem que mantém os 60',
         '60–120 FPS':
@@ -4651,8 +4595,6 @@ WORLD = {
             '8 GB de memória de vídeo ou mais (RTX 3060 Ti, RTX 4060, RX 6700 XT, RX 7600)',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'Um PS4 (save exportado)',
         'A character is gone or the save is broken':
             'Um personagem sumiu ou o save está corrompido',
         'A character without a readable name':
@@ -4677,8 +4619,6 @@ WORLD = {
             'Usar uma tecla, o mouse ou um controle durante o teste o encerra.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Um nome para este backup. Enter salva, Esc deixa como estava.',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            '60 FPS estáveis com a melhor imagem que a sua placa de vídeo comporta.',
         'A stick direction can only be bound to a key, not a mouse button.':
             'Uma direção do analógico só pode ser mapeada para uma tecla, não para um botão do mouse.',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -4733,8 +4673,6 @@ WORLD = {
             'Aplicar as configurações para o meu PC',
         'As I left it':
             'Como da última vez',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            'Tantos quadros quanto o jogo permitir, até 120 FPS; a imagem ajustada ao seu PC.',
         'As the game opens it':
             'Como o jogo abre',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -4743,8 +4681,6 @@ WORLD = {
             'Ataque (R1)',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             'Automático: a taxa da tela, no máximo 120 (acima disso o timing do jogo quebra).',
-        "Awaken's port":
-            'Port do Awaken',
         'Awakening':
             'Despertar',
         'Back':
@@ -4853,8 +4789,6 @@ WORLD = {
             'Verificar de novo',
         'Check the game':
             'Verificar o jogo',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            'Confira o resultado: eboot.bin (cerca de 89 MB), sce_module, sce_sys e dvdroot_ps4 (cerca de 29 GB) ficam diretamente na pasta. The Old Hunters já faz parte da edição GOTY.',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             'Confira o tamanho: o eboot.bin da atualização tem exatamente 93.825.704 bytes (89,4 MB), ou 93.667.640 bytes como arquivo ELF simples.',
         'Check this installation':
@@ -4914,8 +4848,6 @@ WORLD = {
             'Combate',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             'Combinações: segure Shift, Ctrl ou Alt ao pressionar a tecla ou o botão do mouse (até três entradas, como Shift + clique esquerdo). Uma combinação segurada tem prioridade sobre o mapeamento das suas partes, então clique esquerdo e Shift + clique esquerdo podem ser duas ações. ⚠ marca uma entrada que outra ação também usa. Uma tecla que é ao mesmo tempo uma ação própria e parte de uma combinação é pressionada no caminho até ela: com Shift no Círculo, Shift + clique esquerdo inicia uma corrida que termina em esquiva.',
-        'Coming from another version, your characters are found in step IV.':
-            'Se você vem de outra versão, seus personagens serão encontrados na etapa IV.',
         'Compare one setting: pictures and frame rate':
             'Comparar uma configuração: imagens e taxa de quadros',
         'Controller test':
@@ -5130,8 +5062,6 @@ WORLD = {
             'Olhar do caçador',
         "Hunter's view":
             'Visão do caçador',
-        'I am new to the port':
-            'Sou novo no port',
         'Import':
             'Importar',
         'Import the saves from {} ({}, last played {})?':
@@ -5932,8 +5862,6 @@ WORLD = {
             'O que você precisa',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'O que o seu PC consegue fazer, avaliado como na verificação de hardware do bbport.de, e testes de jogo que medem isso: as melhores configurações para um objetivo, configurações lado a lado, estabilidade.',
-        'Where do you come from?':
-            'De onde você vem?',
         'Where the game opens, in a window and in fullscreen.':
             'Onde o jogo abre, em janela e em tela cheia.',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -6207,8 +6135,6 @@ WORLD = {
             'Prêt pour la 4K',
         '4× (DLSS on GeForce RTX 50)':
             '4× (DLSS sur GeForce RTX 50)',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS et un peu moins de détails : la carte graphique travaille moins, reste plus fraîche et plus silencieuse (portables).',
         '60 FPS: the best picture that keeps 60':
             '60 FPS : la meilleure image qui tient les 60',
         '60–120 FPS':
@@ -6217,8 +6143,6 @@ WORLD = {
             '8 Go de mémoire vidéo ou plus (RTX 3060 Ti, RTX 4060, RX 6700 XT, RX 7600)',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'Une PS4 (sauvegarde exportée)',
         'A character is gone or the save is broken':
             'Un personnage a disparu ou la sauvegarde est abîmée',
         'A character without a readable name':
@@ -6243,8 +6167,6 @@ WORLD = {
             'Une touche, la souris ou une manette utilisée pendant le test l’arrête.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             "Un nom pour cette copie. Entrée l'enregistre, Échap laisse tout comme avant.",
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            '60 FPS stables avec la meilleure image que votre carte graphique peut offrir.',
         'A stick direction can only be bound to a key, not a mouse button.':
             'Une direction de stick ne peut être assignée qu’à une touche, pas à un bouton de la souris.',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -6301,8 +6223,6 @@ WORLD = {
             'Comme la dernière fois',
         'As in the game uses the original voice setting; other choices use available tracks.':
             '« Comme dans le jeu » utilise le réglage de voix d’origine ; les autres choix utilisent les pistes disponibles.',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            'Autant d’images que le jeu le permet, jusqu’à 120 FPS ; l’image adaptée à votre PC.',
         'As the game opens it':
             "Comme le jeu l'ouvre",
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -6311,8 +6231,6 @@ WORLD = {
             'Attaque (R1)',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             'Auto : la fréquence de l’écran, 120 au maximum (le timing du jeu se dérègle au-delà).',
-        "Awaken's port":
-            'Portage d’Awaken',
         'Awakening':
             'Éveil',
         'Back':
@@ -6421,8 +6339,6 @@ WORLD = {
             'Vérifier à nouveau',
         'Check the game':
             'Vérifier le jeu',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            'Vérifiez le résultat : eboot.bin (environ 89 Mo), sce_module, sce_sys et dvdroot_ps4 (environ 29 Go) s’y trouvent directement. The Old Hunters fait déjà partie de l’édition GOTY.',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             'Vérifiez la taille : l’eboot.bin de la mise à jour fait exactement 93 825 704 octets (89,4 Mo), ou 93 667 640 octets en simple fichier ELF.',
         'Check this installation':
@@ -6482,8 +6398,6 @@ WORLD = {
             'Combat',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             'Combinaisons : maintenez Maj, Ctrl ou Alt en appuyant sur la touche ou le bouton de la souris (jusqu’à trois entrées, par exemple Maj + clic gauche). Une combinaison maintenue l’emporte sur les assignations de ses éléments : clic gauche et Maj + clic gauche peuvent donc être deux actions différentes. ⚠ signale une entrée qu’une autre action utilise aussi. Une touche qui est à la fois une action à part entière et un élément d’une combinaison est déclenchée au passage : avec Maj sur Rond, Maj + clic gauche lance un sprint qui se termine en esquive.',
-        'Coming from another version, your characters are found in step IV.':
-            'Si vous venez d’une autre version, vos personnages sont retrouvés à l’étape IV.',
         'Compare one setting: pictures and frame rate':
             'Comparer un réglage : images et fréquence d’images',
         'Controller test':
@@ -6698,8 +6612,6 @@ WORLD = {
             'Regard du chasseur',
         "Hunter's view":
             'Vue du chasseur',
-        'I am new to the port':
-            'Je découvre le portage',
         'Import':
             'Importer',
         'Import the saves from {} ({}, last played {})?':
@@ -7508,8 +7420,6 @@ WORLD = {
             'Ce qu’il vous faut',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'Ce dont votre PC est capable, évalué comme dans la vérification du matériel de bbport.de, et des tests en jeu qui le mesurent : les meilleurs réglages pour un objectif, des réglages côte à côte, la stabilité.',
-        'Where do you come from?':
-            'D’où venez-vous ?',
         'Where the game opens, in a window and in fullscreen.':
             "Où le jeu s'ouvre, en fenêtre et en plein écran.",
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -7783,8 +7693,6 @@ WORLD = {
             'Pronto per il 4K',
         '4× (DLSS on GeForce RTX 50)':
             '4× (DLSS su GeForce RTX 50)',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS e un po’ meno dettagli: la scheda video lavora meno e resta più fresca e silenziosa (portatili).',
         '60 FPS: the best picture that keeps 60':
             '60 FPS: la migliore immagine che mantiene i 60',
         '60–120 FPS':
@@ -7793,8 +7701,6 @@ WORLD = {
             '8 GB di memoria video o più (RTX 3060 Ti, RTX 4060, RX 6700 XT, RX 7600)',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'Una PS4 (salvataggio esportato)',
         'A character is gone or the save is broken':
             'Un personaggio è sparito o il salvataggio è danneggiato',
         'A character without a readable name':
@@ -7819,8 +7725,6 @@ WORLD = {
             'Un tasto, il mouse o un controller usato durante il test lo interrompe.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Un nome per questo backup. Invio lo salva, Esc lascia tutto com’era.',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            '60 FPS stabili con la migliore immagine che la tua scheda video può permettersi.',
         'A stick direction can only be bound to a key, not a mouse button.':
             'Una direzione dello stick si può assegnare solo a un tasto, non a un pulsante del mouse.',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -7877,8 +7781,6 @@ WORLD = {
             "Come l'ultima volta",
         'As in the game uses the original voice setting; other choices use available tracks.':
             '"Come nel gioco" usa l’impostazione originale delle voci; le altre scelte usano le tracce disponibili.',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            'Quanti più fotogrammi il gioco consente, fino a 120 FPS; l’immagine pensata per il tuo PC.',
         'As the game opens it':
             'Come la apre il gioco',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -7887,8 +7789,6 @@ WORLD = {
             'Attacco (R1)',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             'Automatico: la frequenza dello schermo, al massimo 120 (oltre, la temporizzazione del gioco non regge).',
-        "Awaken's port":
-            'Il port di Awaken',
         'Awakening':
             'Risveglio',
         'Back':
@@ -7997,8 +7897,6 @@ WORLD = {
             'Verifica di nuovo',
         'Check the game':
             'Verifica il gioco',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            'Controlla il risultato: eboot.bin (circa 89 MB), sce_module, sce_sys e dvdroot_ps4 (circa 29 GB) sono direttamente all’interno. The Old Hunters è già incluso nell’edizione GOTY.',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             'Controlla la dimensione: l’eboot.bin dell’aggiornamento è esattamente di 93.825.704 byte (89,4 MB), o di 93.667.640 byte come semplice file ELF.',
         'Check this installation':
@@ -8058,8 +7956,6 @@ WORLD = {
             'Combattimento',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             'Combinazioni: tieni premuto Maiusc, Ctrl o Alt mentre premi il tasto o il pulsante del mouse (fino a tre input, come Maiusc + clic sinistro). Una combinazione tenuta premuta ha la precedenza sulle assegnazioni delle sue parti, quindi clic sinistro e Maiusc + clic sinistro possono essere due azioni diverse. ⚠ indica un input usato anche da un’altra azione. Un tasto che è sia un’azione a sé sia parte di una combinazione viene premuto mentre la si compone: con Maiusc su Cerchio, Maiusc + clic sinistro avvia uno scatto che finisce in una schivata.',
-        'Coming from another version, your characters are found in step IV.':
-            'Se vieni da un’altra versione, i tuoi personaggi vengono trovati al passaggio IV.',
         'Compare one setting: pictures and frame rate':
             'Confronta un’impostazione: immagini e frequenza fotogrammi',
         'Controller test':
@@ -8274,8 +8170,6 @@ WORLD = {
             'Vista del cacciatore',
         "Hunter's view":
             'Lo sguardo del cacciatore',
-        'I am new to the port':
-            'Uso il port per la prima volta',
         'Import':
             'Importa',
         'Import the saves from {} ({}, last played {})?':
@@ -9082,8 +8976,6 @@ WORLD = {
             'Cosa ti serve',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'Cosa può fare il tuo PC, valutato come nella verifica hardware su bbport.de, e test di gioco che lo misurano: le impostazioni migliori per un obiettivo, impostazioni a confronto, stabilità.',
-        'Where do you come from?':
-            'Da dove vieni?',
         'Where the game opens, in a window and in fullscreen.':
             'Dove si apre il gioco, in finestra e a schermo intero.',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -9357,8 +9249,6 @@ WORLD = {
             'Gotowy na 4K',
         '4× (DLSS on GeForce RTX 50)':
             '4× (DLSS na GeForce RTX 50)',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS i nieco mniej szczegółów: karta graficzna pracuje mniej, jest chłodniejsza i cichsza (laptopy).',
         '60 FPS: the best picture that keeps 60':
             '60 FPS: najlepszy obraz, który utrzyma 60',
         '60–120 FPS':
@@ -9367,8 +9257,6 @@ WORLD = {
             '8 GB pamięci wideo lub więcej (RTX 3060 Ti, RTX 4060, RX 6700 XT, RX 7600)',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'PS4 (wyeksportowany zapis)',
         'A character is gone or the save is broken':
             'Postać zniknęła lub zapis jest uszkodzony',
         'A character without a readable name':
@@ -9393,8 +9281,6 @@ WORLD = {
             'Klawisz, mysz lub kontroler użyte w trakcie testu przerywają go.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Nazwa tej kopii. Enter zapisuje, Esc zostawia wszystko bez zmian.',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            'Stałe 60 FPS z najlepszym obrazem, na jaki pozwala twoja karta graficzna.',
         'A stick direction can only be bound to a key, not a mouse button.':
             'Kierunek gałki można przypisać tylko do klawisza, nie do przycisku myszy.',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -9451,8 +9337,6 @@ WORLD = {
             'Jak ostatnio',
         'As in the game uses the original voice setting; other choices use available tracks.':
             '„Jak w grze” używa oryginalnego ustawienia głosów; pozostałe opcje używają dostępnych ścieżek dźwiękowych.',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            'Tyle klatek, na ile pozwala gra, do 120 FPS; obraz dopasowany do twojego PC.',
         'As the game opens it':
             'Tak, jak otwiera je gra',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -9461,8 +9345,6 @@ WORLD = {
             'Atak (R1)',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             'Auto: odświeżanie ekranu, maks. 120 (powyżej psuje się timing gry).',
-        "Awaken's port":
-            'Port Awakena',
         'Awakening':
             'Przebudzenie',
         'Back':
@@ -9571,8 +9453,6 @@ WORLD = {
             'Sprawdź ponownie',
         'Check the game':
             'Sprawdź grę',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            'Sprawdź wynik: eboot.bin (ok. 89 MB), sce_module, sce_sys i dvdroot_ps4 (ok. 29 GB) znajdują się bezpośrednio w środku. The Old Hunters jest już częścią edycji GOTY.',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             'Sprawdź rozmiar: eboot.bin z aktualizacji ma dokładnie 93\xa0825\xa0704 bajty (89,4 MB) albo 93\xa0667\xa0640 bajtów jako zwykły plik ELF.',
         'Check this installation':
@@ -9632,8 +9512,6 @@ WORLD = {
             'Walka',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             'Kombinacje: przytrzymaj Shift, Ctrl lub Alt podczas naciskania klawisza lub przycisku myszy (do trzech wejść, np. Shift + lewy klik). Przytrzymana kombinacja ma pierwszeństwo przed przypisaniami jej części, więc lewy klik i Shift + lewy klik mogą być dwiema akcjami. ⚠ oznacza wejście, którego używa też inna akcja. Klawisz, który jest osobną akcją i jednocześnie częścią kombinacji, zostaje naciśnięty po drodze: gdy Shift jest przypisany do Kółka, Shift + lewy klik zaczyna sprint, który kończy się unikiem.',
-        'Coming from another version, your characters are found in step IV.':
-            'Jeśli przechodzisz z innej wersji, twoje postacie zostaną znalezione w kroku IV.',
         'Compare one setting: pictures and frame rate':
             'Porównaj jedno ustawienie: obrazy i liczba klatek',
         'Controller test':
@@ -9848,8 +9726,6 @@ WORLD = {
             'Wzrok łowcy',
         "Hunter's view":
             'Spojrzenie łowcy',
-        'I am new to the port':
-            'Pierwszy raz używam portu',
         'Import':
             'Importuj',
         'Import the saves from {} ({}, last played {})?':
@@ -10654,8 +10530,6 @@ WORLD = {
             'Czego potrzebujesz',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'Co potrafi twój PC, z oceną jak w teście sprzętu na bbport.de, oraz testy gry, które to mierzą: najlepsze ustawienia dla celu, porównanie ustawień, stabilność.',
-        'Where do you come from?':
-            'Skąd przychodzisz?',
         'Where the game opens, in a window and in fullscreen.':
             'Gdzie otwiera się gra, w oknie i na pełnym ekranie.',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -10928,8 +10802,6 @@ WORLD = {
             '4K’ya hazır',
         '4× (DLSS on GeForce RTX 50)':
             '4× (GeForce RTX 50’de DLSS)',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS ve biraz daha az ayrıntı: ekran kartı daha az çalışır, daha serin ve sessiz kalır (dizüstü bilgisayarlar).',
         '60 FPS: the best picture that keeps 60':
             '60 FPS: 60’ı koruyan en iyi görüntü',
         '60–120 FPS':
@@ -10938,8 +10810,6 @@ WORLD = {
             '8 GB veya daha fazla video belleği (RTX 3060 Ti, RTX 4060, RX 6700 XT, RX 7600)',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'Bir PS4 (dışa aktarılmış kayıt)',
         'A character is gone or the save is broken':
             'Bir karakter kayboldu ya da kayıt bozuk',
         'A character without a readable name':
@@ -10964,8 +10834,6 @@ WORLD = {
             'Test sırasında bir tuş, fare veya kumanda kullanılırsa test sona erer.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'Bu yedek için bir ad. Enter kaydeder, Esc her şeyi olduğu gibi bırakır.',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            'Ekran kartınızın kaldırabildiği en iyi görüntüyle sabit 60 FPS.',
         'A stick direction can only be bound to a key, not a mouse button.':
             'Çubuk yönü yalnızca bir tuşa atanabilir, fare düğmesine atanamaz.',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -11022,8 +10890,6 @@ WORLD = {
             'Son seferki gibi',
         'As in the game uses the original voice setting; other choices use available tracks.':
             '"Oyundaki gibi" orijinal ses ayarını kullanır; diğer seçenekler mevcut ses parçalarını kullanır.',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            'Oyunun izin verdiği kadar kare, en fazla 120 FPS; görüntü bilgisayarınıza göre ayarlanır.',
         'As the game opens it':
             'Oyunun açtığı gibi',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -11032,8 +10898,6 @@ WORLD = {
             'Saldırı (R1)',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             'Otomatik: ekran yenileme hızı, en fazla 120 (üzerinde oyunun zamanlaması bozulur).',
-        "Awaken's port":
-            'Awaken’ın portu',
         'Awakening':
             'Uyanış',
         'Back':
@@ -11142,8 +11006,6 @@ WORLD = {
             'Yeniden kontrol et',
         'Check the game':
             'Oyunu kontrol et',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            'Sonucu kontrol edin: eboot.bin (yaklaşık 89 MB), sce_module, sce_sys ve dvdroot_ps4 (yaklaşık 29 GB) doğrudan klasörün içinde olmalı. The Old Hunters, GOTY baskısında zaten mevcut.',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             'Boyutu kontrol edin: güncellemenin eboot.bin dosyası tam olarak 93.825.704 bayttır (89,4 MB); düz bir ELF dosyası olarak 93.667.640 bayttır.',
         'Check this installation':
@@ -11203,8 +11065,6 @@ WORLD = {
             'Dövüş',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             'Kombinasyonlar: tuşa veya fare düğmesine basarken Shift, Ctrl ya da Alt’ı basılı tutun (en fazla üç giriş, örneğin Shift + sol tık). Basılı tutulan bir kombinasyon, parçalarına yapılan atamalardan önceliklidir; böylece sol tık ve Shift + sol tık iki ayrı eylem olabilir. ⚠ başka bir eylemin de kullandığı bir girişi işaretler. Hem kendi başına bir eylem hem de bir kombinasyonun parçası olan bir tuş, kombinasyona geçerken de basılmış olur: Shift, Daire’ye atanmışsa Shift + sol tık, kaçınmayla biten bir koşu başlatır.',
-        'Coming from another version, your characters are found in step IV.':
-            'Başka bir sürümden geliyorsanız karakterleriniz IV. adımda bulunur.',
         'Compare one setting: pictures and frame rate':
             'Bir ayarı karşılaştır: görüntüler ve kare hızı',
         'Controller test':
@@ -11419,8 +11279,6 @@ WORLD = {
             'Avcı bakışı',
         "Hunter's view":
             'Avcının gözünden',
-        'I am new to the port':
-            'Portu ilk kez kullanıyorum',
         'Import':
             'İçe aktar',
         'Import the saves from {} ({}, last played {})?':
@@ -12226,8 +12084,6 @@ WORLD = {
             'Gerekenler',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'Bilgisayarınızın neler yapabildiği (bbport.de’deki donanım kontrolü gibi derecelendirilir) ve bunu ölçen oyun testleri: bir hedef için en iyi ayarlar, ayarların karşılaştırması, kararlılık.',
-        'Where do you come from?':
-            'Nereden geliyorsunuz?',
         'Where the game opens, in a window and in fullscreen.':
             'Oyunun açıldığı yer, pencerede ve tam ekranda.',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -12500,8 +12356,6 @@ WORLD = {
             '可胜任 4K',
         '4× (DLSS on GeForce RTX 50)':
             '4×（GeForce RTX 50 上的 DLSS）',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS，细节略少：显卡负载更低，温度更低、噪音更小（适合笔记本电脑）。',
         '60 FPS: the best picture that keeps 60':
             '60 FPS：能稳定保持 60 帧的最佳画面',
         '60–120 FPS':
@@ -12510,8 +12364,6 @@ WORLD = {
             '8 GB 或以上显存（RTX 3060 Ti、RTX 4060、RX 6700 XT、RX 7600）',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'PS4（导出的存档）',
         'A character is gone or the save is broken':
             '角色不见了或存档损坏',
         'A character without a readable name':
@@ -12536,8 +12388,6 @@ WORLD = {
             '测试期间使用按键、鼠标或手柄会使测试结束。',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             '为此备份命名。按 Enter 保存，按 Esc 保持不变。',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            '稳定 60 FPS，并在显卡能力范围内提供最佳画面。',
         'A stick direction can only be bound to a key, not a mouse button.':
             '摇杆方向只能绑定到键盘按键，不能绑定到鼠标按键。',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -12594,8 +12444,6 @@ WORLD = {
             '与上次相同',
         'As in the game uses the original voice setting; other choices use available tracks.':
             '“与游戏相同”使用游戏原本的语音设置；其他选项使用现有的语音音轨。',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            '游戏允许的最高帧率，最高 120 FPS；画面根据你的电脑设定。',
         'As the game opens it':
             '保持游戏默认',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -12604,8 +12452,6 @@ WORLD = {
             '攻击（R1）',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             '自动：显示器刷新率，最高 120（超过后游戏的时序会出错）。',
-        "Awaken's port":
-            'Awaken 的移植版',
         'Awakening':
             '苏醒',
         'Back':
@@ -12709,8 +12555,6 @@ WORLD = {
             '重新检查',
         'Check the game':
             '检查游戏',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            '检查结果：eboot.bin（约 89 MB）、sce_module、sce_sys 和 dvdroot_ps4（约 29 GB）应直接位于其中。“老猎人”DLC 已包含在年度版中。',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             '检查大小：更新中的 eboot.bin 正好为 93,825,704 字节（89.4 MB），若为普通 ELF 文件则为 93,667,640 字节。',
         'Check this installation':
@@ -12769,8 +12613,6 @@ WORLD = {
             '战斗',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             '组合键：按住 Shift、Ctrl 或 Alt 的同时按下按键或鼠标按键（最多三个输入，例如 Shift + 左键）。按住的组合键优先于其各部分单独的绑定，因此左键和 Shift + 左键可以是两个不同的操作。⚠ 表示该输入也被其他操作使用。如果某个按键本身绑定了操作，同时又是组合键的一部分，那么按组合键的过程中它也会被触发：例如将 Shift 绑定到圆圈键时，Shift + 左键会先开始冲刺，最后变成闪避。',
-        'Coming from another version, your characters are found in step IV.':
-            '如果你来自其他版本，会在第 IV 步找到你的角色。',
         'Compare one setting: pictures and frame rate':
             '比较单项设置：画面和帧率',
         'Controller test':
@@ -12985,8 +12827,6 @@ WORLD = {
             '猎人视野',
         "Hunter's view":
             '猎人视图',
-        'I am new to the port':
-            '我是第一次使用移植版',
         'Import':
             '导入',
         'Import the saves from {} ({}, last played {})?':
@@ -13780,8 +13620,6 @@ WORLD = {
             '你需要准备的',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             '你的电脑性能如何：按 bbport.de 硬件检测的标准评级，并通过游戏测试实际测量：达到目标的最佳设置、设置对比、稳定性。',
-        'Where do you come from?':
-            '你之前在哪里玩？',
         'Where the game opens, in a window and in fullscreen.':
             '游戏打开的位置，窗口和全屏均适用。',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -14052,8 +13890,6 @@ WORLD = {
             '4K 対応',
         '4× (DLSS on GeForce RTX 50)':
             '4×（GeForce RTX 50 の DLSS）',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS でディテールを少し下げます。グラフィックカードの負荷が減り、温度も騒音も抑えられます（ノート PC 向け）。',
         '60 FPS: the best picture that keeps 60':
             '60 FPS：60 を維持できる最高の画質',
         '60–120 FPS':
@@ -14062,8 +13898,6 @@ WORLD = {
             '8 GB 以上のビデオメモリ（RTX 3060 Ti、RTX 4060、RX 6700 XT、RX 7600）',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'PS4（エクスポートしたセーブデータ）',
         'A character is gone or the save is broken':
             'キャラクターが消えた、またはセーブデータが壊れた',
         'A character without a readable name':
@@ -14088,8 +13922,6 @@ WORLD = {
             'テスト中にキー、マウス、コントローラーを使うとテストは終了します。',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             'このバックアップの名前。Enter で確定、Esc で元のまま。',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            'グラフィックカードの余力の範囲で最高の画質を保ち、安定した 60 FPS で動作します。',
         'A stick direction can only be bound to a key, not a mouse button.':
             'スティックの方向にはキーのみ割り当てられます。マウスボタンは割り当てられません。',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -14146,8 +13978,6 @@ WORLD = {
             '前回と同じ',
         'As in the game uses the original voice setting; other choices use available tracks.':
             '「ゲームのまま」はゲーム本来の音声設定を使用し、その他は収録されている音声トラックを使用します。',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            'ゲームが許す限りのフレーム数（最大 120 FPS）で、画質はこの PC に合わせます。',
         'As the game opens it':
             'ゲームの既定のまま',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -14156,8 +13986,6 @@ WORLD = {
             '攻撃 (R1)',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             '自動：ディスプレイのリフレッシュレート、最大 120（それを超えるとゲームのタイミングが崩れます）。',
-        "Awaken's port":
-            'Awaken の移植版',
         'Awakening':
             '目覚め',
         'Back':
@@ -14261,8 +14089,6 @@ WORLD = {
             '再確認',
         'Check the game':
             'ゲームの確認',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            '結果を確認してください：eboot.bin（約 89 MB）、sce_module、sce_sys、dvdroot_ps4（約 29 GB）がフォルダーの直下にあること。The Old Hunters は GOTY 版にすでに含まれています。',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             'サイズを確認してください：アップデートの eboot.bin はちょうど 93,825,704 バイト（89.4 MB）、プレーンな ELF ファイルなら 93,667,640 バイトです。',
         'Check this installation':
@@ -14321,8 +14147,6 @@ WORLD = {
             '戦闘',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             '組み合わせ：キーやマウスボタンを押すときに Shift、Ctrl、Alt を押したままにします（Shift + 左クリックのように、最大 3 つの入力）。押したままの組み合わせは、その構成要素への割り当てより優先されるため、左クリックと Shift + 左クリックを別々のアクションにできます。⚠ は、ほかのアクションでも使われている入力を示します。単独でアクションを持ち、かつ組み合わせの一部でもあるキーは、組み合わせを入力する途中で押されたことになります：○ に Shift を割り当てている場合、Shift + 左クリックはダッシュを始めて回避で終わります。',
-        'Coming from another version, your characters are found in step IV.':
-            '別のバージョンから移行する場合は、ステップ IV でキャラクターを探します。',
         'Compare one setting: pictures and frame rate':
             '1 つの設定を比較：画像とフレームレート',
         'Controller test':
@@ -14537,8 +14361,6 @@ WORLD = {
             '狩人の眼',
         "Hunter's view":
             '狩人の視点',
-        'I am new to the port':
-            '移植版は初めて',
         'Import':
             'インポート',
         'Import the saves from {} ({}, last played {})?':
@@ -15333,8 +15155,6 @@ WORLD = {
             '必要なもの',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'bbport.de のハードウェアチェックと同じ基準で評価した PC の性能と、それを測定するゲームテスト：目標に最適な設定、設定の比較、安定性。',
-        'Where do you come from?':
-            'どこから移行しますか？',
         'Where the game opens, in a window and in fullscreen.':
             'ゲームを開く場所（ウィンドウとフルスクリーンの両方）。',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':
@@ -15606,8 +15426,6 @@ WORLD = {
             '4K 가능',
         '4× (DLSS on GeForce RTX 50)':
             '4× (GeForce RTX 50의 DLSS)',
-        '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-            '60 FPS에 디테일을 조금 낮춤: 그래픽 카드의 부담이 줄어 더 시원하고 조용합니다 (노트북).',
         '60 FPS: the best picture that keeps 60':
             '60 FPS: 60을 유지하는 최고의 화질',
         '60–120 FPS':
@@ -15616,8 +15434,6 @@ WORLD = {
             '비디오 메모리 8 GB 이상 (RTX 3060 Ti, RTX 4060, RX 6700 XT, RX 7600)',
         '90 FPS':
             '90 FPS',
-        'A PS4 (exported save)':
-            'PS4 (내보낸 세이브)',
         'A character is gone or the save is broken':
             '캐릭터가 사라졌거나 세이브가 손상됨',
         'A character without a readable name':
@@ -15642,8 +15458,6 @@ WORLD = {
             '테스트 중 키, 마우스 또는 컨트롤러를 사용하면 테스트가 끝납니다.',
         'A name for this backup. Enter keeps it, Esc leaves it as it was.':
             '이 백업의 이름입니다. Enter로 저장, Esc로 그대로 둡니다.',
-        'A steady 60 FPS with the best picture your graphics card has room for.':
-            '그래픽 카드가 감당할 수 있는 최고의 화질로 안정적인 60 FPS.',
         'A stick direction can only be bound to a key, not a mouse button.':
             '스틱 방향은 마우스 버튼이 아닌 키에만 지정할 수 있습니다.',
         'A test scenario (scenario.json, a .json or a .zip)':
@@ -15700,8 +15514,6 @@ WORLD = {
             '지난번처럼',
         'As in the game uses the original voice setting; other choices use available tracks.':
             '"게임 그대로"는 게임의 원래 음성 설정을 쓰고, 다른 선택지는 사용 가능한 음성 트랙을 씁니다.',
-        'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-            '게임이 허용하는 만큼, 최대 120 FPS까지. 화질은 PC에 맞춰 설정합니다.',
         'As the game opens it':
             '게임 기본값 그대로',
         "Ask in the help forum of the community Discord. Save a report and attach it: it has the log, your settings and this PC's details (no passwords), so a helper sees the cause at once.":
@@ -15710,8 +15522,6 @@ WORLD = {
             '공격 (R1)',
         "Auto: the display refresh, at most 120 (the game's timing breaks above).":
             '자동: 디스플레이 주사율, 최대 120 (그 이상에서는 게임 타이밍이 깨집니다).',
-        "Awaken's port":
-            'Awaken의 포트',
         'Awakening':
             '각성',
         'Back':
@@ -15816,8 +15626,6 @@ WORLD = {
             '다시 확인',
         'Check the game':
             '게임 확인',
-        'Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) are directly inside. The Old Hunters is already part of the GOTY edition.':
-            '결과를 확인하세요: eboot.bin (약 89 MB), sce_module, sce_sys, dvdroot_ps4 (약 29 GB)가 폴더 바로 안에 있어야 합니다. The Old Hunters는 GOTY 에디션에 이미 포함되어 있습니다.',
         'Check the size: eboot.bin of the update is exactly 93,825,704 bytes (89.4 MB), or 93,667,640 bytes as a plain ELF file.':
             '크기를 확인하세요: 업데이트의 eboot.bin은 정확히 93,825,704바이트 (89.4 MB)이며, 일반 ELF 파일이라면 93,667,640바이트입니다.',
         'Check this installation':
@@ -15876,8 +15684,6 @@ WORLD = {
             '전투',
         'Combinations: hold Shift, Ctrl or Alt while pressing the key or mouse button (up to three inputs, such as Shift + left click). A held combination wins over the bindings on its parts, so left click and Shift + left click can be two actions. ⚠ marks an input another action uses too. A key that is both an action of its own and part of a combination is pressed on the way into it: with Shift on Circle, Shift + left click starts a sprint that ends as a dodge.':
             '조합: 키나 마우스 버튼을 누를 때 Shift, Ctrl 또는 Alt를 누르고 있으세요 (최대 세 개 입력, 예: Shift + 왼쪽 클릭). 누르고 있는 조합은 각 부분에 지정된 키보다 우선하므로, 왼쪽 클릭과 Shift + 왼쪽 클릭을 서로 다른 동작으로 쓸 수 있습니다. ⚠는 다른 동작에서도 쓰는 입력을 표시합니다. 자체 동작이 있으면서 조합의 일부이기도 한 키는 조합을 누르는 과정에서 함께 눌립니다: Shift가 동그라미에 지정되어 있으면 Shift + 왼쪽 클릭은 달리기로 시작해 회피로 끝납니다.',
-        'Coming from another version, your characters are found in step IV.':
-            '다른 버전에서 넘어왔다면 IV단계에서 캐릭터를 찾습니다.',
         'Compare one setting: pictures and frame rate':
             '설정 하나 비교: 화면과 프레임 속도',
         'Controller test':
@@ -16092,8 +15898,6 @@ WORLD = {
             '사냥꾼의 시야',
         "Hunter's view":
             '사냥꾼의 시점',
-        'I am new to the port':
-            '포트를 처음 사용합니다',
         'Import':
             '가져오기',
         'Import the saves from {} ({}, last played {})?':
@@ -16888,8 +16692,6 @@ WORLD = {
             '필요한 것',
         'What your PC can do, rated like the hardware check on bbport.de, and game tests that measure it: the best settings for a goal, settings side by side, stability.':
             'bbport.de의 하드웨어 검사와 같은 방식으로 평가한 PC 성능, 그리고 이를 측정하는 게임 테스트: 목표에 맞는 최적 설정, 설정 비교, 안정성.',
-        'Where do you come from?':
-            '어디에서 넘어오셨나요?',
         'Where the game opens, in a window and in fullscreen.':
             '게임이 열리는 위치(창 모드와 전체 화면 모두).',
         'Width × height, e.g. 2400x1080 (from 640x360 to 7680x4320).':

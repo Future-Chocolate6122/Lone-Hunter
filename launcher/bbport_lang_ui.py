@@ -15,12 +15,6 @@ UI = {'de': {
     'Nothing found. Try other words, or open Help.': 'Nichts gefunden. Versuch andere Wörter oder öffne die Hilfe.',
     # ---- Play ----
     'Your goal': 'Dein Ziel', 'Smooth (goal)': 'Flüssig', 'Balanced (goal)': 'Ausgewogen', 'Quiet (goal)': 'Leise',
-    'As many frames as the game allows, up to 120 FPS; the picture made for your PC.':
-        'So viele Bilder, wie das Spiel erlaubt, bis 120 FPS; das Bild passend zu deinem PC.',
-    'A steady 60 FPS with the best picture your graphics card has room for.':
-        'Stabile 60 FPS mit dem besten Bild, für das deine Grafikkarte Luft hat.',
-    '60 FPS and a little less detail: the graphics card works less, stays cooler and quieter (laptops).':
-        '60 FPS und etwas weniger Details: Die Grafikkarte arbeitet weniger, bleibt kühler und leiser (Laptops).',
     '• No saves yet: bring your character from another version, or the game creates them':
         '• Noch keine Spielstände: Bring deinen Charakter aus einer anderen Version mit, oder das Spiel legt sie an',
     'not signed in ›': 'nicht angemeldet ›', 'signed in as {}': 'angemeldet als {}', 'Cheats on: {}': 'Cheats an: {}',
@@ -74,7 +68,6 @@ UI = {'de': {
         'Ziel „Leise“: eine Qualitätsstufe niedriger, weniger Arbeit für die Grafikkarte.',
     'Goal "Balanced": a steady 60 FPS.': 'Ziel „Ausgewogen“: stabile 60 FPS.',
     'Goal "Quiet": 60 FPS; the card rests between frames.': 'Ziel „Leise“: 60 FPS; die Karte ruht zwischen den Bildern.',
-    'Goal "Quiet": model detail as in the game.': 'Ziel „Leise“: Modelldetail wie im Spiel.',
     'Goal "Quiet": object motion vectors off (they cost about 5–10% FPS).':
         'Ziel „Leise“: Objekt-Bewegungsvektoren aus (sie kosten etwa 5–10 % FPS).',
     # ---- Saves ----
@@ -281,10 +274,6 @@ UI = {'de': {
         'deine Hardware ein und bringt deinen Charakter mit. Jede Einstellung lässt sich danach im Launcher ändern.',
     'A few steps to your first hunt. Every setting can be changed in the launcher afterwards.':
         'Ein paar Schritte bis zu deiner ersten Jagd. Jede Einstellung lässt sich danach im Launcher ändern.',
-    'Where do you come from?': 'Woher kommst du?', 'I am new to the port': 'Ich bin neu beim Port',
-    "Awaken's port": 'Awakens Port', 'A PS4 (exported save)': 'Eine PS4 (exportierter Spielstand)',
-    'Coming from another version, your characters are found in step IV.':
-        'Kommst du von einer anderen Version, werden deine Charaktere in Schritt IV gefunden.',
     'Your game and your PC': 'Dein Spiel und dein PC',
     'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
         'Vor dem ersten Start geprüft, damit er nicht an etwas scheitert, das du jetzt beheben kannst. Nichts verlässt '

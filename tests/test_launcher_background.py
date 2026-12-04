@@ -431,8 +431,42 @@ class SetupGuideTests(unittest.TestCase):
                                  saves_card=lambda body, **_options: tkinter.Frame(body))
         guide = self.guide = bbport_setup.SetupGuide.__new__(bbport_setup.SetupGuide)
         guide.app, guide.tk, guide.ttk, guide.px = self.app, tkinter, ttk, int
-        guide.origin, guide.first = types.SimpleNamespace(get=lambda: 'new'), True
+        guide.first = True
         self.body = tkinter.Frame(root)
+
+    def test_characters_of_other_versions_are_always_looked_for(self):
+        """No "Where do you come from?" in the welcome: the saves step always looks, the card shows what it finds."""
+        import inspect
+        import bbport_setup
+        calls = []
+        self.app.saves_card = lambda body, **options: calls.append(options) or __import__('tkinter').Frame(body)
+        self.guide.step_carry(self.body)
+        self.assertTrue(calls[0]['hide_empty'])
+        self.assertNotIn('Where do you come from?', inspect.getsource(bbport_setup.SetupGuide.step_welcome))
+
+    def test_the_frame_generation_box_decides(self):
+        """Ticked: the card's frame generation; cleared: off, even when the original port's settings had it on."""
+        import tkinter
+        self.app.rating = types.SimpleNamespace(frame_gen='dlss')
+        self.app.recommended = lambda res: (res, '2560x1440', [('ini', 'frame_gen', 'dlss', 'kept as it was')])
+        self.app.apply_profile = mock.Mock()
+        self.guide.choice, self.guide.frame_gen = '1440p', tkinter.BooleanVar(value=False)
+        self.guide.apply_graphics()
+        self.assertIn(('ini', 'frame_gen', 'off', ''), self.app.apply_profile.call_args[0][0])
+        self.guide.frame_gen.set(True)
+        self.guide.apply_graphics()
+        self.assertIn(('ini', 'frame_gen', 'dlss', ''), self.app.apply_profile.call_args[0][0])
+
+    def test_a_closed_guide_leaves_no_goal_note_behind(self):
+        """The guide's goal note is gone once it closes: a later goal change updated it and failed (TclError)."""
+        import tkinter
+        gone, kept = tkinter.Label(self.body), tkinter.Label(self.body)
+        self.app.goal_notes = [gone, kept]
+        gone.destroy()
+        self.app.var('goal', 'app').set('quiet')
+        self.app.show_goal()
+        self.assertEqual(self.app.goal_notes, [kept])
+        self.assertIn('720p', kept.cget('text'))
 
     def test_the_saves_step_says_offline_and_asks_for_no_account(self):
         self.guide.step_carry(self.body)

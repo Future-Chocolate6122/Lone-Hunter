@@ -663,14 +663,27 @@ def low_end(rating):
 
 
 # The player's goal (the launcher's Play page): it moves the profile along one line, the hardware
-# decides where on it. smooth: as many FPS as the game allows (up to 120); balanced: a steady
-# 60 FPS with the best picture the card has room for; quiet: 60 FPS with less work for the card
-# (laptops, noise, power).
-GOALS = ('smooth', 'balanced', 'quiet')
+# decides where on it, and it chooses the resolution (goal_class). quiet: 720p at 60 FPS with the least
+# work for the card (laptops, noise, power); smooth: as many FPS as the game allows (up to 120), one
+# resolution step below the best one; balanced: a steady 60 FPS at the best resolution for this PC.
+GOALS = ('quiet', 'smooth', 'balanced')  # in the order of the goal buttons
+QUIET_OUTPUT = '1280x720'
 GOAL_FPS = {'smooth': 120, 'balanced': 60, 'quiet': 60}  # the performance test's frame rate goal
 # The upscalers of the FSR 4 family (4.0 and the 4.1 methods): they sharpen by themselves.
 FSR4_FAMILY = ('fsr4', 'fsr411', 'fsr412')
 SHARPEN_WITH_FSR4 = 'FSR 4 sharpens by itself: sharpening on top of it brings flaws along edges.'
+
+
+def goal_class(rating, available, goal):
+    """The resolution a goal chooses: '720p' (QUIET_OUTPUT) for quiet; for balanced the recommended one; for
+    smooth one step below it (on a 1080p display both are 1080p)."""
+    best = recommended_class(rating, available)
+    if goal == 'quiet':
+        return '720p'
+    if goal == 'balanced':
+        return best
+    lower = [res for res in RESOLUTIONS[:RESOLUTIONS.index(best)] if res in available]
+    return lower[-1] if lower else best
 
 
 def step_preset(preset, steps):
@@ -701,9 +714,12 @@ def profile(rating, res, output, current=None, goal='smooth'):
     out = []
     add = lambda store, key, value, why: out.append((store, key, value, why))
 
-    add('ini', 'output_res', output, 'The highest resolution up to your display at which your PC is expected to '
-                                     'reach 60 FPS or more (else 30–60, else 1080p).' if output != '1280x720' else
-        'Below the minimum at 1080p: 720p, the low end of the minimum requirements.')
+    if goal == 'quiet' and output == QUIET_OUTPUT:
+        add('ini', 'output_res', output, 'Goal "Quiet": 720p, the least work for the graphics card.')
+    else:
+        add('ini', 'output_res', output, 'The highest resolution up to your display at which your PC is expected '
+                                         'to reach 60 FPS or more (else 30–60, else 1080p).'
+            if output != '1280x720' else 'Below the minimum at 1080p: 720p, the low end of the minimum requirements.')
     if four_gb:
         add('ini', 'upscaler', 'fsr3', 'The website\'s settings for 4 GB cards: FSR 3.1.')
     elif upscaler == 'off':
@@ -717,6 +733,8 @@ def profile(rating, res, output, current=None, goal='smooth'):
         add('ini', 'preset', '3', 'The website\'s settings for 4 GB cards: Performance.')
     elif upscaler == 'off':
         pass  # the quality preset is the upscaler's render scale
+    elif goal == 'quiet' and output == QUIET_OUTPUT:
+        add('ini', 'preset', '1', 'Goal "Quiet": Quality, so that 720p still renders 480 lines.')
     elif output == '1280x720':
         add('ini', 'preset', '2', 'Balanced: Performance would render 720p from only 360 lines.')
     elif goal == 'balanced' and picture >= 5:
@@ -744,14 +762,18 @@ def profile(rating, res, output, current=None, goal='smooth'):
     add('app', 'frame_cap', '', 'Auto: the display refresh, at most 120 (the game\'s timing breaks above).')
     add('ini', 'effect_game_aa', upscaler == 'off' and not four_gb,
         'The game\'s own anti-aliasing only without an upscaler: the upscaler smooths edges itself.')
-    add('ini', 'effect_ssao', picture >= 3, 'Ambient occlusion costs GPU time: on from "Above minimum".')
-    add('ini', 'effect_dynamic_shadows', picture >= 3, 'Shadows of dynamic lights: on from "Above minimum".')
+    if goal == 'quiet':
+        add('ini', 'effect_ssao', False, 'Goal "Quiet": ambient occlusion off.')
+        add('ini', 'effect_dynamic_shadows', False, 'Goal "Quiet": shadows of dynamic lights off.')
+    else:
+        add('ini', 'effect_ssao', picture >= 3, 'Ambient occlusion costs GPU time: on from "Above minimum".')
+        add('ini', 'effect_dynamic_shadows', picture >= 3, 'Shadows of dynamic lights: on from "Above minimum".')
     if picture < 5 and current.get('effect_ssr'):
         add('ini', 'effect_ssr', False, 'Screen-space reflections are expensive: off below "4K-ready" headroom.')
     if four_gb:
         lod, why = '0', 'The website\'s settings for 4 GB cards: model detail as in the game.'
-    elif goal == 'quiet' and picture >= 3 and not g.igpu:
-        lod, why = '0', 'Goal "Quiet": model detail as in the game.'
+    elif goal == 'quiet':
+        lod, why = '1', 'Goal "Quiet": lower model detail.'
     elif picture >= 3 and not g.igpu:
         lod, why = '0', 'Model detail as in the game.'
     else:
@@ -763,7 +785,9 @@ def profile(rating, res, output, current=None, goal='smooth'):
         add('ini', 'object_motion', picture >= 4 and not four_gb,
             'Object motion vectors cost about 5–10% FPS: on from "Recommended".')
     frame_gen_ok = level >= 4 and (g.frame_gen or g.vram >= 12)
-    if current.get('frame_gen', 'off') != 'off' and not frame_gen_ok:
+    if goal == 'quiet':
+        add('ini', 'frame_gen', 'off', 'Goal "Quiet": no frame generation, the graphics card rests.')
+    elif current.get('frame_gen', 'off') != 'off' and not frame_gen_ok:
         add('ini', 'frame_gen', 'off', 'Frame generation needs about 60 base FPS and 12–16 GB of video memory.')
     return out
 

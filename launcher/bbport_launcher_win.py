@@ -608,7 +608,9 @@ def original_settings():
     if not isinstance(settings, dict):
         return {}
     kept = {key: value for key, value in settings.items() if not legacy_key(key)}
-    textfile.REPAIRS.append(f'Settings: taken over from {ORIGINAL_CONFIG_FILE} (without its online settings)')
+    note = f'Settings: taken over from {ORIGINAL_CONFIG_FILE} (without its online settings)'
+    if note not in textfile.REPAIRS:  # settings.json is read more than once before it is first written
+        textfile.REPAIRS.append(note)
     return kept
 
 
@@ -2313,18 +2315,20 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         self.vars['output_res'].trace_add('write', lambda *_a: self.show_rating_check())
         self.show_rating_check()
 
-    GOAL_TEXTS = {'smooth': ('Smooth', 'As many frames as the game allows, up to 120 FPS; the picture made for your PC.'),
-                  'balanced': ('Balanced', 'A steady 60 FPS with the best picture your graphics card has room for.'),
-                  'quiet': ('Quiet', '60 FPS and a little less detail: the graphics card works less, stays cooler '
-                                     'and quieter (laptops).')}
+    GOAL_TEXTS = {'quiet': ('Quiet', '720p at 60 FPS with the least detail: the graphics card works as little as '
+                                     'possible, stays cooler and quieter (laptops).'),
+                  'smooth': ('Smooth', 'As many frames as the game allows, up to 120 FPS, one resolution step below '
+                                       'the sharpest one for your PC.'),
+                  'balanced': ('Balanced', 'A steady 60 FPS at the best resolution and picture your graphics card '
+                                           'has room for.')}
 
     def goal_switch(self, parent, bg=None):
-        """Three buttons in a row: smooth, balanced, quiet (the player's goal)."""
+        """Three buttons in a row: quiet, smooth, balanced (the player's goal, hardware.GOALS)."""
         tk, px = self.tk, self.px
         bg = bg or CARD
         holder = tk.Frame(parent, bg=LINE, padx=1, pady=1)
         var = self.var('goal', 'app')
-        for value in ('smooth', 'balanced', 'quiet'):
+        for value in hardware.GOALS:
             tk.Radiobutton(holder, text=self.goal_name(value), variable=var, value=value, indicatoron=False,
                            command=lambda v=value: self.set_goal(v), bg=theme.SURFACE, fg=theme.TEXT_SOFT,
                            selectcolor=theme.BLOOD, activebackground=theme.SURFACE, activeforeground=theme.TEXT_STRONG,
@@ -2341,8 +2345,10 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         return english if text == f'{english} (goal)' else text
 
     def show_goal(self):
+        """The goal's description under each goal switch still on screen (the setup guide's goes with it)."""
         goal = self.var('goal', 'app').get()
-        for note in getattr(self, 'goal_notes', []):
+        self.goal_notes = [note for note in getattr(self, 'goal_notes', []) if note.winfo_exists()]
+        for note in self.goal_notes:
             note.configure(text=_(self.GOAL_TEXTS.get(goal, self.GOAL_TEXTS['smooth'])[1]))
 
     def set_goal(self, goal):
@@ -5210,7 +5216,7 @@ def hide_tcl_socket(interp):
     """Tcl, which Tk runs on, has a socket command of its own: the only way left to a connection in the launcher's
     process. Nothing uses it; hidden, no Tcl script can call it."""
     interp.tk.call('interp', 'hide', '', 'socket')
-    if interp.tk.call('info', 'commands', 'socket'):
+    if str(interp.tk.call('info', 'commands', 'socket')) == 'socket':
         raise RuntimeError('Tcl socket command still visible')
 
 

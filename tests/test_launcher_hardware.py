@@ -271,16 +271,35 @@ class ProfileTests(unittest.TestCase):
 
 
 class GoalTests(unittest.TestCase):
-    """The player's goal (Play page): smooth, balanced (60 FPS, best picture), quiet (60 FPS, less work)."""
+    """The player's goal (Play page): quiet (720p, 60 FPS, least work), smooth, balanced (60 FPS, best picture)."""
 
     def test_a_strong_pc(self):
         r = rate('amd-rx-9070-xt', 'AMD Ryzen 7 5800X 8-Core Processor', 32)
-        smooth, balanced, quiet = (profile(r, goal=g) for g in hardware.GOALS)
+        quiet, smooth, balanced = (profile(r, goal=g) for g in hardware.GOALS)
         self.assertEqual((smooth['preset'], smooth['fps_mode'], smooth['model_lod']), ('1', 'uncap', '0'))
         self.assertEqual((balanced['preset'], balanced['fps_mode'], balanced['model_lod']), ('0', '60', '0'))
-        self.assertEqual((quiet['preset'], quiet['fps_mode'], quiet['model_lod']), ('2', '60', '0'))
+        self.assertEqual((quiet['preset'], quiet['fps_mode'], quiet['model_lod']), ('2', '60', '1'))
         self.assertTrue(smooth['object_motion'] and balanced['object_motion'])
         self.assertFalse(quiet['object_motion'])
+
+    def test_the_goals_choose_the_resolution(self):
+        """Quiet 720p; Smooth one step below the recommended resolution; Balanced the recommended one."""
+        r = rate('nvidia-rtx-5060-ti-8-gb', 'AMD Ryzen 7 7700X 8-Core Processor', 32)
+        wide = hardware.outputs(2560, 1440)
+        self.assertEqual(hardware.recommended_class(r, wide), '1440p')
+        self.assertEqual([hardware.goal_class(r, wide, g) for g in hardware.GOALS], ['720p', '1080p', '1440p'])
+        full_hd = hardware.outputs(1920, 1080)
+        self.assertEqual([hardware.goal_class(r, full_hd, g) for g in hardware.GOALS], ['720p', '1080p', '1080p'])
+
+    def test_quiet_is_the_least_work(self):
+        r = rate('nvidia-rtx-5060-ti-8-gb', 'AMD Ryzen 7 7700X 8-Core Processor', 32)
+        quiet = {key: value for _store, key, value, _why in
+                 hardware.profile(r, '1080p', hardware.QUIET_OUTPUT, {'frame_gen': 'dlss'}, 'quiet')}
+        self.assertEqual((quiet['output_res'], quiet['upscaler'], quiet['preset'], quiet['fps_mode']),
+                         ('1280x720', 'dlss', '1', '60'))
+        self.assertEqual((quiet['effect_ssao'], quiet['effect_dynamic_shadows'], quiet['object_motion']),
+                         (False, False, False))
+        self.assertEqual((quiet['model_lod'], quiet['frame_gen']), ('1', 'off'))
 
     def test_balanced_gives_more_detail_only_with_room(self):
         r = rate('nvidia-rtx-4060', 'Intel Core i5-12400F', 16)
