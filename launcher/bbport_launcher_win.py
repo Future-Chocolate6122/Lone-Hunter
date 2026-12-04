@@ -2318,8 +2318,8 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
 
     GOAL_TEXTS = {'quiet': ('Quiet', '720p at 60 FPS with the least detail: the graphics card works as little as '
                                      'possible, stays cooler and quieter (laptops).'),
-                  'smooth': ('Smooth', 'As many frames as the game allows, up to 120 FPS, one resolution step below '
-                                       'the sharpest one for your PC.'),
+                  'smooth': ('Smooth', 'As many frames as the game allows, up to 120 FPS: rendered at a lower '
+                                       'resolution and rebuilt by the upscaler at your display\'s.'),
                   'balanced': ('Balanced', 'A steady 60 FPS at the best resolution and picture your graphics card '
                                            'has room for.')}
 

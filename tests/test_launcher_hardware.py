@@ -283,13 +283,24 @@ class GoalTests(unittest.TestCase):
         self.assertFalse(quiet['object_motion'])
 
     def test_the_goals_choose_the_resolution(self):
-        """Quiet 720p; Smooth one step below the recommended resolution; Balanced the recommended one."""
+        """Quiet 720p; Smooth the display's own, rendering as one step below the recommended resolution;
+        Balanced the recommended one."""
         r = rate('nvidia-rtx-5060-ti-8-gb', 'AMD Ryzen 7 7700X 8-Core Processor', 32)
         wide = hardware.outputs(2560, 1440)
         self.assertEqual(hardware.recommended_class(r, wide), '1440p')
-        self.assertEqual([hardware.goal_class(r, wide, g) for g in hardware.GOALS], ['720p', '1080p', '1440p'])
+        self.assertEqual([hardware.goal_class(r, wide, g) for g in hardware.GOALS], ['720p', '1440p', '1440p'])
+        self.assertEqual(hardware.smooth_class(r, wide), '1080p')
         full_hd = hardware.outputs(1920, 1080)
         self.assertEqual([hardware.goal_class(r, full_hd, g) for g in hardware.GOALS], ['720p', '1080p', '1080p'])
+
+    def test_smooth_rebuilds_the_displays_resolution(self):
+        """1440p from what 1080p Quality renders (720 lines): Performance. 4K from 1440p Quality (960): Performance."""
+        r = rate('nvidia-rtx-5060-ti-8-gb', 'AMD Ryzen 7 7700X 8-Core Processor', 32)
+        smooth = {key: value for _store, key, value, _why in
+                  hardware.profile(r, '1080p', '2560x1440', {}, 'smooth')}
+        self.assertEqual((smooth['output_res'], smooth['preset']), ('2560x1440', '3'))
+        self.assertEqual(hardware.rebuilt_preset(5, '1440p', '3840x2160'), '3')
+        self.assertEqual(hardware.rebuilt_preset(5, '1080p', '1920x1080'), '1')
 
     def test_quiet_is_the_least_work(self):
         r = rate('nvidia-rtx-5060-ti-8-gb', 'AMD Ryzen 7 7700X 8-Core Processor', 32)

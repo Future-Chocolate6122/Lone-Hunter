@@ -469,14 +469,15 @@ class SetupGuideTests(unittest.TestCase):
         self.assertIn(('ini', 'frame_gen', 'dlss', ''), self.app.apply_profile.call_args[0][0])
 
     def test_each_goal_has_its_resolution(self):
-        """Quiet 720p (rated as 1080p), Smooth one step below the recommended resolution, Balanced that one."""
+        """Quiet 720p (rated as 1080p); Smooth the display's 1440p, rated as the 1080p it renders as; Balanced the
+        recommended 1440p."""
         import bbport_hardware as hardware
         app = self.app
         app.rating = hardware.assess(hardware.GPU_BY_ID['nvidia-rtx-5060-ti-8-gb'],
                                      hardware.cpu_from_name('AMD Ryzen 7 7700X 8-Core Processor'), 32)
         app.display_size = lambda: (2560, 1440)
         app.current_settings, app.app = lambda: {}, {}
-        for goal, expected in (('quiet', ('1080p', '1280x720')), ('smooth', ('1080p', '1920x1080')),
+        for goal, expected in (('quiet', ('1080p', '1280x720')), ('smooth', ('1080p', '2560x1440')),
                                ('balanced', ('1440p', '2560x1440'))):
             with self.subTest(goal=goal):
                 app.var('goal', 'app').set(goal)

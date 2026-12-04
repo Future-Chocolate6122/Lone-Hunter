@@ -675,15 +675,33 @@ SHARPEN_WITH_FSR4 = 'FSR 4 sharpens by itself: sharpening on top of it brings fl
 
 
 def goal_class(rating, available, goal):
-    """The resolution a goal chooses: '720p' (QUIET_OUTPUT) for quiet; for balanced the recommended one; for
-    smooth one step below it (on a 1080p display both are 1080p)."""
-    best = recommended_class(rating, available)
+    """The output resolution a goal chooses: '720p' (QUIET_OUTPUT) for quiet; for balanced the recommended one; for
+    smooth the display's own, which the upscaler rebuilds from what smooth_class renders."""
     if goal == 'quiet':
         return '720p'
     if goal == 'balanced':
-        return best
+        return recommended_class(rating, available)
+    return [res for res in RESOLUTIONS if res in available][-1]
+
+
+def smooth_class(rating, available):
+    """The resolution whose rendering the goal "Smooth" costs: one step below the recommended one (on a 1080p
+    display, 1080p). Its output is the display's own (goal_class): a lower quality preset renders as much."""
+    best = recommended_class(rating, available)
     lower = [res for res in RESOLUTIONS[:RESOLUTIONS.index(best)] if res in available]
     return lower[-1] if lower else best
+
+
+RES_HEIGHTS = {'1080p': 1080, '1440p': 1440, '4K': 2160}
+PRESET_SCALES = {'0': 1.0, '1': 1.5, '2': 1.7, '3': 2.0, '4': 3.0}  # the launcher's presets (bbport.ini preset)
+
+
+def rebuilt_preset(level, res, output):
+    """The quality preset that renders `output` from about as many lines as `res` at its own preset renders: the
+    upscaler rebuilds the display's resolution instead of the picture being stretched to it afterwards."""
+    render = RES_HEIGHTS[res] / PRESET_SCALES[quality_for(level, res)]
+    wanted = int(str(output).split('x')[1]) / render
+    return min(('1', '2', '3', '4'), key=lambda preset: abs(PRESET_SCALES[preset] - wanted))
 
 
 def step_preset(preset, steps):
@@ -735,6 +753,10 @@ def profile(rating, res, output, current=None, goal='smooth'):
         pass  # the quality preset is the upscaler's render scale
     elif goal == 'quiet' and output == QUIET_OUTPUT:
         add('ini', 'preset', '1', 'Goal "Quiet": Quality, so that 720p still renders 480 lines.')
+    elif goal == 'smooth' and resolution_class(output) != res and RES_HEIGHTS.get(resolution_class(output), 0) > \
+            RES_HEIGHTS[res]:
+        add('ini', 'preset', rebuilt_preset(picture, res, output),
+            'Goal "Smooth": rendered as for a lower resolution and rebuilt by the upscaler at your display\'s.')
     elif output == '1280x720':
         add('ini', 'preset', '2', 'Balanced: Performance would render 720p from only 360 lines.')
     elif goal == 'balanced' and picture >= 5:

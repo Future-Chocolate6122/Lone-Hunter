@@ -54,12 +54,18 @@ def after_colon(text):
     return re.split(r'\s*[:：]\s*', text, maxsplit=1)[-1]
 
 
-def upscaling_text(g, level, res, tr):
+PRESET_NAMES = {'0': 'Native AA', '1': 'Quality', '2': 'Balanced', '3': 'Performance', '4': 'Ultra Performance'}
+
+
+def upscaling_text(g, level, res, tr, preset=None):
     """A resolution card's upscaler line, marked as upscaling (not frame generation): "DLSS Quality (upscaling)".
-    720p (the goal "Quiet") renders with Quality."""
+    `preset`: the one the goal's settings use at this card (720p: Quality; Smooth at the display's resolution: a
+    lower one, rebuilt_preset)."""
     name = hardware.upscaler_name(g)
     text = hardware.settings_text(g, level, '1080p' if res == '720p' else res, tr)
-    if res == '720p' and name and level:
+    if name and level and preset in PRESET_NAMES:
+        text = f'{name} {PRESET_NAMES[preset]}'  # the upscaler's own preset names, not translated
+    elif res == '720p' and name and level:
         text = f'{name} {hardware.QUALITY_NAMES["1"]}'
     if text and name and text.startswith(name):
         return '{} ({})'.format(text, tr('upscaling'))
@@ -228,6 +234,10 @@ class SetupMixin:
         # 720p (the goal "Quiet"): rated as 1080p, the lowest row of the rating, and returned as that class.
         output = hardware.QUIET_OUTPUT if res == '720p' else available.get(res, '1920x1080')
         res = '1080p' if res == '720p' else res
+        if goal == 'smooth':  # rated as what it renders: the output is rebuilt by the upscaler (rebuilt_preset)
+            lower = hardware.smooth_class(self.rating, available)
+            if hardware.RESOLUTIONS.index(lower) < hardware.RESOLUTIONS.index(res):
+                res = lower
         entries = hardware.profile(self.rating, res, output, self.current_settings(), goal)
         if ('ini', 'upscaler', 'fsr4') in [entry[:3] for entry in entries]:
             capabilities = getattr(self, 'fsr411_support', None)
@@ -2915,7 +2925,11 @@ class SetupGuide:
                 (w, h), px(14), fill, line, (2 if on else 1) * self.app.dpi), theme.BG)
             c.create_image(0, 0, image=c.bg, anchor='nw')
             quiet = res == '720p'  # the goal "Quiet": rated as 1080p, capped at 60 FPS
-            level = r.levels['1080p' if quiet else res]
+            chosen = self.app.recommended(res)  # what the goal's settings are at this card
+            rated = chosen[0] if chosen else ('1080p' if quiet else res)
+            preset = next((value for _store, key, value, _why in chosen[2] if key == 'preset'), None) \
+                if chosen else None
+            level = r.levels[rated]
             c.create_text(px(20), px(36), text=res, anchor='w', fill=theme.TEXT_STRONG, font=(theme.HEAD_BOLD, 22))
             c.create_text(px(21), px(62), text=c.output.replace('x', ' × '), anchor='w', fill=theme.MUTED,
                           font=(theme.BODY, 9))
@@ -2928,7 +2942,7 @@ class SetupGuide:
                 c.create_image(px(20) + round(i * (seg_w + gap)), px(88), image=image, anchor='nw')
             fps = _('60 FPS') if quiet and level >= 3 else _(hardware.LEVELS[level])
             c.create_text(px(20), px(120), text=fps, anchor='w', fill=level_color(level), font=(theme.BODY_SEMI, 13))
-            c.create_text(px(20), px(146), text=upscaling_text(r.gpu, level, res, _) or '—', anchor='w',
+            c.create_text(px(20), px(146), text=upscaling_text(r.gpu, level, res, _, preset) or '—', anchor='w',
                           fill=theme.TEXT_SOFT, font=(theme.BODY, 9))
             if c.recommended:
                 text = _('RECOMMENDED')
