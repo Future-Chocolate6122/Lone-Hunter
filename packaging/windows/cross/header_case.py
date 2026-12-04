@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Windows file names ignore case; Linux's do not. For every #include <Name.h> in the sources whose exact name is
 missing from the sysroot's headers but exists in another case (Shlobj.h -> shlobj.h), a forwarding header under
 OUT, which clang64.cmake adds to the include path (LH_CASE).

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Lone Hunter opens no network connection (docs/SECURITY_REVIEW.md, specs/offline-hardening).
 
 What runs on the player's PC is checked here: the Windows launcher, run.py and the scripts it runs, and the

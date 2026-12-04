@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Builds the fsr4vk provider (FSR 4.1.1 on Vulkan, amd_fidelityfx_upscaler_vk.dll) from source, instead of
 # shipping a binary built by someone else (docs/SECURITY_REVIEW.md, "fsr4vk").
 #

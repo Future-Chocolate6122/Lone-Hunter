@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-2.0-or-later
 """The last step of package.sh: the staged package must be the reviewed one, or no zip is made.
 
     verify_package.py PACKAGE_DIR

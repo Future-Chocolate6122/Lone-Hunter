@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Lone Hunter's own launcher texts (the offline version: no online play, no updates, no downloads), in every
 language besides English. Keyed by the English text like bbport_lang; merged into its tables on import."""
 import bbport_lang
