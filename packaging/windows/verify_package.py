@@ -46,7 +46,7 @@ NETWORK_ALLOWED = {
 REMOVED = ('seamless', 'bbsc', 'bb-probe-seamless.exe', 'bbsc-launch.exe', 'licenses/wepoll-LICENSE.txt',
            'licenses/cpp-httplib-LICENSE.txt', 'licenses/online-code-NOTICE.md', 'licenses/protobuf-LICENSE.txt',
            'licenses/openssl-LICENSE.txt', 'licenses/miniupnpc-LICENSE.txt', 'licenses/abseil-cpp-LICENSE.txt')
-PYTHON_NETWORK = ('_socket*.pyd', '_ssl*.pyd', 'select*.pyd', 'libssl*.dll', 'libcrypto*.dll')
+PYTHON_NETWORK = ('_socket*.pyd', '_ssl*.pyd', 'select*.pyd', 'libssl*.dll')  # libcrypto: hashlib's hashes, no network
 
 
 def load(name, path):

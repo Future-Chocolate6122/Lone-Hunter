@@ -21,9 +21,10 @@ def bundle_files(folder):
     require(folder.is_dir(), f'Runtime bundle is missing: {folder}')
     native = [p for p in folder.rglob('*') if p.is_file() and p.suffix.lower() in ('.pyd', '.dll')]
     names = {p.name.lower() for p in native}
-    # Lone Hunter's launcher is frozen without Python's network modules (package.sh, --exclude-module).
+    # Lone Hunter's launcher is frozen without Python's network modules (package.sh, --exclude-module). libcrypto
+    # stays: hashlib's SHA-256 uses it, and it has no network code (TLS is libssl's).
     for name in names:
-        require(not name.startswith(('_ssl', '_socket', 'select', 'libssl', 'libcrypto')),
+        require(not name.startswith(('_ssl', '_socket', 'select', 'libssl')),
                 f'network module in the check bundle: {name}')
     require(f'python{sys.version_info.major}{sys.version_info.minor}.dll' in names,
             'Python DLL missing from the check bundle')

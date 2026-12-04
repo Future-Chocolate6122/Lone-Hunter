@@ -54,7 +54,7 @@ class RuntimeCheckTests(unittest.TestCase):
 
     def test_a_network_module_is_refused(self):
         """Lone Hunter freezes the launcher without Python's network modules (package.sh --exclude-module)."""
-        for name in ('_ssl.pyd', '_socket.pyd', 'select.pyd', 'libssl-3.dll', 'libcrypto-3.dll'):
+        for name in ('_ssl.pyd', '_socket.pyd', 'select.pyd', 'libssl-3.dll'):
             with self.subTest(file=name):
                 target = self.own / name
                 target.write_bytes(b'network')

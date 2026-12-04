@@ -84,6 +84,13 @@ folders, upscalers).
 
 ## Building from source
 
+**On Linux, the whole package:** `bash packaging/windows/cross/package.sh` (needs nix, and network access to
+repo.msys2.org and www.python.org while it builds). It fetches MSYS2's libraries with their signatures checked,
+cross-compiles the engine with LLVM, builds fsr4vk, freezes the launcher in Wine with python.org's Windows Python,
+and verifies the package before zipping it.
+
+**On Windows**, as the original port:
+
 1. **fsr4vk** (FSR 4.1.1 on Vulkan), on Linux or WSL with Ubuntu 24.04:
    `bash packaging/windows/build_fsr4vk.sh`. It builds the provider from its pinned source and
    stops unless the result is the pinned, reproducible file. Copy `out/fsr4vk` and
