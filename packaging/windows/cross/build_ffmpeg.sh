@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 # Lone Hunter's own FFmpeg for Windows: the game only decodes its local videos and sounds (avplayer, ajm), so this
 # FFmpeg has every decoder, demuxer and parser built into FFmpeg itself and nothing else:
 #   - no network: --disable-network, and no protocol but file;

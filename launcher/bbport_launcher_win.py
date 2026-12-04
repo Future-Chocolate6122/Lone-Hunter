@@ -4060,18 +4060,30 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         elif not getattr(self, 'news_panel', None):
             self.news_panel = bbport_news.NewsPanel(self, VERSION_TEXT)
 
+    def fps_text(self):
+        """The frame rate as the player gets it. The unlocked mode with its own cap runs at most 120 FPS on screen
+        (frame generation included): "Up to 120 FPS", not "Unlocked". A cap set by hand, or none, says so."""
+        mode = self.var('fps_mode', 'app').get()
+        if mode == 'uncap':
+            cap = str(self.var('frame_cap', 'app').get() or '')
+            if not cap:
+                return _('Up to 120 FPS')
+            if cap != '0':
+                return _('Unlocked, capped at {} FPS').format(cap)
+        return _(*dict(FPS_MODES).get(mode, ('?',)))
+
     def summary(self):
-        fps = dict(FPS_MODES).get(self.var('fps_mode', 'app').get(), ('?',))
+        fps = self.fps_text()
         info = game_info(self.var('game_dir', 'app').get())
         if info and info[1] != PATCH_VERSION:
-            fps = ('30 FPS',)
+            fps = '30 FPS'
         upscaler = _(dict(UPSCALERS).get(self.var('upscaler', 'ini').get(), ('?',))[0].split(' (')[0])
         selected = self.var('upscaler', 'ini').get()
         if selected in ('fsr411', 'fsr412'):
             upscaler += ' · ' + ('DX12' if self.var('fsr411_backend', 'ini').get() == 'dx12'
                                   else 'AMD Vulkan' if selected == 'fsr412' else 'fsr4vk')
         output = self.var('output_res', 'ini').get().replace('x', ' × ')
-        return f'{_(*fps)}   ·   {upscaler}   ·   {output}'
+        return f'{fps}   ·   {upscaler}   ·   {output}'
 
     def detect_gpu(self):
         """Helper thread: the graphics card, its support checks and the processor (detect_hardware), for the Play

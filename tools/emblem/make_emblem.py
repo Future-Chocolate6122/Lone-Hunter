@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 """Lone Hunter's emblem: a brushed rune after the Hunter's Mark, drawn here from scratch (no traced art), in gold
 with blood that rises in it as the launcher is set up.
 

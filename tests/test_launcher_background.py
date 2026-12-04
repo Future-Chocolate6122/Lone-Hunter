@@ -486,6 +486,16 @@ class SetupGuideTests(unittest.TestCase):
                 self.assertIn(('ini', 'output_res', output), [entry[:3] for entry in entries])
         self.assertEqual(app.recommended('720p')[:2], ('1080p', '1280x720'))  # the guide's 720p card
 
+    def test_the_frame_rate_says_up_to_120(self):
+        """The unlocked mode with its own cap runs at most 120 FPS on screen: not "Unlocked" in the summaries."""
+        app = self.app
+        for mode, cap, expected in (('uncap', '', 'Up to 120 FPS'), ('uncap', '144', 'Unlocked, capped at 144 FPS'),
+                                    ('uncap', '0', 'Unlocked (frame-time patch)'), ('60', '', '60 FPS')):
+            with self.subTest(mode=mode, cap=cap):
+                app.var('fps_mode', 'app').set(mode)
+                app.var('frame_cap', 'app').set(cap)
+                self.assertEqual(app.fps_text(), expected)
+
     def test_a_closed_guide_leaves_no_goal_note_behind(self):
         """The guide's goal note is gone once it closes: a later goal change updated it and failed (TclError)."""
         import tkinter

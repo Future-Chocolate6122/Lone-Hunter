@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 """Security review of the Windows binaries shipped with Lone Hunter.
 
     tools/security/review_binaries.py FILE_OR_DIR... [--json OUT]

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 # The DLSS bridge (bbport_dlss.dll, gpu/dlss_bridge) built on Linux, as packaging/windows/build_dlss.sh does with
 # Visual Studio: NVIDIA's static library nvsdk_ngx_s.lib is MSVC code, so the bridge is compiled by clang-cl and
 # linked by lld-link (LLVM 22) against Microsoft's C runtime and Windows SDK, which xwin fetches from Microsoft's

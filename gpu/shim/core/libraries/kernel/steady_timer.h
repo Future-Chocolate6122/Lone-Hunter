@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 // Lone Hunter: the event queue's timers (equeue.cpp) without Boost.Asio. Asio's io_context starts Winsock
 // (at start-up) on Windows, which put ws2_32.dll into the game's imports although the game opens no socket.
 // The same semantics as the asio::steady_timer the queue used: expires_at/expiry, async_wait with a handler that

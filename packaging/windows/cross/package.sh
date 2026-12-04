@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 # Builds Lone Hunter's Windows package on Linux: dist/lonehunter-windows/ and dist/lonehunter-windows.zip, the same
 # package packaging/windows/package.sh makes in MSYS2 on Windows.
 #
@@ -152,7 +152,7 @@ python3 packaging/windows/prepare_fsr4vk.py --stage "$dest/fsr4vk" --source-zip 
 python3 packaging/windows/fetch_fsr4_v07.py --dir out/fsr4_shaders
 cp -r out/fsr4_shaders "$dest/"
 mkdir -p "$dest/tools" && cp tools/legacy-cpu-plan.json "$dest/tools/"
-cp run.py LICENSE README.md packaging/windows/README-Windows.txt packaging/windows/BB-Report-Tool.bat "$dest/"
+cp run.py LICENSE LICENSE-MIT README.md packaging/windows/README-Windows.txt packaging/windows/BB-Report-Tool.bat "$dest/"
 mkdir -p "$dest/bin/LocalChalice" && cp data/local_chalice/catalog.bin "$dest/bin/LocalChalice/"
 if [[ -f out/bbport_dlss.dll && -f out/nvngx_dlss.dll ]]; then
     cp out/bbport_dlss.dll out/nvngx_dlss.dll "$dest/bin/"

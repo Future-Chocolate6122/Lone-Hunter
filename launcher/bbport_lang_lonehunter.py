@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 """Lone Hunter's own launcher texts (the offline version: no online play, no updates, no downloads), in every
 language besides English. Keyed by the English text like bbport_lang; merged into its tables on import."""
 import bbport_lang
@@ -378,6 +378,8 @@ GUIDE_KEYS = [
     'Saves from another version were found on this PC: {} ({}, last played {}). Do you want to import them?',
     'Your current saves are backed up first.',
     'Goal "Smooth": rendered as for a lower resolution and rebuilt by the upscaler at your display\'s.',
+    'Up to 120 FPS',
+    'Unlocked, capped at {} FPS',
 ]
 GUIDE_TEXTS = {
     'ru': [
@@ -399,6 +401,8 @@ GUIDE_TEXTS = {
         'На этом ПК найдены сохранения другой версии: {} ({}, последняя игра {}). Импортировать их?',
         'Текущие сохранения сначала будут скопированы в резервную копию.',
         'Цель «Плавность»: рендер как для более низкого разрешения, апскейлер восстанавливает разрешение вашего экрана.',
+        'До 120 FPS',
+        'Без ограничения, предел {} FPS',
     ],
     'ar': [
         '720p عند 60 FPS بأقل قدر من التفاصيل: تعمل بطاقة الرسوميات بأقل جهد ممكن، فتبقى أبرد وأهدأ (الحواسيب المحمولة).',
@@ -419,6 +423,8 @@ GUIDE_TEXTS = {
         'عُثر على حفظ من إصدار آخر على هذا الحاسوب: {} ({}، آخر لعب {}). هل تريد استيراده؟',
         'يُنسخ حفظك الحالي احتياطيًا أولًا.',
         'هدف "سلس": رسم كما لدقة أقل، ويعيد رافع الدقة بناءه بدقة شاشتك.',
+        'حتى 120 FPS',
+        'بلا قيود، بحد {} FPS',
     ],
     'es': [
         '720p a 60 FPS con el mínimo detalle: la tarjeta gráfica trabaja lo menos posible, se calienta menos y hace menos ruido (portátiles).',
@@ -439,6 +445,8 @@ GUIDE_TEXTS = {
         'Se han detectado partidas guardadas de otra versión en este PC: {} ({}, jugadas por última vez {}). ¿Quieres importarlas?',
         'Antes se hace una copia de seguridad de tus partidas actuales.',
         'Objetivo «Fluido»: se renderiza como para una resolución menor y el escalado lo reconstruye a la de tu monitor.',
+        'Hasta 120 FPS',
+        'Sin límite, tope de {} FPS',
     ],
     'pt': [
         '720p a 60 FPS com o mínimo de detalhes: a placa de vídeo trabalha o menos possível, esquenta menos e faz menos ruído (notebooks).',
@@ -459,6 +467,8 @@ GUIDE_TEXTS = {
         'Foram detectados saves de outra versão neste PC: {} ({}, jogados pela última vez {}). Quer importá-los?',
         'Antes é feita uma cópia de segurança dos seus saves atuais.',
         'Objetivo "Fluido": renderizado como para uma resolução menor e reconstruído pelo upscaling na do seu monitor.',
+        'Até 120 FPS',
+        'Sem limite, teto de {} FPS',
     ],
     'fr': [
         '720p à 60 FPS avec le moins de détails : la carte graphique travaille le moins possible, chauffe moins et fait moins de bruit (portables).',
@@ -479,6 +489,8 @@ GUIDE_TEXTS = {
         'Des sauvegardes d’une autre version ont été trouvées sur ce PC : {} ({}, dernière partie {}). Voulez-vous les importer ?',
         'Vos sauvegardes actuelles sont d’abord mises de côté.',
         'Objectif « Fluide » : rendu comme pour une définition plus basse, reconstruit par la mise à l’échelle dans celle de votre écran.',
+        'Jusqu’à 120 FPS',
+        'Sans limite, plafond de {} FPS',
     ],
     'de': [
         '720p bei 60 FPS mit den wenigsten Details: Die Grafikkarte arbeitet so wenig wie möglich, bleibt kühler und leiser (Laptops).',
@@ -499,6 +511,8 @@ GUIDE_TEXTS = {
         'Auf diesem PC wurden Spielstände einer anderen Version gefunden: {} ({}, zuletzt gespielt {}). Möchtest du sie importieren?',
         'Deine aktuellen Spielstände werden vorher gesichert.',
         'Ziel „Flüssig“: wie für eine niedrigere Auflösung berechnet und vom Upscaling in der deines Bildschirms rekonstruiert.',
+        'Bis 120 FPS',
+        'Unbegrenzt, Obergrenze {} FPS',
     ],
     'it': [
         '720p a 60 FPS con il minimo dettaglio: la scheda grafica lavora il meno possibile, scalda meno e fa meno rumore (portatili).',
@@ -519,6 +533,8 @@ GUIDE_TEXTS = {
         'Su questo PC sono stati trovati salvataggi di un’altra versione: {} ({}, ultima partita {}). Vuoi importarli?',
         'Prima viene fatto un backup dei salvataggi attuali.',
         'Obiettivo «Fluido»: renderizzato come per una risoluzione più bassa e ricostruito dall’upscaling a quella del tuo monitor.',
+        'Fino a 120 FPS',
+        'Sbloccato, limite di {} FPS',
     ],
     'pl': [
         '720p przy 60 FPS z najmniejszą liczbą szczegółów: karta graficzna pracuje jak najmniej, jest chłodniejsza i cichsza (laptopy).',
@@ -539,6 +555,8 @@ GUIDE_TEXTS = {
         'Na tym PC znaleziono zapisy z innej wersji: {} ({}, ostatnio grane {}). Zaimportować je?',
         'Twoje obecne zapisy najpierw trafią do kopii zapasowej.',
         'Cel „Płynny”: renderowane jak dla niższej rozdzielczości i odtwarzane przez skalowanie w rozdzielczości twojego monitora.',
+        'Do 120 FPS',
+        'Bez limitu, maks. {} FPS',
     ],
     'tr': [
         'En az ayrıntıyla 60 FPS’de 720p: ekran kartı olabildiğince az çalışır, daha serin ve sessiz kalır (dizüstüler).',
@@ -559,6 +577,8 @@ GUIDE_TEXTS = {
         'Bu bilgisayarda başka bir sürümün kayıtları bulundu: {} ({}, son oynanma {}). İçe aktarmak ister misiniz?',
         'Mevcut kayıtlarınız önce yedeklenir.',
         'Hedef "Akıcı": daha düşük bir çözünürlük için işlenir ve ölçekleme ile ekranınızın çözünürlüğünde yeniden oluşturulur.',
+        '120 FPS’ye kadar',
+        'Sınırsız, üst sınır {} FPS',
     ],
     'zh': [
         '720p、60 FPS、最低细节：显卡尽量少工作，更凉爽、更安静（笔记本）。',
@@ -579,6 +599,8 @@ GUIDE_TEXTS = {
         '在此电脑上找到了其他版本的存档：{}（{}，上次游玩 {}）。要导入它们吗？',
         '当前存档会先备份。',
         '目标“流畅”：按较低分辨率渲染，再由超分辨率重建为显示器分辨率。',
+        '最高 120 FPS',
+        '不限帧率，上限 {} FPS',
     ],
     'ja': [
         '720p・60 FPS・最小限のディテール：グラフィックカードの負荷を最小にし、温度と騒音を抑えます（ノート PC）。',
@@ -599,6 +621,8 @@ GUIDE_TEXTS = {
         'この PC で別バージョンのセーブデータが見つかりました：{}（{}、最終プレイ {}）。インポートしますか？',
         '現在のセーブデータは先にバックアップされます。',
         '目標「なめらか」：低い解像度向けに描画し、アップスケーリングでモニターの解像度に再構成します。',
+        '最大 120 FPS',
+        '制限なし、上限 {} FPS',
     ],
     'ko': [
         '720p 60 FPS, 최소 디테일: 그래픽 카드가 최대한 적게 일해 더 시원하고 조용합니다(노트북).',
@@ -619,6 +643,8 @@ GUIDE_TEXTS = {
         '이 PC에서 다른 버전의 세이브를 찾았습니다: {} ({}, 마지막 플레이 {}). 가져올까요?',
         '현재 세이브는 먼저 백업됩니다.',
         '목표 "부드러움": 낮은 해상도 기준으로 렌더링하고 업스케일링이 모니터 해상도로 재구성합니다.',
+        '최대 120 FPS',
+        '제한 없음, 상한 {} FPS',
     ],
 }
 

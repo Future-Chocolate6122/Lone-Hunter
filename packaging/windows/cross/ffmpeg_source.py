@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 """FFmpeg's source for Lone Hunter's own FFmpeg (build_ffmpeg.sh), checked twice before it is used.
 
     ffmpeg_source.py CACHE OUT

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # CMake toolchain: Windows x64 (MSYS2 CLANG64's ABI: libc++, compiler-rt, UCRT) built on Linux.
 # Used by packaging/windows/cross/build.sh, which sets these environment variables:
 #   LH_LLVM      folder with clang, clang++, lld, llvm-ar, llvm-rc, ... (LLVM 21 or newer: MSYS2's libc++ needs it)

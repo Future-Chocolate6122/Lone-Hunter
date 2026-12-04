@@ -1840,7 +1840,7 @@ class SetupMixin:
             get = lambda key, store='ini': self.var(key, store).get()
             upscaler = _(dict(L.UPSCALERS).get(get('upscaler'), ('?',))[0].split(' (')[0])
             preset = dict(L.PRESETS).get(get('preset'), ('',))[0].split(' (')[0]
-            fps = _(*dict(L.FPS_MODES).get(get('fps_mode', 'app'), ('?',))).split(' (')[0]
+            fps = self.fps_text().split(' (')[0]
             effects = sum(bool(get(k)) for k in ('effect_ssao', 'effect_dynamic_shadows', 'object_motion'))
             parts = [get('output_res').replace('x', ' × '),
                      upscaler + ('' if get('upscaler') in ('off', 'taa') else f' {preset}'), fps,
@@ -2856,14 +2856,14 @@ class SetupGuide:
         info = L.game_info(get('game_dir', 'app'))
         upscaler = _(dict(L.UPSCALERS).get(get('upscaler', 'ini'), ('?',))[0].split(' (')[0])
         preset = dict(L.PRESETS).get(get('preset', 'ini'), ('',))[0].split(' (')[0]
-        fps = dict(L.FPS_MODES).get(get('fps_mode', 'app'), ('?',))
+        fps = app.fps_text()
         goal = app.goal_name(get('goal', 'app'))
         rows = [(theme.ICON['folder'], _('Game'), (_('{} · version {}').format(get('game_dir', 'app'), info[1])
                                                    if info else _('not set')), None),
                 (theme.ICON['display'], _('Picture'), '  ·  '.join(
                     [goal, get('output_res', 'ini').replace('x', ' × '),
                      upscaler + (f' {preset}' if get('upscaler', 'ini') not in ('off', 'taa') else ''),
-                     _(*fps), _('Fullscreen', 'Полный экран') if get('fullscreen', 'app') else _('Window')]), None)]
+                     fps, _('Fullscreen', 'Полный экран') if get('fullscreen', 'app') else _('Window')]), None)]
         expected = app.expectation()
         if expected:
             rows.append((theme.ICON['system'], _('Expected'), after_colon(expected[0]), expected[1]))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 """Puts the FSR 4 v07 assets into a folder for the package, each file checked against its pinned SHA-256.
 
     fetch_fsr4_v07.py [--dir out/fsr4_shaders] [--check]

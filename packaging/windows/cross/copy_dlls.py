@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 """The DLLs a set of Windows programs load from the MSYS2 CLANG64 tree, found by reading their imports (what ldd
 does in package.sh), copied beside them; and the licences of the MSYS2 packages they come from.
 

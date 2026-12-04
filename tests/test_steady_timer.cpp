@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 // The equeue timer that replaced Boost.Asio (gpu/shim/core/libraries/kernel/steady_timer.h).
 #include "core/libraries/kernel/steady_timer.h"
 #include <atomic>

@@ -128,18 +128,24 @@ Lone Hunter: usan el FFmpeg de MSYS2, que trae librerías de red, y `verify_pack
 
 ## Licencias
 
-- **El código del port** es GNU GPL v2 o posterior ([LICENSE](LICENSE)). Algunas partes son GPL v3 o posterior:
-  los archivos del launcher para FSR 4.1 (`launcher/bbport_fsr41*.py`, `launcher/bbport_fsr412.py`,
-  `launcher/bbport_driver_runtime.py`) y fsr4vk. Por eso el programa que se compila con todos ellos se distribuye
-  bajo la GNU GPL v3 o posterior (`licenses\GPL-3.0.txt` en la descarga).
-- **Lone Hunter es una versión modificada** del port de Supermedo: los cambios están descritos arriba y en el
-  historial del repositorio. Como obra derivada de código GPL, el conjunto sigue siendo GPL.
-- **Componentes de terceros:** cada uno conserva su propia licencia (carpeta `licenses\` de la descarga):
-  FFmpeg (LGPL 2.1 o posterior, compilado por Lone Hunter; su código fuente se publica junto al paquete), el SDK de
-  AMD FidelityFX, el SDK de NVIDIA DLSS (licencia de NVIDIA), las librerías de MSYS2, Python, PyInstaller y Pillow,
+Lone Hunter combina dos licencias:
+
+- **MIT para lo propio de Lone Hunter** ([LICENSE-MIT](LICENSE-MIT)): los archivos escritos para este proyecto,
+  es decir, la compilación cruzada (`packaging/windows/cross/`), la verificación del paquete, el temporizador del
+  motor, la revisión de binarios, el emblema y su generador, los iconos, las traducciones propias, los tests de
+  «sin red» y la documentación de seguridad. La lista exacta está al final de [LICENSE-MIT](LICENSE-MIT).
+- **La licencia original para todo lo demás:** el código del port es **GNU GPL v2 o posterior** ([LICENSE](LICENSE)),
+  y algunas partes son **GPL v3 o posterior** (los archivos del launcher para FSR 4.1, `launcher/bbport_fsr41*.py`,
+  `launcher/bbport_fsr412.py` y `launcher/bbport_driver_runtime.py`, y fsr4vk). Los cambios que Lone Hunter hace en
+  archivos del port original también son GPL, como exige esa licencia.
+- **El programa compilado** con todo ello se distribuye bajo la **GNU GPL v3 o posterior** (`licenses\GPL-3.0.txt`
+  en la descarga): MIT es compatible con la GPL, pero el conjunto sigue siendo una obra derivada de código GPL.
+- **Componentes de terceros:** cada uno conserva su propia licencia (carpeta `licenses\` de la descarga): FFmpeg
+  (LGPL 2.1 o posterior, compilado por Lone Hunter; su código fuente se publica junto al paquete), el SDK de AMD
+  FidelityFX, el SDK de NVIDIA DLSS (licencia de NVIDIA), las librerías de MSYS2, Python, PyInstaller y Pillow,
   entre otros.
-- **El emblema** de Lone Hunter es propio: una runa pincelada inspirada en la Marca del Cazador, dibujada desde
-  cero por `tools/emblem/make_emblem.py`.
+- Lone Hunter es una versión modificada del port de Supermedo: los cambios están descritos arriba y en el
+  historial del repositorio.
 - Bloodborne es una marca de Sony Interactive Entertainment. NVIDIA, GeForce RTX y DLSS son marcas de NVIDIA
   Corporation.
 
@@ -157,7 +163,8 @@ Las contribuciones son bienvenidas. Para que Lone Hunter siga siendo una alterna
   `launcher/bbport_lang_lonehunter.py`.
 - **Componentes de terceros:** cualquier archivo nuevo debe revisarse (firma, importaciones, origen) y fijarse por
   hash en `third_party/MANIFEST.json`, documentándolo en `docs/SECURITY_REVIEW.md`.
-- Al contribuir aceptas que tu aportación se publique bajo la misma licencia que el proyecto (GPL).
+- Al contribuir aceptas que tu aportación se publique bajo la licencia del archivo que cambias: MIT en los archivos
+  propios de Lone Hunter, GPL en los del port original.
 
 ## Créditos
 
