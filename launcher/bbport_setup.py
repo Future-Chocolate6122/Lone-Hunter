@@ -2608,8 +2608,8 @@ class SetupGuide:
         return {
             'welcome': (_('Welcome, good hunter'), _('A few steps to your first hunt. Every setting can be changed '
                                                      'in the launcher afterwards.')),
-            'check': (_('Your game and your PC'), _('Checked before the first start, so that it does not fail on '
-                                                    'something you can fix now. Nothing leaves your PC.')),
+            'check': (_('Your game and your PC'), _('Show where your copy of the game is: usually the img0 folder, '
+                                                    'the one with eboot.bin.')),
             'picture': (_('Picture and controls'), _('Choose how it should feel; the settings for it come from your '
                                                      'hardware.')),
             'carry': (_('Your characters'), _('Bring your saves along from other versions.')),
@@ -2770,7 +2770,6 @@ class SetupGuide:
         self.found.pack(anchor='w', pady=(px(6), 0))
         checks = self.card(body, pady=(px(8), 0))
         pc = self.card(body, pady=(px(12), 0))
-        prepare = self.card(body, pady=(px(12), 0))
         self.game_ok = False
         self.check_token = 0
 
@@ -2875,21 +2874,6 @@ class SetupGuide:
                                             'will probably not run.'), theme.CARD, wrap=640).pack(fill='x', pady=px(2))
         draw_pc()
         app.rating_views.append(draw_pc)
-        self.heading(prepare, _('How to prepare the game folder (once)'))
-        for number, text in enumerate((
-                _('Put the base game and the 1.09 update into two new, empty folders.'),
-                _('Copy everything from the update folder into the base game folder and choose "Replace the files '
-                  'in the destination".'),
-                _('Check the result: eboot.bin (about 89 MB), sce_module, sce_sys and dvdroot_ps4 (about 29 GB) '
-                  'are directly inside.')), start=1):
-            line = tk.Frame(prepare, bg=theme.CARD)
-            line.pack(fill='x', pady=px(3))
-            tk.Label(line, text=NUMERALS[number - 1], bg=theme.CARD, fg=theme.GOLD, font=(theme.HEAD_BOLD, 10),
-                     width=3, anchor='nw').pack(side='left', anchor='n')
-            tk.Label(line, text=text, bg=theme.CARD, fg=theme.TEXT, font=(theme.BODY, 10), justify='left',
-                     anchor='w', wraplength=px(640)).pack(side='left', fill='x')
-        app.state_line(prepare, 'info', _('The Game of the Year edition already contains The Old Hunters: nothing '
-                                          'else to add.'), theme.CARD, wrap=640).pack(fill='x', pady=(px(8), 0))
 
     # -- III: picture and controls --
     def step_picture(self, body):

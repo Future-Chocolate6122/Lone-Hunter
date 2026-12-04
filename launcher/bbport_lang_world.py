@@ -211,8 +211,6 @@ WORLD = {
             'Проверьте размер: eboot.bin из обновления — ровно 93\xa0825\xa0704 байт (89,4 МБ) или 93\xa0667\xa0640 байт в виде обычного ELF-файла.',
         'Check this installation':
             'Проверить эту установку',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            'Проверяется до первого запуска, чтобы он не сорвался из-за того, что можно исправить уже сейчас. Никакие данные не покидают ваш ПК.',
         'Checking the game files…':
             'Проверка файлов игры…',
         'Checking your PC…':
@@ -414,8 +412,6 @@ WORLD = {
             'Как должен выглядеть лаунчер?',
         'How to fix':
             'Как исправить',
-        'How to prepare the game folder (once)':
-            'Как подготовить папку игры (один раз)',
         "Hunter's sight":
             'Взор охотника',
         "Hunter's view":
@@ -1691,8 +1687,6 @@ WORLD = {
             'تحقق من الحجم: حجم eboot.bin الخاص بالتحديث 93,825,704 بايت بالضبط (89.4 MB)، أو 93,667,640 بايت كملف ELF عادي.',
         'Check this installation':
             'فحص هذا التثبيت',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            'يُفحص قبل التشغيل الأول حتى لا يفشل بسبب أمر يمكنك إصلاحه الآن. لا يغادر أي شيء حاسوبك.',
         'Checking the game files…':
             'جارٍ فحص ملفات اللعبة…',
         'Checking your PC…':
@@ -1953,8 +1947,6 @@ WORLD = {
             'كيف تريد أن يبدو المشغّل؟',
         'How to fix':
             'طريقة الإصلاح',
-        'How to prepare the game folder (once)':
-            'كيفية تجهيز مجلد اللعبة (مرة واحدة)',
         "Hunter's sight":
             'نظرة الصياد',
         "Hunter's view":
@@ -3239,8 +3231,6 @@ WORLD = {
             'Comprueba el tamaño: el eboot.bin de la actualización tiene exactamente 93.825.704 bytes (89,4 MB), o 93.667.640 bytes como archivo ELF simple.',
         'Check this installation':
             'Comprobar esta instalación',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            'Se comprueba antes del primer inicio, para que no falle por algo que puedes arreglar ahora. Nada sale de tu PC.',
         'Checking the game files…':
             'Comprobando los archivos del juego…',
         'Checking your PC…':
@@ -3502,8 +3492,6 @@ WORLD = {
             '¿Qué aspecto debe tener el lanzador?',
         'How to fix':
             'Cómo solucionarlo',
-        'How to prepare the game folder (once)':
-            'Cómo preparar la carpeta del juego (una sola vez)',
         "Hunter's sight":
             'Vista de cazador',
         "Hunter's view":
@@ -4793,8 +4781,6 @@ WORLD = {
             'Confira o tamanho: o eboot.bin da atualização tem exatamente 93.825.704 bytes (89,4 MB), ou 93.667.640 bytes como arquivo ELF simples.',
         'Check this installation':
             'Verificar esta instalação',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            'Verificado antes da primeira inicialização, para que ela não falhe por algo que você pode resolver agora. Nada sai do seu PC.',
         'Checking the game files…':
             'Verificando os arquivos do jogo…',
         'Checking your PC…':
@@ -5056,8 +5042,6 @@ WORLD = {
             'Qual aparência o launcher deve ter?',
         'How to fix':
             'Como resolver',
-        'How to prepare the game folder (once)':
-            'Como preparar a pasta do jogo (uma vez só)',
         "Hunter's sight":
             'Olhar do caçador',
         "Hunter's view":
@@ -6343,8 +6327,6 @@ WORLD = {
             'Vérifiez la taille : l’eboot.bin de la mise à jour fait exactement 93 825 704 octets (89,4 Mo), ou 93 667 640 octets en simple fichier ELF.',
         'Check this installation':
             'Vérifier cette installation',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            'Vérifié avant le premier lancement, pour qu’il n’échoue pas à cause d’un problème que vous pouvez corriger dès maintenant. Rien ne quitte votre PC.',
         'Checking the game files…':
             'Vérification des fichiers du jeu…',
         'Checking your PC…':
@@ -6606,8 +6588,6 @@ WORLD = {
             'Quelle apparence pour le lanceur ?',
         'How to fix':
             'Comment corriger',
-        'How to prepare the game folder (once)':
-            'Préparer le dossier du jeu (une seule fois)',
         "Hunter's sight":
             'Regard du chasseur',
         "Hunter's view":
@@ -7901,8 +7881,6 @@ WORLD = {
             'Controlla la dimensione: l’eboot.bin dell’aggiornamento è esattamente di 93.825.704 byte (89,4 MB), o di 93.667.640 byte come semplice file ELF.',
         'Check this installation':
             'Verifica questa installazione',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            'Verificato prima del primo avvio, così che non fallisca per qualcosa che puoi sistemare subito. Nulla lascia il tuo PC.',
         'Checking the game files…':
             'Verifica dei file del gioco…',
         'Checking your PC…':
@@ -8164,8 +8142,6 @@ WORLD = {
             'Che aspetto deve avere il launcher?',
         'How to fix':
             'Come risolvere',
-        'How to prepare the game folder (once)':
-            'Come preparare la cartella del gioco (una volta sola)',
         "Hunter's sight":
             'Vista del cacciatore',
         "Hunter's view":
@@ -9457,8 +9433,6 @@ WORLD = {
             'Sprawdź rozmiar: eboot.bin z aktualizacji ma dokładnie 93\xa0825\xa0704 bajty (89,4 MB) albo 93\xa0667\xa0640 bajtów jako zwykły plik ELF.',
         'Check this installation':
             'Sprawdź tę instalację',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            'Sprawdzane przed pierwszym uruchomieniem, aby nie zawiodło przez coś, co możesz naprawić już teraz. Żadne dane nie opuszczają twojego PC.',
         'Checking the game files…':
             'Sprawdzanie plików gry…',
         'Checking your PC…':
@@ -9720,8 +9694,6 @@ WORLD = {
             'Jak ma wyglądać launcher?',
         'How to fix':
             'Jak to naprawić',
-        'How to prepare the game folder (once)':
-            'Jak przygotować folder gry (jednorazowo)',
         "Hunter's sight":
             'Wzrok łowcy',
         "Hunter's view":
@@ -11010,8 +10982,6 @@ WORLD = {
             'Boyutu kontrol edin: güncellemenin eboot.bin dosyası tam olarak 93.825.704 bayttır (89,4 MB); düz bir ELF dosyası olarak 93.667.640 bayttır.',
         'Check this installation':
             'Bu kurulumu kontrol et',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            'İlk başlatmadan önce kontrol edilir; böylece şimdi düzeltebileceğiniz bir şey yüzünden başarısız olmaz. Hiçbir veri bilgisayarınızdan çıkmaz.',
         'Checking the game files…':
             'Oyun dosyaları kontrol ediliyor…',
         'Checking your PC…':
@@ -11273,8 +11243,6 @@ WORLD = {
             'Başlatıcı nasıl görünsün?',
         'How to fix':
             'Nasıl düzeltilir',
-        'How to prepare the game folder (once)':
-            'Oyun klasörü nasıl hazırlanır (bir kez)',
         "Hunter's sight":
             'Avcı bakışı',
         "Hunter's view":
@@ -12559,8 +12527,6 @@ WORLD = {
             '检查大小：更新中的 eboot.bin 正好为 93,825,704 字节（89.4 MB），若为普通 ELF 文件则为 93,667,640 字节。',
         'Check this installation':
             '检查此安装',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            '在首次启动前进行检查，以免因现在就能解决的问题而失败。任何数据都不会离开你的电脑。',
         'Checking the game files…':
             '正在检查游戏文件…',
         'Checking your PC…':
@@ -12821,8 +12787,6 @@ WORLD = {
             '你希望启动器以哪种方式显示？',
         'How to fix':
             '解决方法',
-        'How to prepare the game folder (once)':
-            '如何准备游戏文件夹（只需一次）',
         "Hunter's sight":
             '猎人视野',
         "Hunter's view":
@@ -14093,8 +14057,6 @@ WORLD = {
             'サイズを確認してください：アップデートの eboot.bin はちょうど 93,825,704 バイト（89.4 MB）、プレーンな ELF ファイルなら 93,667,640 バイトです。',
         'Check this installation':
             'このインストールを確認',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            '今すぐ直せる問題で初回起動に失敗しないよう、起動前に確認します。データが PC の外に送られることはありません。',
         'Checking the game files…':
             'ゲームファイルを確認中…',
         'Checking your PC…':
@@ -14355,8 +14317,6 @@ WORLD = {
             'ランチャーの見た目は？',
         'How to fix':
             '解決方法',
-        'How to prepare the game folder (once)':
-            'ゲームフォルダーの準備方法（初回のみ）',
         "Hunter's sight":
             '狩人の眼',
         "Hunter's view":
@@ -15630,8 +15590,6 @@ WORLD = {
             '크기를 확인하세요: 업데이트의 eboot.bin은 정확히 93,825,704바이트 (89.4 MB)이며, 일반 ELF 파일이라면 93,667,640바이트입니다.',
         'Check this installation':
             '이 설치 확인',
-        'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-            '지금 고칠 수 있는 문제로 실패하지 않도록 첫 시작 전에 확인합니다. 어떤 정보도 PC 밖으로 나가지 않습니다.',
         'Checking the game files…':
             '게임 파일 확인 중…',
         'Checking your PC…':
@@ -15892,8 +15850,6 @@ WORLD = {
             '런처를 어떻게 표시할까요?',
         'How to fix':
             '해결 방법',
-        'How to prepare the game folder (once)':
-            '게임 폴더 준비 방법 (한 번만)',
         "Hunter's sight":
             '사냥꾼의 시야',
         "Hunter's view":

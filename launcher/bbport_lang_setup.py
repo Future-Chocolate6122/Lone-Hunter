@@ -195,7 +195,6 @@ SETUP = {'de': {
     'like C:\\Games\\BBPort.':
         'Der Port liegt in {}: Synchronisierte Ordner wie OneDrive und der Programme-Ordner machen Probleme. '
         'Verschiebe ihn in einen einfachen Ordner wie C:\\Games\\BBPort.',
-    'How to prepare the game folder (once)': 'So bereitest du den Spielordner vor (einmalig)',
     'Put the base game and the 1.09 update into two new, empty folders.':
         'Lege das Grundspiel und das Update 1.09 in zwei neue, leere Ordner.',
     'Copy everything from the update folder into the base game folder and choose "Replace the files in the '

@@ -275,9 +275,6 @@ UI = {'de': {
     'A few steps to your first hunt. Every setting can be changed in the launcher afterwards.':
         'Ein paar Schritte bis zu deiner ersten Jagd. Jede Einstellung lässt sich danach im Launcher ändern.',
     'Your game and your PC': 'Dein Spiel und dein PC',
-    'Checked before the first start, so that it does not fail on something you can fix now. Nothing leaves your PC.':
-        'Vor dem ersten Start geprüft, damit er nicht an etwas scheitert, das du jetzt beheben kannst. Nichts verlässt '
-        'deinen PC.',
     'Your game folder: the one with eboot.bin, sce_module, sce_sys and dvdroot_ps4 directly inside.':
         'Dein Spielordner: der, in dem eboot.bin, sce_module, sce_sys und dvdroot_ps4 direkt liegen.',
     'Your game': 'Dein Spiel',
