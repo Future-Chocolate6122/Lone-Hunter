@@ -23,6 +23,26 @@ def notes(version):
 
 
 NOTES = {
+    '1.2.0': (
+        None,
+        [('Goals', [
+            'A new goal, "Custom": always there, it opens Picture & performance; any setting changed by hand, in '
+            'the launcher or in the game\'s menu, makes the goal "Custom".',
+            'The table "Settings for your PC" can be edited, the render resolution (the one the upscaler rebuilds '
+            'from) included.',
+            'The goals set frame generation: off with "Quiet", on with "Smooth" and "Balanced" where the graphics '
+            'card can run it, at most 120 FPS on screen.',
+            'A chosen goal stays chosen (before, choosing "Quiet" could switch to "Custom").',
+         ]),
+         ('Graphics', [
+            'Frame generation (its type and multiplier) is on Picture & performance.',
+            'Upscaler and frame generation follow the graphics card: an AMD card gets FSR 4 or FSR 3.1, never DLSS.',
+            'All graphics (expert view) no longer repeats the settings of Picture & performance.',
+         ]),
+         ('Launcher', [
+            'The setup guide asks only where the game is (usually the img0 folder, the one with eboot.bin).',
+            'The "Player name" option is gone: it was the PSN name, and there is no PSN offline.',
+         ])]),
     '1.0.0': (
         None,
         [('Lone Hunter', [

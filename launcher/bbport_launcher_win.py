@@ -38,8 +38,8 @@ ORIGINAL_CONFIG_FILE = Path(os.environ.get('APPDATA', Path.home())) / 'bbport-la
 PATCH_VERSION = '01.09'
 MAX_LOG_LINES = 6000
 NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
-# This build: Lone Hunter 1.0.0 (based on bbport 1.9.8.6). package.sh reads the next line.
-VERSION = '1.0.0'
+# This build: Lone Hunter 1.2.0 (based on bbport 1.9.8.6). package.sh reads the next line.
+VERSION = '1.2.0'
 VERSION_TEXT = VERSION
 # The bbport version Lone Hunter is based on: the BB Report Tool's hints compare with bbport's versions.
 BASE_VERSION = '1.9.8.6'

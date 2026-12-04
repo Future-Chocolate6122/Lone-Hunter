@@ -791,7 +791,44 @@ GUIDE_TEXTS = {
     ],
 }
 
-for _keys, _table in ((KEYS, TEXTS), (GUIDE_KEYS, GUIDE_TEXTS)):
+# The notes of this version (bbport_news), in Spanish; other languages show them in English.
+NEWS_KEYS = [
+    "WHAT'S NEW",
+    'Goals',
+    'A new goal, "Custom": always there, it opens Picture & performance; any setting changed by hand, in the '
+    'launcher or in the game\'s menu, makes the goal "Custom".',
+    'The table "Settings for your PC" can be edited, the render resolution (the one the upscaler rebuilds from) '
+    'included.',
+    'The goals set frame generation: off with "Quiet", on with "Smooth" and "Balanced" where the graphics card can '
+    'run it, at most 120 FPS on screen.',
+    'A chosen goal stays chosen (before, choosing "Quiet" could switch to "Custom").',
+    'Frame generation (its type and multiplier) is on Picture & performance.',
+    'Upscaler and frame generation follow the graphics card: an AMD card gets FSR 4 or FSR 3.1, never DLSS.',
+    'All graphics (expert view) no longer repeats the settings of Picture & performance.',
+    'The setup guide asks only where the game is (usually the img0 folder, the one with eboot.bin).',
+    'The "Player name" option is gone: it was the PSN name, and there is no PSN offline.',
+]
+NEWS_TEXTS = {
+    'es': [
+        'NOVEDADES',
+        'Objetivos',
+        'Nuevo objetivo «Personalizado»: siempre visible, abre Imagen y rendimiento; cualquier ajuste cambiado a '
+        'mano, en el launcher o en el menú del juego, pasa el objetivo a «Personalizado».',
+        'La tabla «Ajustes para tu PC» se puede editar, también la resolución de renderizado (desde la que '
+        'reconstruye el reescalador).',
+        'Los objetivos ajustan la generación de fotogramas: desactivada en «Silencioso», activada en «Fluido» y '
+        '«Equilibrado» si la tarjeta gráfica la admite, como máximo 120 FPS en pantalla.',
+        'Un objetivo elegido se queda elegido (antes, elegir «Silencioso» podía pasar a «Personalizado»).',
+        'La generación de fotogramas (tipo y multiplicador) está en Imagen y rendimiento.',
+        'El reescalador y la generación de fotogramas siguen a la tarjeta gráfica: una AMD usa FSR 4 o FSR 3.1, '
+        'nunca DLSS.',
+        'Todos los gráficos (vista experta) ya no repite los ajustes de Imagen y rendimiento.',
+        'El asistente solo pregunta dónde está el juego (normalmente la carpeta img0, la que tiene eboot.bin).',
+        'Desaparece la opción «Nombre del jugador»: era el nombre de PSN, y sin conexión no hay PSN.',
+    ],
+}
+
+for _keys, _table in ((KEYS, TEXTS), (GUIDE_KEYS, GUIDE_TEXTS), (NEWS_KEYS, NEWS_TEXTS)):
     for _language, _texts in _table.items():
         assert len(_texts) == len(_keys), (_language, len(_texts), len(_keys))
         for _key, _text in zip(_keys, _texts):

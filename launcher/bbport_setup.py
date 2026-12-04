@@ -55,6 +55,8 @@ def after_colon(text):
 
 
 PRESET_NAMES = {'0': 'Native AA', '1': 'Quality', '2': 'Balanced', '3': 'Performance', '4': 'Ultra Performance'}
+# Settings the table on Picture & performance does not list: they have their own section there.
+TABLE_LEAVES_OUT = frozenset({'frame_gen'})
 
 
 def upscaling_text(g, level, res, tr, preset=None):
@@ -256,13 +258,14 @@ class SetupMixin:
         return res, output, entries
 
     def differences(self):
-        """[(key, current, recommended, why)] where the settings differ from the recommendation."""
+        """[(key, current, recommended, why)] where the settings differ from the recommendation. Frame generation
+        is left out: it has its own section, and the goal sets it when applied."""
         chosen = self.recommended()
         if not chosen:
             return []
         now = self.current_settings()
         return [(key, now.get(key), value, why) for _store, key, value, why in chosen[2]
-                if not same_setting(now.get(key), value)]
+                if key not in TABLE_LEAVES_OUT and not same_setting(now.get(key), value)]
 
     def apply_profile(self, entries, remember_undo=True):
         if remember_undo:
@@ -589,10 +592,11 @@ class SetupMixin:
                 entries = [('app' if key in ('fps_mode', 'frame_cap') else 'ini', key, now.get(key), '')
                            for key in ('output_res', 'upscaler', 'preset', 'fps_mode', 'frame_cap', 'effect_game_aa',
                                        'effect_ssao', 'effect_dynamic_shadows', 'model_lod', 'object_motion')]
-            # Every setting All graphics no longer has is in the table, recommended or not.
+            # Every setting All graphics no longer has is in the table, recommended or not; frame generation has
+            # its own section under the table (the goal still sets it when applied).
             listed = {key for _store, key, _value, _why in entries}
-            entries = entries + [('ini', key, now.get(key), '') for key in ('effect_ssr', 'frame_gen')
-                                 if key not in listed]
+            entries = [e for e in entries if e[1] not in TABLE_LEAVES_OUT] + [
+                ('ini', key, now.get(key), '') for key in ('effect_ssr',) if key not in listed]
             diff = {key for key, *_rest in self.differences()}
             head = tk.Frame(body, bg=theme.CARD)
             head.pack(fill='x')
@@ -2017,7 +2021,6 @@ class SetupMixin:
                          reveal=reveal)
         self.index_entry(table, _('Object motion vectors'), '', 'object_motion',
                          reveal=reveal)
-        self.index_entry(table, _('Frame generation'), '', 'frame_gen', reveal=reveal)
         for key, title, _on in L.EFFECTS:
             if key not in L.TASTE_EFFECTS:
                 self.index_entry(table, _(*title), '', key, reveal=reveal)

@@ -1,4 +1,4 @@
-Lone Hunter 1.0.0 - Bloodborne for Windows, offline
+Lone Hunter 1.2.0 - Bloodborne for Windows, offline
 ====================================================
 
 Lone Hunter is the Bloodborne PC port (bbport 1.9.8.6 by Super Medo) made to run fully offline:
