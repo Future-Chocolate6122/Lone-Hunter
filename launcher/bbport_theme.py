@@ -11,7 +11,7 @@ import ctypes
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageTk
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageTk
 
 if getattr(sys, 'frozen', False):
     ASSETS = Path(getattr(sys, '_MEIPASS', Path(sys.executable).parent)) / 'assets'
@@ -157,8 +157,9 @@ def art(name):
 
 
 def emblem(height, glow=True):
-    """The community emblem `height` px tall, with a faint blood-red glow behind it."""
-    source = art('emblem.png')
+    """Lone Hunter's emblem (tools/emblem/make_emblem.py) `height` px tall, with a faint blood-red glow behind it.
+    Under 120 px its bolder version: the brushed strokes vanish at small sizes."""
+    source = (height < 120 and art('emblem-small.png')) or art('emblem.png')
     if source is None:
         return None
     width = round(source.width * height / source.height)
@@ -176,12 +177,18 @@ def emblem(height, glow=True):
 
 
 _layers = {}
-BLOOD_TOP, BLOOD_BOTTOM = 244 / 866, 478 / 866  # the blood's extent in the emblem art
+BLOOD_TOP, BLOOD_BOTTOM = 27 / 1000, 969 / 1000  # the emblem art's top and bottom: the blood falls between them
+# The blood's front runs down the strokes in drips: (x of the width, length and width of the height/width, phase).
+# A long tongue down the middle of the stem, shorter ones on the arms.
+BLOOD_DRIPS = [(0.50, 0.10, 0.026, 0.0), (0.465, 0.05, 0.012, 1.7), (0.535, 0.06, 0.012, 3.1),
+               (0.12, 0.05, 0.03, 0.9), (0.24, 0.06, 0.03, 2.3), (0.36, 0.04, 0.025, 4.0), (0.62, 0.05, 0.025, 1.1),
+               (0.74, 0.07, 0.03, 5.2), (0.86, 0.05, 0.03, 2.8)]
 
 
 def emblem_fill(height, fraction, phase=0.0):
-    """The emblem with its chalice filled to `fraction` (0..1), a wave on the blood's surface:
-    the setup guide fills it step by step, as the website's emblem rises."""
+    """The emblem with blood fallen over it from the top to `fraction` (0..1) of its height: old gold below, the
+    front a little wave with drips running ahead, which move with `phase`. The setup guide lets it fall step by
+    step; at 1 it is the finished emblem."""
     import math
     bone, blood = art('emblem-bone.png'), art('emblem-blood.png')
     if bone is None or blood is None:
@@ -191,15 +198,31 @@ def emblem_fill(height, fraction, phase=0.0):
         _layers[height] = (bone.resize((width, height), Image.LANCZOS), blood.resize((width, height), Image.LANCZOS))
     bone, blood = _layers[height]
     w, h = bone.size
-    top, bottom = BLOOD_TOP * h, BLOOD_BOTTOM * h
-    level = bottom - (bottom - top) * max(0.0, min(1.0, fraction)) - (2 if fraction >= 1 else 0)
-    amp = 0 if fraction <= 0 or fraction >= 1 else h * 0.008
-    mask = Image.new('L', (w * 2, h * 2), 0)
-    points = [(x, 2 * (level + amp * math.sin(x / (w * 2) * 2 * math.pi * 2 + phase))) for x in range(0, w * 2 + 8, 8)]
-    ImageDraw.Draw(mask).polygon(points + [(w * 2, h * 2), (0, h * 2)], fill=255)
+    if fraction <= 0:
+        return bone.copy()
+    full = fraction >= 1
+    reach = BLOOD_TOP * h + (BLOOD_BOTTOM - BLOOD_TOP) * h * min(1.0, fraction) + (2 if full else 0)
+    drips = [] if full else [(x * w, length * h * (0.6 + 0.4 * math.sin(phase * 0.7 + offset)), width * w)
+                             for x, length, width, offset in BLOOD_DRIPS]
+    s = 2  # drawn twice as large, then reduced: a smooth front
+    points = []
+    for xs in range(0, w * s + 4, 4):
+        x = xs / s
+        y = reach + (0 if full else h * 0.01 * math.sin(x / w * 2 * math.pi * 2 + phase))
+        for dx, length, width in drips:
+            d = (x - dx) / width
+            if abs(d) < 1:
+                y += length * math.cos(d * math.pi / 2) ** 2
+        points.append((xs, min(h * s, y * s)))
+    mask = Image.new('L', (w * s, h * s), 0)
+    draw = ImageDraw.Draw(mask)
+    draw.polygon([(0, 0), (w * s, 0)] + points[::-1], fill=255)
+    for dx, length, width in drips:  # a drop at each drip's end
+        y, r = reach + length, width * 0.55
+        draw.ellipse([(dx - r) * s, (y - r * 0.6) * s, (dx + r) * s, (y + r * 1.4) * s], fill=255)
     mask = mask.resize((w, h), Image.LANCZOS)
     layer = blood.copy()
-    layer.putalpha(Image.composite(blood.getchannel('A'), Image.new('L', (w, h), 0), mask))
+    layer.putalpha(ImageChops.multiply(blood.getchannel('A'), mask))
     out = bone.copy()
     out.alpha_composite(layer)
     return out

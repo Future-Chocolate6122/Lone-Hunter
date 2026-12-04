@@ -616,9 +616,9 @@ class ImportWindowTests(unittest.TestCase):
         self.assertEqual(Window.tracker.poll(), [])  # and not announced later by the 2-second poll
 
 
-class AutoImportTests(unittest.TestCase):
-    """The setup guide's saves step: the newest save of another version comes along by itself, without a question
-    (bbport_setup.SetupMixin.auto_import_save); this port's own newer saves stay."""
+class LoadSaveTests(unittest.TestCase):
+    """The setup guide's saves step: saves of another version found, "Do you want to load them?", Load them
+    (bbport_setup.SetupMixin.load_save): no further dialog, this port's own backed up first."""
 
     def setUp(self):
         import bbport_launcher_win as L
@@ -652,31 +652,25 @@ class AutoImportTests(unittest.TestCase):
         self.target = saves.target_dir(self.user)
 
     def test_into_a_port_without_saves(self):
-        state, text = self.window.auto_import_save([self.other])
+        state, text = self.window.load_save(self.other)
         self.assertEqual(state, 'ok')
-        self.assertIn('Imported automatically: shadPS4', text)
+        self.assertIn('Saves imported', text)
         self.assertEqual(saves.SaveSet('', self.target).names, ['Other'])
-        self.assertEqual(self.asked, [])  # no question, no message box
+        self.assertEqual(self.asked, [])  # the guide asked already: no message box
 
-    def test_older_saves_of_this_port_are_backed_up_first(self):
+    def test_this_ports_saves_are_backed_up_first(self):
         make_save(self.target, name='Mine')
-        old = time.time() - 3600
-        for path in self.target.iterdir():
-            os.utime(path, (old, old))
-        state, text = self.window.auto_import_save([self.other])
+        state, text = self.window.load_save(self.other)
         self.assertEqual(state, 'ok')
         self.assertIn('Your previous saves:', text)
         self.assertEqual(saves.SaveSet('', self.target).names, ['Other'])
         self.assertTrue(list((self.user / 'save_backups').glob('*.zip')))
 
-    def test_newer_saves_of_this_port_stay(self):
-        make_save(self.target, name='Mine')
-        old = time.time() - 3600
-        for path in self.other.files:
-            os.utime(path, (old, old))
-        other = saves.SaveSet('shadPS4', self.other.folder)
-        self.assertIsNone(self.window.auto_import_save([other]))
-        self.assertEqual(saves.SaveSet('', self.target).names, ['Mine'])
+    def test_not_while_the_game_runs(self):
+        self.window.process = object()
+        state, _text = self.window.load_save(self.other)
+        self.assertEqual(state, 'warn')
+        self.assertFalse(saves.is_save_folder(self.target))
 
 
 class TrophyImportWindowTests(unittest.TestCase):

@@ -1726,7 +1726,8 @@ class Launcher(bbport_setup.SetupMixin, bbport_help.HelpMixin, bbport_search.Sea
         tk.Label(words, text='BBPORT OFFLINE FORK', bg=BG, fg=GOLD, font=(theme.HEAD, 8)).pack(anchor='w')
         # The original port and its author are named in What's new, the README and the licences (GPL: a modified
         # version, marked as such).
-        self.byline = tk.Label(side, text=f'v{VERSION_TEXT}', bg=BG, fg=MUTED, justify='left', font=(theme.BODY, 9))
+        self.byline = tk.Label(side, text=f'v{VERSION_TEXT}  ·  ' + _('based on bbport'), bg=BG, fg=MUTED,
+                               justify='left', font=(theme.BODY, 9))
         self.byline_pads = ((px(2), px(8)), (0, px(4)))  # its gaps under the full head and the narrower ones
         self.byline.pack(anchor='w', padx=px(22), pady=self.byline_pads[0])
         self.build_search(side)  # bbport_search: settings and help by the player's own words

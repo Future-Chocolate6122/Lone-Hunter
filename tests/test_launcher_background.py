@@ -434,14 +434,25 @@ class SetupGuideTests(unittest.TestCase):
         guide.first = True
         self.body = tkinter.Frame(root)
 
-    def test_characters_of_other_versions_are_always_looked_for(self):
-        """No "Where do you come from?" in the welcome: the saves step always looks, the card shows what it finds."""
+    def test_found_saves_are_one_question_and_one_button(self):
+        """No "Where do you come from?": the saves step says what it found and asks once; Load them loads it."""
         import inspect
         import bbport_setup
-        calls = []
-        self.app.saves_card = lambda body, **options: calls.append(options) or __import__('tkinter').Frame(body)
+        found = types.SimpleNamespace(source='shadPS4', when=lambda: 'yesterday')
+        self.app.find_saves = lambda show: show([found])
+        self.app.describe_save = lambda save: 'Hunter'
+        self.app.save_target = lambda: Path(tempfile.gettempdir()) / 'no-saves-here'
+        self.app.state_line = lambda parent, state, text, bg, wrap=0: __import__('tkinter').Label(parent, text=text)
+        self.app.load_save = mock.Mock(return_value=('ok', 'Saves imported.'))
         self.guide.step_carry(self.body)
-        self.assertTrue(calls[0]['hide_empty'])
+        shown = ' '.join(texts(self.body))
+        self.assertIn('were found on this PC: shadPS4 (Hunter, last played yesterday). Do you want to load them?',
+                      shown)
+        button, = [w for w in widgets(self.body) if w.winfo_class() == 'TButton']
+        self.assertEqual(str(button.cget('text')), 'Load them')
+        button.invoke()
+        self.app.load_save.assert_called_once_with(found)
+        self.assertIn('Saves imported.', ' '.join(texts(self.body)))
         self.assertNotIn('Where do you come from?', inspect.getsource(bbport_setup.SetupGuide.step_welcome))
 
     def test_the_frame_generation_box_decides(self):

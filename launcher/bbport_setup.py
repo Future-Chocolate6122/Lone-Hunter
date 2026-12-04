@@ -1011,16 +1011,15 @@ class SetupMixin:
         text = _('1 character') if count == 1 else _('{} characters').format(count)
         return f'{text}: {names}' if names else text
 
-    def saves_card(self, parent, limit=None, title=None, hide_empty=False, manager=False, auto_import=False):
+    def saves_card(self, parent, limit=None, title=None, hide_empty=False, manager=False):
         """The saves found from other versions, each with Import; Search again, Choose a folder.
         With hide_empty the card stays hidden until something is found; with manager (the Saves
-        page) without this port's own line and the Backups button (the cards above have them). With auto_import
-        (the setup guide) the newest one found comes along by itself (auto_import_save)."""
+        page) without this port's own line and the Backups button (the cards above have them)."""
         tk, ttk, px = self.tk, self.ttk, self.px
         card = ttk.Frame(parent, style='Card.TFrame', padding=(px(22), px(16)))
         body = tk.Frame(card, bg=theme.CARD)
         body.pack(fill='both', expand=True)
-        state = {'sets': None, 'chosen': False, 'imported': None}
+        state = {'sets': None, 'chosen': False}
 
         def draw():
             if not body.winfo_exists():
@@ -1036,8 +1035,6 @@ class SetupMixin:
                 self.state_line(body, 'ok' if mine and mine.slots else 'info',
                                 _('This port: {}, last played {}').format(self.describe_save(mine), mine.when())
                                 if mine else _('This port has no saves yet.'), theme.CARD, wrap=640).pack(fill='x')
-            if state['imported']:
-                self.state_line(body, *state['imported'], theme.CARD, wrap=640).pack(fill='x', pady=(px(6), 0))
             sets = state['sets']
             top = 0 if manager else px(10)
             if sets is None:
@@ -1079,11 +1076,7 @@ class SetupMixin:
             if not card.winfo_exists():
                 return
             state['sets'] = found
-            if auto_import and found and state['imported'] is None:
-                state['imported'] = self.auto_import_save(found) or ()  # once per card
-                if state['imported'] and state['imported'][0] == 'ok':
-                    state['sets'] = found = found[1:]  # the one imported: listed no longer
-            if hide_empty and not found and not state['imported']:
+            if hide_empty and not found:
                 card.pack_forget()
                 return
             draw()
@@ -1151,25 +1144,21 @@ class SetupMixin:
             return None
         return sorted(usable, key=lambda s: -s.modified)
 
-    def auto_import_save(self, found):
-        """The setup guide's saves step: the newest save found on this PC (another version's, newest first) comes
-        along by itself when this port has none or older ones; those are packed into a backup first. (state, text)
-        for the card, or None when nothing was imported."""
-        if not found or self.game_running():
-            return None
-        newest, user, here = found[0], self.save_user_dir(), self.save_target()
-        mine = saves.SaveSet('', here) if saves.is_save_folder(here) else None
-        if mine and mine.slots and mine.modified >= newest.modified:
-            return None  # this port's own are the newest: they stay
+    def load_save(self, save):
+        """The setup guide's saves step: `save` (another version's) loaded into this port's saves when the player
+        said yes, without further dialogs; this port's own are packed into a backup first. (state, text) for the
+        guide's card."""
+        if self.game_running():
+            return 'warn', _('Close the game first; it writes its saves while it runs.')
+        user = self.save_user_dir()
         try:
-            archive = saves.import_set(newest, user, self.var('game_dir', 'app').get())
+            archive = saves.import_set(save, user, self.var('game_dir', 'app').get())
         except OSError as error:
             return 'bad', _('Could not import the saves: {}').format(error)
-        came = saves.bring_trophies(newest, user)
+        came = saves.bring_trophies(save, user)
         if came and getattr(self, 'tracker', None) is not None and self.tracker.user_dir == user:
             self.trophies_changed(self.tracker.refresh_log() + self.tracker.award_platinum(), announce=False)
-        text = _('Imported automatically: {} ({}, last played {}).').format(
-            newest.source, self.describe_save(newest), newest.when())
+        text = _('Saves imported. Your characters are in the game\'s Load Game menu.')
         if archive:
             text += ' ' + _('Your previous saves: {}').format(archive)
         self.save_found = None
@@ -2369,8 +2358,8 @@ class SetupGuide:
             self.canvas.yview_scroll(pixels, 'units')
 
     def animate(self):
-        """The blood rises to the current step and its surface waves for a moment; then the
-        emblem stands still (no work while the guide only waits for the player)."""
+        """The blood falls over the emblem down to the current step, its front and drips moving for a moment;
+        then the emblem stands still (no work while the guide only waits for the player)."""
         self.animating = None
         if self.closed:
             return
@@ -2804,19 +2793,46 @@ class SetupGuide:
 
     # -- IV: saves --
     def step_carry(self, body):
-        app, tk, px = self.app, self.tk, self.px
-        # Characters of other versions are always looked for; the newest one comes along by itself (its card shows
-        # once something is found; the others can still be imported there).
-        played = app.saves_card(body, limit=4, title=_('Your characters from other versions'), hide_empty=True,
-                                auto_import=True)
-        played.pack_options = {'fill': 'x', 'pady': (0, px(14))}
+        """Saves of other versions are looked for on this PC; when some are found, one question and one button
+        (the newest of them: the Saves page lists every one)."""
+        app, tk, ttk, px = self.app, self.tk, self.ttk, self.px
+        found = self.card(body, pady=(0, px(14)))
+        found.master.pack_forget()  # shown once something is found
         offline = self.card(body)
-        played.pack_options['before'] = offline.master  # found later: above this card
         self.heading(offline, _('Offline, on this PC only'))
         tk.Label(offline, text=_('Lone Hunter plays offline and never connects to the internet: no accounts, no '
                                  'online play, no updates or downloads. Your saves stay in your saves folder, '
                                  'and the launcher keeps backups of them.'), bg=theme.CARD, fg=theme.TEXT_SOFT,
                  font=(theme.BODY, 9), justify='left', wraplength=px(660)).pack(anchor='w')
+
+        def show(sets):
+            if not found.winfo_exists() or not sets:
+                return
+            save = sets[0]  # newest first
+            for child in found.winfo_children():
+                child.destroy()
+            self.heading(found, _('Saves found'))
+            here = app.save_target()
+            question = _('Saves from another version were found on this PC: {} ({}, last played {}). Do you want '
+                         'to load them?').format(save.source, app.describe_save(save), save.when())
+            if saves.is_save_folder(here):
+                question += ' ' + _('Your current saves are backed up first.')
+            tk.Label(found, text=question, bg=theme.CARD, fg=theme.TEXT_SOFT, font=(theme.BODY, 10),
+                     justify='left', wraplength=px(660)).pack(anchor='w')
+            button = ttk.Button(found, text=_('Load them'), style='Card.TButton')
+
+            def load():
+                state, text = app.load_save(save)
+                if state == 'ok':
+                    button.destroy()
+                app.state_line(found, state, text, theme.CARD, wrap=640).pack(fill='x', pady=(px(8), 0))
+            button.configure(command=load)
+            button.pack(anchor='w', pady=(px(10), 0))
+            found.master.pack(fill='x', pady=(0, px(14)), before=offline.master)
+        if getattr(app, 'save_found', None) is not None and not getattr(app, 'save_searching', False):
+            show(app.save_found)
+        else:
+            app.find_saves(show)
 
     # -- V: ready --
     def step_ready(self, body):

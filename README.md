@@ -110,7 +110,7 @@ use MSYS2's own FFmpeg, which brings network libraries, so `verify_package.py` r
 
 ## Credits
 
-Lone Hunter is built on the work of others; only the offline changes are its own.
+Lone Hunter is built on the work of others; only the offline changes are its own, and its emblem, a brushed rune after the Hunter's Mark drawn from scratch by `tools/emblem/make_emblem.py`.
 
 The Windows port by [Supermedo](https://github.com/Supermedo) (Mohammed Albarghouthi) is built on
 [bbport](https://github.com/deadinside28/bloodborne_pc), the native Linux port of Bloodborne by
