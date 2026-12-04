@@ -60,6 +60,15 @@ public:
         const u32 hz = BbDisplayRefreshHz();
         return std::min<u32>(120, hz - std::max<u32>(3, hz / 40));
     }
+    /// Lone Hunter: the unlocked mode's own cap (the display refresh, at most 120), not one the player set
+    /// (BB_FPS_LIMIT). It counts the frames on screen: with frame generation the game gets a share of it
+    /// (Presenter, frame_gen_flip_limit).
+    bool IsAutoFrameLimit() {
+        return Number("BB_FPS_LIMIT", -1) < 0 && Number("BB_VBLANK_HZ", 60) <= 0 && GetFrameLimit() > 0;
+    }
+    /// Lone Hunter: a frame cap the player chose by hand (BB_FPS_LIMIT, the launcher's "Frame cap" or none):
+    /// then the frames on screen are not held to 120.
+    bool HasManualFrameLimit() { return Number("BB_FPS_LIMIT", -1) >= 0; }
     /// Frames per second the present thread lets through; 0 = no limit. BB_FPS_LIMIT overrides.
     u32 GetFrameLimit() {
         static const u32 value = [this] {

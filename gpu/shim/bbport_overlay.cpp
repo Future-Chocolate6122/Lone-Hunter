@@ -758,9 +758,9 @@ void Menu() {
     if (s.ActiveFrameGen() != BbSettings::FrameGenOff && !s.frame_gen_hdr && s.frame_gen_display_hz > 0) {
         const int now = std::min(s.frame_gen_now.load(), multiplier - 1);
         if (now > 0 && s.frame_gen_flip_limit > 0) {
-            ImGui::TextDisabled("Now %dx on a %d Hz display; V-Sync (FIFO) caps the game at %d FPS",
-                                now + 1, s.frame_gen_display_hz.load(),
-                                s.frame_gen_flip_limit.load());
+            ImGui::TextDisabled("Now %dx on a %d Hz display; the game is capped at %d FPS (%d on screen)",
+                                now + 1, s.frame_gen_display_hz.load(), s.frame_gen_flip_limit.load(),
+                                s.frame_gen_flip_limit.load() * (now + 1));
         } else if (now > 0) {
             ImGui::TextDisabled("Now %dx on a %d Hz display", now + 1,
                                 s.frame_gen_display_hz.load());
@@ -1144,11 +1144,13 @@ void FpsCounter() {
         ImGui::PopStyleColor();
         ImGui::SameLine(0.0f, model_gap);
         const int out = s.output_res;
-        const u32 out_w = output_width ? output_width : u32(BbSettings::OutputWidths[out]);
-        const u32 out_h = output_height ? output_height : u32(BbSettings::OutputHeights[out]);
+        // The output resolution (the setting, what the upscaler makes), not the window's size: a 1080p output on a
+        // 1440p display is shown as 1080p, as the menus say.
+        const u32 out_w = u32(BbSettings::OutputWidths[out]) ? u32(BbSettings::OutputWidths[out]) : output_width;
+        const u32 out_h = u32(BbSettings::OutputHeights[out]) ? u32(BbSettings::OutputHeights[out]) : output_height;
         const int active_upscaler = s.ActiveUpscaler();
-        // The scene's render resolution (what the upscaler gets) and the output: "1708x960 -> 2560x1440". Only the
-        // output resolution was shown, which read as the resolution the game renders at.
+        // The scene's render resolution (what the upscaler gets) and the output: "1280x720 -> 1920x1080". Only the
+        // window's size was shown, which read as the resolution the game renders at.
         const int render_w = s.active_render_width.load(), render_h = s.active_render_height.load();
         if (UpscalerLabel(active_upscaler)[0] != '\0' && render_w > 0 && render_h > 0 &&
             (u32(render_w) != out_w || u32(render_h) != out_h)) {

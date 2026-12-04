@@ -351,8 +351,12 @@ void FrameSubmitted() {
             Common::PreciseSleepUntil(state.next_start);
         }
         const auto started = std::chrono::steady_clock::now();
-        state.next_start = std::max(state.next_start + state.period,
-                                    started + state.period - state.period / 16);
+        // The game's share of the frame rate while frame generation runs (frame_gen_flip_limit), when lower.
+        auto period = state.period;
+        if (const int share = BbSettings::Get().frame_gen_flip_limit.load(std::memory_order_relaxed); share > 0) {
+            period = std::max(period, std::chrono::nanoseconds(1'000'000'000 / share));
+        }
+        state.next_start = std::max(state.next_start + period, started + period - period / 16);
     }
     if (state.measure) {
         std::scoped_lock lock{state.measure_mutex};

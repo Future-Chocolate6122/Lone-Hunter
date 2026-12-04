@@ -983,7 +983,20 @@ void Presenter::UpdateFrameGenLimit(bool wanted, double present_ms) {
     if (now < frame_gen_hold_until) {
         limit = 0;
     }
-    if (limit != before && settings.frame_gen_fit_display) {
+    // Lone Hunter: at most 120 frames a second on screen in every mode (above it the game's timing shows small
+    // stutters), unless the player chose a frame cap by hand. Unlocked: its own cap (the display refresh, at most
+    // 120) is the frame rate on screen and the game keeps 60 FPS of it at least, so as many generated frames as
+    // fit: 2x at 120 (60 + 60), none at 60. 30/60/90 FPS: the generated frames that fit beside the game's own
+    // in 120, 4x at 30, 2x at 60, none at 90.
+    const bool share_cap = EmulatorSettings.IsAutoFrameLimit();
+    if (share_cap) {
+        limit = std::min<u32>(limit, std::max<u32>(EmulatorSettings.GetFrameLimit() / 60, 1) - 1);
+    } else if (!EmulatorSettings.HasManualFrameLimit() && interval > 0.0) {
+        constexpr double MaxOnScreen = 120.0;
+        const u32 fit = u32(std::max(0.0, std::floor(MaxOnScreen * interval / 1000.0 + 0.25)));
+        limit = std::min<u32>(limit, fit > 0 ? fit - 1 : 0);
+    }
+    if (limit != before && (settings.frame_gen_fit_display || share_cap)) {
         std::printf("Frame generation: %u generated per game frame (display %u Hz, game %.0f "
                     "FPS)\n",
                     limit, hz, 1000.0 / interval);
@@ -992,14 +1005,22 @@ void Presenter::UpdateFrameGenLimit(bool wanted, double present_ms) {
     // and makes each one more wait for the display: the game is capped so that its frames and
     // the generated ones fit, e.g. 72 FPS for 2x on 144 Hz (VideoOut applies it).
     int flip_limit = 0;
-    if (fifo && limit) {
-        const u32 count = std::min(frame_generator->WantedCount(), limit);
-        flip_limit = count ? int(hz / (count + 1)) : 0;
+    const u32 count = limit ? std::min(frame_generator->WantedCount(), limit) : 0;
+    if (fifo && count) {
+        flip_limit = int(hz / (count + 1));
+    }
+    // ...and the game gets its share of it, 60 FPS for 2x at 120: the goal "Smooth" stays at 60-120 FPS on
+    // screen instead of 240 on a 240 Hz display. A cap the player set counts the game's frames, as before.
+    if (count && share_cap) {
+        const int share = int(EmulatorSettings.GetFrameLimit() / (count + 1));
+        if (share > 0) {
+            flip_limit = flip_limit ? std::min(flip_limit, share) : share;
+        }
     }
     if (flip_limit != settings.frame_gen_flip_limit.exchange(flip_limit) && flip_limit) {
-        std::printf("Frame generation: V-Sync (FIFO) at %u Hz: the game is capped at %d FPS so "
-                    "its frames and the generated ones fit\n",
-                    hz, flip_limit);
+        std::printf("Frame generation: the game is capped at %d FPS so that its frames and the generated "
+                    "ones fit (%u on screen at most; display %u Hz%s)\n",
+                    flip_limit, flip_limit * (count + 1), hz, fifo ? ", V-Sync" : "");
     }
     frame_gen_limit = limit;
     settings.frame_gen_now = int(limit);
