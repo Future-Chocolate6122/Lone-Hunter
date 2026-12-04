@@ -41,6 +41,9 @@ done
 nixtool glslang glslang
 nixtool glslangValidator glslang
 nixtool wine wineWow64Packages.stable
+# A host Python with pefile, for copy_dlls.py and verify_package.py.
+hostpy=$(nix-shell -p 'python3.withPackages (p: [ p.pefile ])' --run 'command -v python3' 2>/dev/null | tail -1)
+"$hostpy" -c 'import pefile' || { echo 'cross: no Python with pefile' >&2; exit 1; }
 
 # ---- MSYS2 libraries (signatures checked) ------------------------------------------------------------------------
 sysroot=$work/msys2
@@ -119,7 +122,7 @@ for exe in bb-probe.exe bb-gpu-capabilities.exe bb-fg401-capabilities.exe; do
     "$tools/llvm-strip" --strip-debug -o "$dest/bin/$exe" "out/win/$exe"
 done
 # The CLANG64 DLLs the programs load (not the Vulkan loader: the graphics driver's in System32 is used).
-python3 packaging/windows/cross/copy_dlls.py "$clang64/bin" "$dest/bin" \
+"$hostpy" packaging/windows/cross/copy_dlls.py "$clang64/bin" "$dest/bin" \
     "$dest/bin/bb-probe.exe" "$dest/bin/bb-gpu-capabilities.exe" "$dest/bin/bb-fg401-capabilities.exe"
 cp -r scripts patches "$dest/"
 python3 packaging/windows/fetch_fsr411_dx12.py
@@ -152,7 +155,7 @@ cp data/local_chalice/LICENSE-BB.Chalices.Reborn.txt "$dest/licenses/"
 cp launcher/assets/fonts/Cinzel-OFL.txt "$dest/licenses/Cinzel-OFL.txt"
 cp launcher/assets/fonts/Inter-LICENSE.txt "$dest/licenses/Inter-OFL.txt"
 # The licences of the MSYS2 packages whose DLLs are in the package (copy_dlls.py wrote their names).
-python3 packaging/windows/cross/copy_dlls.py --licenses "$sysroot" "$dest/bin" "$dest/licenses/msys2"
+"$hostpy" packaging/windows/cross/copy_dlls.py --licenses "$sysroot" "$dest/bin" "$dest/licenses/msys2"
 cp docs/RX6000_OBJECT_MOTION.md docs/FSR41_WINDOWS.md docs/FSR411_WINDOWS.md docs/OBJECT_MOTION_CACHE.md \
    docs/ML_FRAME_GENERATION_WINDOWS.md docs/FSR24_UPSCALING.md docs/SDK24_ML_FG.md docs/SECURITY_REVIEW.md \
    third_party/MANIFEST.json "$dest/docs/"
@@ -163,7 +166,7 @@ cp docs/benchmarks/fsr411-vulkan-20261016.json docs/benchmarks/object-motion-cac
 find "$dest" -name __pycache__ -prune -exec rm -r {} +
 python3 scripts/package_files.py --write "$dest" "$(sed -n "s/^VERSION = '\(.*\)'$/\1/p" launcher/bbport_launcher_win.py)"
 # The reviewed package or none.
-python3 packaging/windows/verify_package.py "$dest"
+"$hostpy" packaging/windows/verify_package.py "$dest"
 rm -f dist/lonehunter-windows.zip
 python3 -c "import shutil; shutil.make_archive('dist/lonehunter-windows', 'zip', 'out/stage')"
 rm -rf dist/lonehunter-windows && cp -r "$dest" dist/lonehunter-windows
