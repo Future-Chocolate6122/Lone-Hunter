@@ -177,24 +177,35 @@ Lone Hunter: usan el FFmpeg de MSYS2, que trae librerías de red, y `verify_pack
 
 ## Licencias
 
-- **Todo el proyecto es software libre bajo la GNU GPL**: el código del port y el de Lone Hunter son **GPL v2 o
-  posterior** ([LICENSE](LICENSE)), y algunas partes son **GPL v3 o posterior** (los archivos del launcher para
-  FSR 4.1, `launcher/bbport_fsr41*.py`, `launcher/bbport_fsr412.py` y `launcher/bbport_driver_runtime.py`, y
-  fsr4vk). Por eso el programa compilado se distribuye bajo la **GNU GPL v3 o posterior** (`licenses\GPL-3.0.txt`
-  en la descarga).
-- **Por qué GPL:** obliga a que cualquier versión que se distribuya publique también su código fuente. Así quien use
-  Lone Hunter o una versión derivada siempre puede revisar qué hace, y nadie puede distribuir una versión cerrada
-  que, por ejemplo, vuelva a conectarse a internet sin que se pueda comprobar.
-- **Código fuente de los componentes compilados por Lone Hunter:** FFmpeg (LGPL 2.1 o posterior) y fsr4vk (GPL v3)
-  se publican junto al paquete en cada versión, tal como se compilaron.
-- **Componentes de terceros:** cada uno conserva su propia licencia, compatible con la GPL (por ejemplo, el puente
-  de DLSS y algunos archivos de shadPS4 son MIT); la de los binarios está en la carpeta `licenses\` de la
-  descarga: el SDK de AMD FidelityFX, el SDK de NVIDIA DLSS (licencia de NVIDIA), las librerías de MSYS2, Python,
-  PyInstaller y Pillow, entre otros.
-- Lone Hunter es una versión modificada del port de Supermedo: los cambios están descritos arriba y en el historial
-  del repositorio.
-- Bloodborne es una marca de Sony Interactive Entertainment. NVIDIA, GeForce RTX y DLSS son marcas de NVIDIA
-  Corporation.
+Lone Hunter es software libre: el programa compilado se distribuye bajo la **GNU GPL v3 o posterior**
+([LICENSE](LICENSE)). Cada componente conserva su licencia; los textos completos están en la carpeta `licenses\` de
+la descarga.
+
+| Código | Autor | Licencia |
+|---|---|---|
+| Lone Hunter (versión sin conexión, launcher, emblema) | Colaboradores de Lone Hunter | GPL v2 o posterior |
+| Port de Bloodborne para Windows | Supermedo | GPL v2 o posterior |
+| Launcher para FSR 4.1 (`bbport_fsr41*.py`, `bbport_fsr412.py`, `bbport_driver_runtime.py`) | Supermedo | GPL v3 o posterior |
+| bbport, port nativo para Linux | deadinside28 | GPL v2 o posterior |
+| Renderizador Vulkan | Equipo de shadPS4 | GPL v2 o posterior (algunos archivos MIT) |
+| Puente de DLSS (`bbport_dlss`) | IFreemz y colaboradores de bbport | MIT |
+| NVIDIA DLSS SDK | NVIDIA | Licencia propietaria de NVIDIA (RTX SDK) |
+| AMD FidelityFX SDK (FSR 4, FSR 3.1, generación de fotogramas) | AMD | Licencia del AMD FidelityFX SDK |
+| Recursos de FSR 4 | AMD (vía FireBurn/Q2RTX) | MIT |
+| fsr4vk | dvj5411 | GPL v3 (shaders de AMD: MIT; zstd: BSD) |
+| Direct3D 12 Agility SDK | Microsoft | Licencia de Microsoft |
+| FFmpeg | Desarrolladores de FFmpeg | LGPL 2.1 o posterior |
+| SDL3, libc++, Zydis, xxHash, libiconv y otras librerías de MSYS2 | Sus autores | zlib, Apache 2.0 con excepción LLVM, MIT, BSD y LGPL (libiconv) |
+| nlohmann/json | Niels Lohmann | MIT |
+| BB Chalices Reborn | LL4nc33 | MIT |
+| Python | Python Software Foundation | PSF License |
+| Tcl/Tk | Tcl Core Team | Licencia de Tcl/Tk (tipo BSD) |
+| PyInstaller | Equipo de PyInstaller | GPL v2 con excepción para el cargador |
+| Pillow | Jeffrey A. Clark y colaboradores | MIT-CMU |
+| Fuentes Cinzel e Inter | Proyectos Cinzel e Inter | SIL Open Font License 1.1 |
+
+El código fuente de FFmpeg y fsr4vk, tal como se compilaron, se publica junto a cada versión. Bloodborne es una marca
+de Sony Interactive Entertainment; NVIDIA, GeForce RTX y DLSS son marcas de NVIDIA Corporation.
 
 ## Créditos
 
