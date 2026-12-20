@@ -5,8 +5,7 @@
 <h1 align="center">Lone Hunter</h1>
 
 <p align="center">
-  <b>Bloodborne en tu PC, sin conexión a internet</b><br>
-  La alternativa offline al launcher de Supermedo
+  <b>Bloodborne en tu PC, sin conexiones remotas</b><br>
 </p>
 
 <p align="center">
