@@ -3,14 +3,14 @@
 """Lone Hunter's emblem: a brushed rune after the Hunter's Mark, drawn here from scratch (no traced art), in gold
 with blood that rises in it as the launcher is set up.
 
-    make_emblem.py OUT_DIR [--preview FILE]
+    make_emblem.py OUT_DIR
 
 Writes into OUT_DIR (normally launcher/assets):
   emblem-bone.png   the rune in old gold (not set up yet)
   emblem-blood.png  the blood inside its golden rim (bbport_theme.emblem_fill raises it step by step)
   emblem.png        the finished emblem: blood with a golden rim
-and with --icons the window and program icons (launcher/bloodborne.ico, launcher/bloodborne.png). Pillow only; a
-fixed seed, so the same files every time.
+Pillow only; a fixed seed, so the same files every time. The window and program icons are made from the round logo
+(launcher/assets/logo.png) by packaging/windows/make_icon.py.
 """
 import math
 import random
@@ -116,7 +116,7 @@ def gradient(colors, mask, rng):
     return out
 
 
-def make(out_dir, icons=False):
+def make(out_dir):
     rng = random.Random(1845)  # fixed: the same emblem every time
     mask = shape(rng)
     rim = ImageChops.subtract(mask, mask.filter(ImageFilter.MinFilter(7 * SCALE // 2 * 2 + 1)))
@@ -137,16 +137,8 @@ def make(out_dir, icons=False):
     compact = gradient(BLOOD, ImageChops.subtract(bold, bold_rim), rng)
     compact.alpha_composite(gradient(RIM_GOLD, bold_rim, rng))
     small(compact).save(out_dir / 'emblem-small.png', optimize=True)
-    if icons:
-        icon = small(compact)
-        side = max(icon.size)
-        square = Image.new('RGBA', (side, side), (0, 0, 0, 0))
-        square.alpha_composite(icon, ((side - icon.width) // 2, 0))
-        launcher = out_dir.parent
-        square.resize((256, 256), Image.LANCZOS).save(launcher / 'bloodborne.png', optimize=True)
-        square.save(launcher / 'bloodborne.ico', sizes=[(s, s) for s in (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)])
     return bone, blood, finished
 
 
 if __name__ == '__main__':
-    make(sys.argv[1], icons='--icons' in sys.argv)
+    make(sys.argv[1])

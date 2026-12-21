@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="launcher/assets/emblem.png" alt="Emblema de Lone Hunter" width="130">
+  <img src="launcher/assets/logo.png" alt="Logo de Lone Hunter" width="220">
 </p>
 
 <h1 align="center">Lone Hunter</h1>
